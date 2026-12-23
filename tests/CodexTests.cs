@@ -70,8 +70,14 @@ namespace Suzul
         /// <summary>As a program: tells what it was started with, and tries what Codex must not be able to do.</summary>
         internal static int Play(string[] args)
         {
+            try { return Playing(args); } catch (Exception e) { File.WriteAllText(Fault, e.ToString()); throw; }
+        }
+        /// <summary>Why the pretend program broke; its own words are never repeated by Süzül, so the test looks here.</summary>
+        internal static readonly string Fault = Path.Combine(Path.GetTempPath(), "suzul-pretend-codex.txt");
+        static int Playing(string[] args)
+        {
             foreach (string a in args) if (a == "features.sleep_tool=false" || a == "include_apps_instructions=false") { Console.Error.WriteLine("Error: unknown configuration field `" + a.Substring(0, a.IndexOf('=')) + "` for -c/--config. Use a dedicated flag or set the key in config.toml."); return 1; }
-            string child = "no"; try { using (var p = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "whoami.exe")) { UseShellExecute = false, CreateNoWindow = true })) { p.WaitForExit(3000); child = p.ExitCode == 0 ? "yes" : "no"; } } catch (System.ComponentModel.Win32Exception) { }
+            string child = "no"; try { using (var p = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "whoami.exe")) { UseShellExecute = false, CreateNoWindow = true })) { child = !p.WaitForExit(10000) ? "started and slow" : p.ExitCode == 0 ? "yes" : "no"; } } catch (System.ComponentModel.Win32Exception) { }
             var c = new PretendCodex(Console.OpenStandardInput(), Console.OpenStandardOutput(), delegate { }); c.On["about"] = (x, m) => x.Answer(m, new JavaScriptSerializer().Serialize(new Dictionary<string, object> { { "args", args }, { "folder", Environment.CurrentDirectory }, { "files", Directory.GetFileSystemEntries(Environment.CurrentDirectory).Length }, { "variables", Environment.GetEnvironmentVariables().Keys.Cast<string>().ToArray() }, { "child", child }, { "id", Process.GetCurrentProcess().Id } }));
             c.On["crash"] = delegate { Environment.Exit(3); }; c.On["deaf"] = delegate { Thread.Sleep(20000); }; for (int i = 0; i < 3000; i++) Console.Error.WriteLine("what the user said, line " + i); c.Loop(); return 0;
         }
@@ -146,7 +152,7 @@ namespace Suzul
         /// <summary>This program in the place of Codex: what it gets, what it cannot do, and that it goes.</summary>
         static void AsProgram(Check c)
         {
-            string me = System.Reflection.Assembly.GetExecutingAssembly().Location, folder; Environment.SetEnvironmentVariable("OPENAI_API_KEY", "sk-SECRET"); int id;
+            string me = System.Reflection.Assembly.GetExecutingAssembly().Location, folder; Environment.SetEnvironmentVariable("OPENAI_API_KEY", "sk-SECRET"); int id; File.Delete(PretendCodex.Fault);
             try
             {
                 using (CodexServer s = CodexServer.Begin(me, CancellationToken.None))
@@ -163,7 +169,8 @@ namespace Suzul
                 string dead = ""; try { CodexServer.Begin(Path.Combine(Environment.SystemDirectory, "whoami.exe"), CancellationToken.None); } catch (CodexFault f) { dead = f.Message; } c.That(dead.Contains("exit code 0x"), "a program that ends at once is told with its number: " + dead);
                 CodexServer x3 = CodexServer.Begin(me, CancellationToken.None); x3.Begin("deaf", null, delegate { }); var w = Stopwatch.StartNew(); x3.Dispose(); c.That(w.ElapsedMilliseconds < 200, "ending waits for nobody"); CodexServer.Settle(8000); c.Equal(0, Directory.GetDirectories(Path.Combine(Settings.Home, "codex")).Length, "one that does not listen is ended all the same");
             }
-            finally { Environment.SetEnvironmentVariable("OPENAI_API_KEY", null); }
+            catch (CodexFault f) { throw new Exception(f.Message + (File.Exists(PretendCodex.Fault) ? "\n" + File.ReadAllText(PretendCodex.Fault) : ""), f); }
+            finally { Environment.SetEnvironmentVariable("OPENAI_API_KEY", null); File.Delete(PretendCodex.Fault); }
         }
 
         // ---------------------------------------------------------------- a question
