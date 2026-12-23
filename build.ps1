@@ -37,15 +37,20 @@ if ($Tests) {
   # The setup is a program of its own (scripts\setup.ps1); here it is only tested. Alone.cs replaces parts of Süzül in it and stays out.
   $setup = @(Get-ChildItem "$PSScriptRoot\src\Setup" -Filter *.cs | Where-Object { $_.Name -ne 'Alone.cs' } | ForEach-Object FullName)
   Invoke-Csc 'exe' "$Out\suzul-tests.exe" ($t + $setup + ($src | Where-Object { $_ -notlike '*\UI\Program.cs' })) @(@($extra | Where-Object { $_ -like '/resource:*' }) + "/resource:$PSScriptRoot\src\Setup\Setup.xaml,Setup.xaml")
-  # Each suite is independent, so they run side by side.
+  # Each suite is independent, so they run side by side: on a small machine only a few at a time, because many of them look at the clock.
+  $most = [Math]::Max(4, 2 * [Environment]::ProcessorCount); $going = New-Object Collections.ArrayList
   $runs = foreach ($f in (Get-ChildItem "$PSScriptRoot\tests" -Filter '*Tests.cs' | Where-Object { $n = $_.BaseName; @($Only -split ',' | Where-Object { $n -like "$($_.Trim())Tests" }).Count })) {
+    while (@($going | Where-Object { -not $_.HasExited }).Count -ge $most) { Start-Sleep -Milliseconds 50 }
     $log = Join-Path $Out ($f.BaseName + '.log'); $p = Start-Process "$Out\suzul-tests.exe" -ArgumentList $f.BaseName -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput $log
-    $null = $p.Handle; [pscustomobject]@{ Process = $p; Log = $log; Name = $f.BaseName }
+    $null = $p.Handle; $null = $going.Add($p); [pscustomobject]@{ Process = $p; Log = $log; Name = $f.BaseName }
   }
   if (-not $runs) { throw "There is no test suite called '$Only'. The names are those of tests\*Tests.cs without Tests." }
   $failed = @()
   foreach ($r in $runs) { if (-not $r.Process.WaitForExit(120000)) { $r.Process.Kill(); "$($r.Name) did not finish"; $failed += $r.Name } elseif ($r.Process.ExitCode -ne 0) { $failed += $r.Name }; Get-Content $r.Log -Encoding UTF8 | Where-Object { $_ -notmatch '^All ' }; Remove-Item $r.Log -ErrorAction SilentlyContinue }
   # Many suites look at the clock. On a small machine one can miss a limit only because all of them run at once; then its result alone counts, and it is said.
-  if ($Again -and $failed) { Push-Location $PSScriptRoot; try { $failed = @(foreach ($n in $failed) { "Once more, alone: $n" | Out-Host; & "$Out\suzul-tests.exe" $n | Out-Host; if ($LASTEXITCODE -ne 0) { $n } }) } finally { Pop-Location } }
+  if ($Again -and $failed) { Push-Location $PSScriptRoot; try { $failed = @(foreach ($n in $failed) {
+    "Once more, alone: $n" | Out-Host; & "$Out\suzul-tests.exe" $n | Tee-Object -Variable said | Out-Host
+    if ($LASTEXITCODE -ne 0) { $n; if ($env:GITHUB_ACTIONS) { "::error title=${n}::" + ((@($said) | Where-Object { $_ -match 'FAILED|^\s+(at|konum:) ' } | Select-Object -First 25) -join '%0A') | Out-Host } }      # shown on the page of the run, also to people who are not signed in
+  }) } finally { Pop-Location } }
   if ($failed) { throw "$($failed.Count) test suite(s) failed" } else { 'All tests passed.' }
 }
