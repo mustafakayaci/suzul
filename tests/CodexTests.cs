@@ -155,6 +155,8 @@ namespace Suzul
             string me = System.Reflection.Assembly.GetExecutingAssembly().Location, folder; Environment.SetEnvironmentVariable("OPENAI_API_KEY", "sk-SECRET"); int id; File.Delete(PretendCodex.Fault);
             try
             {
+                // Windows can be set to UTF-8 everywhere. .NET then puts a mark in front of all that goes to another program, and Codex does not understand its first message.
+                typeof(Console).GetField("_inputEncoding", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).SetValue(null, new UTF8Encoding(true));
                 using (CodexServer s = CodexServer.Begin(me, CancellationToken.None))
                 {
                     Dictionary<string, object> a = s.Ask("about", null, 10000, CancellationToken.None); string[] args = ((object[])a["args"]).Cast<string>().ToArray(), variables = ((object[])a["variables"]).Cast<string>().ToArray(); folder = (string)a["folder"]; id = (int)a["id"];

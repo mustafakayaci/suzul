@@ -46,7 +46,7 @@ if ($Tests) {
   }
   if (-not $runs) { throw "There is no test suite called '$Only'. The names are those of tests\*Tests.cs without Tests." }
   $failed = @()
-  foreach ($r in $runs) { if (-not $r.Process.WaitForExit(120000)) { $r.Process.Kill(); "$($r.Name) did not finish"; $failed += $r.Name } elseif ($r.Process.ExitCode -ne 0) { $failed += $r.Name }; Get-Content $r.Log -Encoding UTF8 | Where-Object { $_ -notmatch '^All ' }; Remove-Item $r.Log -ErrorAction SilentlyContinue }
+  foreach ($r in $runs) { if (-not $r.Process.WaitForExit(120000)) { $r.Process.Kill(); "$($r.Name) did not finish"; $failed += $r.Name } elseif ($r.Process.ExitCode -ne 0) { $failed += $r.Name; if ($env:GITHUB_ACTIONS) { "::warning title=$($r.Name), first try::" + (@(Get-Content $r.Log -Encoding UTF8 | Where-Object { $_ -match 'FAILED' } | Select-Object -First 10) -join '%0A') } }; Get-Content $r.Log -Encoding UTF8 | Where-Object { $_ -notmatch '^All ' }; Remove-Item $r.Log -ErrorAction SilentlyContinue }
   # Many suites look at the clock. On a small machine one can miss a limit only because all of them run at once; then its result alone counts, and it is said.
   if ($Again -and $failed) { Push-Location $PSScriptRoot; try { $failed = @(foreach ($n in $failed) {
     "Once more, alone: $n" | Out-Host; & "$Out\suzul-tests.exe" $n | Tee-Object -Variable said | Out-Host

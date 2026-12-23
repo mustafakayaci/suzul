@@ -188,7 +188,7 @@ namespace Suzul
             var info = new ProcessStartInfo(program, "app-server --stdio " + string.Join(" ", all.Select(x => "-c " + Quote(x)))) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = room };
             info.EnvironmentVariables.Clear(); foreach (DictionaryEntry e in Environment.GetEnvironmentVariables()) if (Passes((string)e.Key)) info.EnvironmentVariables[(string)e.Key] = (string)e.Value;
             Suzul.WhisperServer.KillOnCloseJob job = null; Process p = null;      // it can start no other program, whatever the settings of the user's Codex or the model want, and it never outlives Süzül
-            try { Directory.CreateDirectory(room); Directory.CreateDirectory(state); job = new Suzul.WhisperServer.KillOnCloseJob(1); p = Process.Start(info); job.Add(p); }
+            try { Directory.CreateDirectory(room); Directory.CreateDirectory(state); job = new Suzul.WhisperServer.KillOnCloseJob(1); NoMark(); p = Process.Start(info); job.Add(p); }
             catch (Exception e) { if (job != null) job.Dispose(); if (p != null) p.Dispose(); Delete(own); Interlocked.Decrement(ref open); if (e is Win32Exception) throw new ModelException(ModelTrouble.Refused, Settings.L("Codex programı başlatılamadı. Bir güvenlik programı engellemiş olabilir.", "The Codex program could not be started. A security program may have blocked it."), 0, e); throw; }
             var said = new StringBuilder(); var quiet = new ManualResetEventSlim(); var gone = new ManualResetEventSlim(); string code = ""; StreamReader errors = p.StandardError;      // taken now: p is given back as soon as it has ended, and its last words may still be on the way
             new Thread(delegate()
@@ -203,6 +203,9 @@ namespace Suzul
                 new Thread(delegate() { try { try { to.Dispose(); } catch (IOException) { } p.WaitForExit(2000); job.Dispose(); if (p.WaitForExit(2000)) code = ", exit code 0x" + p.ExitCode.ToString("X"); gone.Set(); p.Dispose(); Delete(own); } catch (Exception e) { ErrorLog.Write("codex", e); } finally { Interlocked.Decrement(ref open); } }) { IsBackground = true, Name = "Suzul Codex end" }.Start();
             }) { complaint = delegate { quiet.Wait(1000); lock (said) return said.ToString(); }, exit = delegate { gone.Wait(1000); return code; } };
         }
+        /// <summary>Where Windows is set to UTF-8 everywhere, Process.Start writes the mark of that encoding (EF BB BF) to the new program before anything else, and Codex cannot read its first message then.
+        /// .NET Framework has no setting for it: it takes the encoding from this field of Console, which nothing else here uses.</summary>
+        static void NoMark() { System.Reflection.FieldInfo f = typeof(Console).GetField("_inputEncoding", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); if (f != null) f.SetValue(null, new UTF8Encoding(false)); }
         /// <summary>For the end of Süzül: waits until the programs are gone.</summary>
         public static void Settle(int ms) { for (var s = Stopwatch.StartNew(); Volatile.Read(ref open) > 0 && s.ElapsedMilliseconds < ms; ) Thread.Sleep(10); }
 

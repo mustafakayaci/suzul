@@ -9,6 +9,7 @@ What is new for the people who use Süzül. The newest version stands first.
 - **English the way people say it.** "Fire up Word", "would you mind closing this window", "turn it up a notch", "wake me at quarter to seven", "remind me on Tuesdays at 7". Many of these went to the brain before, and a few times were understood wrongly, such as "a minute and a half" and "at 5 p.m.". With English as the language, times and dates follow your Windows region: 2:05 PM or 14:05, March 4 or 4 March.
 - **A setup window.** One file to download. It shows what it does, needs no administrator rights, updates an older Süzül, and is listed in the Windows settings, where you can remove it again.
 - **Your own language.** Every language is three text files in `lang/`. Adding one needs no programming.
+- Fixed: ChatGPT through Codex did not start where Windows is set to use UTF-8 everywhere.
 - **Free for personal use.** Süzül has the PolyForm Noncommercial License 1.0.0: use it, read it, change it and share it for yourself, but not commercially.
 - The pages about Süzül are in English now, with a Turkish, a German and a Chinese README.
 
