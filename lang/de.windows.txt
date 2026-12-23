@@ -1,0 +1,39 @@
+# Wie Schaltflächen, Felder und Fenster in einem deutschen Windows heißen. Süzül fragt vor allem danach, bevor es etwas sendet, löscht oder bezahlt.
+# Diese Listen gelten immer, auch wenn mit Süzül Englisch gesprochen wird. Mehr dazu in lang/README.md.
+
+# Vorher fragen: diese Wörter stehen irgendwo im Namen der Schaltfläche.
+@danger = senden; absenden; abschicken; verschicken; versenden; einreichen; übermitteln
+@danger = löschen; entfernen; leeren; vernichten; in den papierkorb; in papierkorb
+@danger = verwerfen; nicht speichern; ohne speichern; konto (schließen/auflösen/kündigen/deaktivieren); deaktivieren; kündigen; (abo/abonnement/mitgliedschaft) beenden
+@danger = bezahlen; zahlen; kaufen; bestellen; bestellung (aufgeben/abschließen/bestätigen/absenden); kauf abschließen; zur kasse; kasse; überweisen; überweisung; spenden; abonnieren; buchen; reservieren; bieten; gebot abgeben; auszahlen; einzahlen; abheben; aufladen; kostenlos testen; (probeabo/testphase/testversion/probemonat/probezeit/testabo) starten
+@danger = bestätigen; genehmigen; veröffentlichen; teilen; freigeben; twittern; live gehen; (livestream/liveübertragung) starten; beitrag (erstellen/veröffentlichen); zurückrufen; zusammenführen
+@danger = anrufen; sprachanruf; videoanruf; anruf starten; blockieren; (gruppe/server/kanal/besprechung/meeting/anruf/team/organisation/community/chat/unterhaltung) verlassen
+@danger = unterschreiben; signieren; bewerben; vertrag abschließen; (abo/abonnement) abschließen; mitglied werden; angebot annehmen; stornieren; stornierung
+@danger = überschreiben; formatieren; zurücksetzen; deinstallieren; herunterfahren; neu starten; neustarten; neustart
+# Vorher fragen: der ganze Name.
+@danger-alone = posten; verlassen; installieren; (jetzt/trotzdem) installieren; update installieren; jetzt aktualisieren
+# Vorher fragen, wenn gerade etwas geschrieben wurde.
+@danger-typed = antworten; allen antworten; kommentieren; kommentar (hinzufügen/schreiben/posten/abgeben); weiterleiten; hinzufügen und senden; antwort posten
+# Klingt nur so.
+@harmless = zoom zurücksetzen; aus (den/) favoriten entfernen; filter (entfernen/löschen/zurücksetzen); suche löschen; eingabe löschen; (gesamten/) speicher löschen; formatierung löschen
+# In einer Frage neben "Ja" oder "OK".
+@danger-word = lösch*; gelöscht; entfern*; send*; gesendet; bezahl*; kauf*; gekauft; bestell*; verwerf*; verworfen; veröffentlich*; zurücksetz*; zurückgesetzt; deinstallier*; überschreib*; überschrieben; ersetz*; nicht gespeichert*; ungespeichert*; abbrech*; abgebrochen; kündig*; formatier*; verlass*; blockier*; überweis*
+@affirm = ja; weiter; fortfahren; fortsetzen; ja, ich bin sicher; ich bin sicher; ja, alle; alle ja; ja für alle; einverstanden; zustimmen
+
+# Suchfelder: dort sendet die Eingabetaste nichts. Felder für Nachrichten gehören nicht dazu.
+@search-box = suche; suchen; durchsuchen; suchfeld; suchleiste; adresse; adressleiste; adress- und suchleiste; webadresse; filtern; filter; suchbegriff*
+@message-box = nachricht*; mitteilung*; antwort*; kommentar*; chat*; e-mail*; mail*; beitrag*; *adresse eingeben; lieferadresse; rechnungsadresse; versandadresse
+@search-message = nachrichten (/durch)suchen; in nachrichten suchen; e-mails (/durch)suchen; in e-mails suchen; e-mail (/durch)suchen; mails (/durch)suchen; chats (/durch)suchen; chat (/durch)suchen; suchen oder neuen chat beginnen; kommentare (/durch)suchen; posteingang (/durch)suchen
+
+# Fenster und Programme, die Süzül nie anfasst.
+@run-box = ausführen; neuen task erstellen
+@blocked-window = windows-sicherheit
+@blocked-app = eingabeaufforderung; registrierungs-editor; windows-sicherheit
+@blocked-app-alone = ausführen
+@private-window = inkognito; inkognito-modus; privater modus; privates fenster; privates surfen; privat
+# Felder, in die nur der Benutzer selbst etwas schreibt.
+@secret = *passwort*; *kennwort*; pin; geheimzahl; *sicherheitscode; *bestätigungscode; *verifizierungscode; *einmalcode; *zugangscode; *anmeldecode; prüfziffer; prüfnummer; *kartennummer; tan; iban
+
+@bin = papierkorb
+@folder = dieser pc; desktop; dokumente; downloads; bilder; musik; videos; netzwerk; papierkorb; start; startseite; katalog; systemsteuerung
+@calculator = rechner

@@ -1,0 +1,19 @@
+{
+  "name": "suzul",
+  "description": "Süzül: a voice and text assistant for the Windows desktop, with Claude as its brain.",
+  "owner": { "name": "Süzül contributors" },
+  "metadata": {
+    "description": "Süzül: a voice and text assistant for the Windows desktop, with Claude as its brain.",
+    "version": "1.2.0"
+  },
+  "plugins": [
+    {
+      "name": "suzul",
+      "source": "./plugin",
+      "version": "1.2.0",
+      "description": "Connects Claude to Süzül so it can carry out your spoken and typed commands.",
+      "homepage": "https://github.com/mustafakayaci/suzul",
+      "license": "PolyForm-Noncommercial-1.0.0"
+    }
+  ]
+}

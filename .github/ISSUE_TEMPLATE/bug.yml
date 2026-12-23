@@ -1,0 +1,61 @@
+name: Something went wrong
+description: Süzül misunderstood you, did the wrong thing or did nothing.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you! You may write in English, Turkish, German or Chinese. Please leave out passwords, names of others and private pictures.
+  - type: textarea
+    id: said
+    attributes:
+      label: What did you say or type?
+      description: Word for word, if you can. If you spoke, also what the bar showed.
+      placeholder: "I said: put Chrome and Word side by side. The bar showed: put Chrome and World side by side"
+    validations: { required: true }
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language of Süzül
+      options: [English, Türkçe, Deutsch, 中文]
+    validations: { required: true }
+  - type: dropdown
+    id: brain
+    attributes:
+      label: Which brain was chosen?
+      description: Settings → Süzül's brain
+      options:
+        - Claude app
+        - ChatGPT with Codex
+        - ChatGPT, directly
+        - My own key
+        - A model on my PC
+        - None was connected
+        - I do not know
+    validations: { required: true }
+  - type: dropdown
+    id: way
+    attributes:
+      label: Did you speak or type?
+      options: [I spoke, I typed, Both]
+  - type: input
+    id: program
+    attributes:
+      label: In which program?
+      placeholder: Word 365, Chrome, Premiere 2026
+  - type: input
+    id: version
+    attributes:
+      label: Version of Süzül and of Windows
+      description: Settings → About shows the version of Süzül.
+      placeholder: 1.2.0, Windows 11 25H2
+    validations: { required: true }
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Does it happen every time? Do you use several screens or a larger display scaling?

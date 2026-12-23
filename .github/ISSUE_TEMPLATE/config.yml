@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem
+    url: https://github.com/mustafakayaci/suzul/security/advisories/new
+    about: Please report it in private, not as a public issue.
+  - name: What it can do and what it cannot do yet
+    url: https://github.com/mustafakayaci/suzul#known-limits
+    about: Have a look here first. Maybe it is a known limit.

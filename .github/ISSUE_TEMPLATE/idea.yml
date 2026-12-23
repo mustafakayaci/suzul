@@ -1,0 +1,20 @@
+name: An idea
+description: Something Süzül should understand or do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: sentence
+    attributes:
+      label: What would you like to say to it?
+      placeholder: "Tell me when my video is uploaded"
+    validations: { required: true }
+  - type: textarea
+    id: then
+    attributes:
+      label: What should happen then?
+    validations: { required: true }
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: The clicks or the shortcut. That is often half of the work.

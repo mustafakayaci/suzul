@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "suzul": {
+      "command": "${CLAUDE_PROJECT_DIR:-.}/dist/suzul-cli.exe",
+      "args": ["mcp"]
+    }
+  }
+}

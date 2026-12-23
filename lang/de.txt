@@ -1,0 +1,3014 @@
+# Was Süzül auf Deutsch sagt und zeigt. Oben der englische Text, darunter nach "= " der deutsche. Wie das geht, steht in README.md.
+# Anrede "du", kurz und freundlich. {a}, {b} und {0} füllt das Programm.
+
+# BrainPage.cs
+Your Claude app
+= Deine Claude-App
+The default. Works with your own Claude plan. Nothing else is needed.
+= Der Standard. Läuft mit deinem eigenen Claude-Abo, mehr brauchst du nicht.
+Sign in with ChatGPT
+= Mit ChatGPT anmelden
+Works with your own ChatGPT plan. No key, and Süzül itself charges nothing.
+= Läuft mit deinem eigenen ChatGPT-Plan. Ohne Schlüssel, und Süzül selbst kostet nichts.
+Your own key
+= Dein eigener Schlüssel
+With your key for OpenAI, Anthropic, Gemini or OpenRouter. You pay that service for what you use.
+= Mit deinem Schlüssel für OpenAI, Anthropic, Gemini oder OpenRouter. Du zahlst dort, was du verbrauchst.
+The model on your PC
+= Das Modell auf deinem PC
+The address you gave is outside this PC, so your words go there.
+= Deine Adresse liegt außerhalb dieses PCs, deine Worte gehen also dorthin.
+With a program you already run, such as Ollama or LM Studio. Nothing leaves your PC.
+= Mit einem Programm, das schon läuft, etwa Ollama oder LM Studio. Nichts verlässt deinen PC.
+Status
+= Status
+One question first
+= Zuerst eine Frage
+Yes, use it
+= Ja, verwenden
+Cancel
+= Abbrechen
+Service
+= Dienst
+Usage limit reached
+= Nutzungslimit erreicht
+You can see and change the limit in your ChatGPT settings.
+= Du kannst das Limit in deinen ChatGPT-Einstellungen sehen und ändern.
+Sign out
+= Abmelden
+Signing out
+= Wird abgemeldet
+Use this one
+= Dieses verwenden
+You are signed in with this account.
+= Du bist mit diesem Konto angemeldet.
+You are signed in, but did not allow Süzül to use your plan.
+= Du bist angemeldet, hast Süzül aber deinen Plan nicht freigegeben.
+Also signed in.
+= Ebenfalls angemeldet.
+Connect your account
+= Konto verbinden
+Allow it
+= Erlauben
+Another account
+= Anderes Konto
+You can add a second account or workspace.
+= Du kannst ein zweites Konto oder einen Arbeitsbereich hinzufügen.
+Add
+= Hinzufügen
+They count towards your ChatGPT plan.
+= Sie werden auf deinen ChatGPT-Plan angerechnet.
+Sign in on the page that opens in your browser. Süzül waits here and does not see your password.
+= Melde dich auf der Seite an, die sich im Browser öffnet. Süzül wartet hier und sieht dein Passwort nicht.
+API key
+= API-Schlüssel
+Yes, delete
+= Ja, löschen
+The key is deleted from this PC. You can also revoke it on the page of the service.
+= Der Schlüssel ist von diesem PC gelöscht. Auf der Seite des Dienstes kannst du ihn auch sperren.
+Test
+= Testen
+Testing
+= Wird getestet
+The key works. {0} is ready.
+= Der Schlüssel funktioniert. {0} ist bereit.
+Delete
+= Löschen
+The key is saved
+= Der Schlüssel ist gespeichert
+Windows opens it for your account only. It is not shown again.
+= Windows öffnet ihn nur für dein Konto. Er wird nicht noch einmal gezeigt.
+New {0} key
+= Neuer Schlüssel für {0}
+Paste your {0} key here. It is kept on this PC only, encrypted by Windows, and sent to {0} only.
+= Füge hier deinen Schlüssel für {0} ein. Er bleibt auf diesem PC, von Windows verschlüsselt, und geht nur an {0}.
+{0} key
+= Schlüssel für {0}
+Get a key on the page of {0}
+= Schlüssel auf der Seite von {0} holen
+Usage
+= Nutzung
+Every request sent with a key. Drafts prepared while you type count too.
+= Alle Anfragen, die mit einem Schlüssel gesendet wurden. Entwürfe, die beim Tippen entstehen, zählen mit.
+See your spending
+= Ausgaben ansehen
+Save
+= Speichern
+Testing the key
+= Schlüssel wird getestet
+The key works and is saved. {0} is ready.
+= Der Schlüssel funktioniert und ist gespeichert. {0} ist bereit.
+The key is saved, but could not be tested right now: 
+= Der Schlüssel ist gespeichert, ließ sich aber gerade nicht testen: 
+The key is saved. 
+= Der Schlüssel ist gespeichert. 
+Daily limit, number of requests
+= Tageslimit, Anzahl der Anfragen
+Daily limit
+= Tageslimit
+After this many requests Süzül stops for the day and tells you.
+= Nach so vielen Anfragen sendet Süzül an diesem Tag keine mehr und sagt dir Bescheid.
+Model program
+= Modellprogramm
+Süzül does not download a model. If Ollama or LM Studio is open, press “Search” and Süzül finds it.
+= Süzül lädt kein Modell herunter. Wenn Ollama oder LM Studio läuft, klick auf „Suchen“, dann findet Süzül es.
+Address
+= Adresse
+Search
+= Suchen
+Searching on this PC
+= Dieser PC wird durchsucht
+Use
+= Verwenden
+It is sent to this address only.
+= Er geht nur an diese Adresse.
+Key for the model program
+= Schlüssel des Modellprogramms
+The requests sent to this server.
+= Anfragen, die an diesen Server gingen.
+They cost nothing. The speed depends on your PC.
+= Sie kosten nichts. Wie schnell es geht, hängt von deinem PC ab.
+I found no model program running. Open one and search again, or type its address.
+= Ich habe kein laufendes Modellprogramm gefunden. Öffne es und such noch einmal, oder gib die Adresse ein.
+I found more than one program. Choose one.
+= Ich habe mehrere Programme gefunden. Wähl eins aus.
+Found: {0}.
+= Gefunden: {0}.
+{0} request today
+= {0} Anfrage heute
+{0} requests today
+= {0} Anfragen heute
+Süzül picks a fast one.
+= Süzül nimmt ein schnelles.
+Süzül's choice: {0}
+= Süzüls Wahl: {0}
+Model
+= Modell
+Close
+= Schließen
+Change
+= Ändern
+Getting the list
+= Liste wird geholt
+Let Süzül choose
+= Süzül wählen lassen
+It picks a fast model.
+= Es nimmt ein schnelles Modell.
+Now: {0}. It switches when there is a better one.
+= Jetzt: {0}. Sobald es ein besseres gibt, wechselt Süzül von selbst.
+ · cannot see pictures of the screen
+=  · sieht keine Bilder vom Bildschirm
+There is no model with that name.
+= Ein Modell mit diesem Namen gibt es nicht.
+There are {0} more. Type above to search.
+= Es gibt noch {0} weitere. Tipp oben, um zu suchen.
+Search models
+= Modelle suchen
+Ready
+= Bereit
+Getting ready
+= Wird vorbereitet
+Not ready
+= Nicht bereit
+Süzül does short, known commands by itself; {0} plans the rest.
+= Kurze, bekannte Befehle erledigt Süzül selbst. Um den Rest kümmert sich {0}.
+this model
+= dieses Modell
+Connect your account first.
+= Verbinde zuerst dein Konto.
+Checking the model program.
+= Ich sehe nach dem Modellprogramm.
+Add your key first.
+= Füge zuerst deinen Schlüssel hinzu.
+That did not work. The error was logged.
+= Das hat nicht geklappt. Näheres steht im Fehlerprotokoll.
+
+# BrainServices.cs
+OpenAI
+= OpenAI
+Anthropic
+= Anthropic
+Google
+= Google
+OpenRouter and the company that runs the model you chose
+= OpenRouter und die Firma, die das gewählte Modell betreibt
+Your words, the names in the window and pictures of the screen go to the model program on this PC. Süzül sends them nowhere else.
+= Deine Worte, die Namen im Fenster und Bilder vom Bildschirm gehen an das Modellprogramm auf diesem PC. Süzül schickt sie nirgendwo anders hin.
+This goes through your own Claude app and plan. Süzül has no server of its own.
+= Das läuft über deine eigene Claude-App und dein Abo. Süzül hat keinen eigenen Server.
+Your words, the names and texts in the window you work in and, when needed, a picture of it go to OpenAI. The Codex program on your PC does this with its own ChatGPT sign-in.
+= Deine Worte, die Namen und Texte in dem Fenster, in dem du arbeitest, und bei Bedarf ein Bild davon gehen an OpenAI. Das erledigt das Programm Codex auf deinem PC mit seiner eigenen ChatGPT-Anmeldung.
+Your words, the names and texts in the window you work in and, when needed, a picture of it go straight to {0}.
+= Deine Worte, die Namen und Texte in dem Fenster, in dem du arbeitest, und bei Bedarf ein Bild davon gehen direkt an {0}.
+Use {0}?
+= Möchtest du {0} verwenden?
+this model server
+= diesen Modellserver
+the model on your PC
+= das Modell auf deinem PC
+The Codex program that ChatGPT needs was not found. See the settings
+= Das Programm Codex, das ChatGPT braucht, wurde nicht gefunden. Sieh in den Einstellungen nach
+There is no ChatGPT sign-in in Codex. Sign in from the settings
+= In Codex fehlt die ChatGPT-Anmeldung. Melde dich in den Einstellungen an
+You are not signed in to ChatGPT. Sign in from the settings
+= Du bist nicht bei ChatGPT angemeldet. Melde dich in den Einstellungen an
+The address of the model on your PC cannot be used. Press “Search” in the settings
+= Die Adresse des Modells auf deinem PC funktioniert nicht. Klick in den Einstellungen auf „Suchen“
+There is no key for {0}. Add it in the settings
+= Für {0} gibt es keinen Schlüssel. Füge ihn in den Einstellungen hinzu
+Show where codex.exe is
+= Zeigen, wo codex.exe liegt
+
+# BrainWords.cs
+I opened the settings. Choose my brain there; right now it is {a}.
+= Die Einstellungen sind offen. Dort kannst du mein Gehirn wählen. Im Moment ist es {a}.
+with your own plan
+= mit deinem eigenen Plan
+with your own key
+= mit deinem eigenen Schlüssel
+I'm Süzül. I do short commands by myself. For the rest I ask {a}, {b}. Say “change your brain” to choose another.
+= Ich bin Süzül. Kurze Befehle erledige ich selbst, bei allem anderen frage ich {a}, {b}. Sag „wechsle dein Gehirn“, wenn du ein anderes möchtest.
+I'm Süzül. I do short commands by myself. For the rest I ask {a}. Say “change your brain” to choose another.
+= Ich bin Süzül. Kurze Befehle erledige ich selbst, bei allem anderen frage ich {a}. Sag „wechsle dein Gehirn“, wenn du ein anderes möchtest.
+My brain is {a} already.
+= Mein Gehirn ist schon {a}.
+You need to agree to this first. I opened the settings; the question is there.
+= Dem musst du erst zustimmen. Die Einstellungen sind offen, dort steht die Frage.
+. I did not switch. The settings are open.
+= . Gewechselt habe ich nicht, die Einstellungen sind offen.
+Use {0} as my brain? You pay for what you use, with your own key.
+= Soll {0} mein Gehirn werden? Du zahlst nach Verbrauch, mit deinem eigenen Schlüssel.
+All right, I did not switch.
+= In Ordnung, ich habe nicht gewechselt.
+ I could not save this, so it lasts until Süzül closes.
+=  Speichern konnte ich das nicht, es gilt, bis Süzül beendet wird.
+All right, my brain is Claude again. If it is not connected, press “Connect” in the bar.
+= Gut, mein Gehirn ist wieder Claude. Wenn es nicht verbunden ist, klick in der Leiste auf „Verbinden“.
+All right, my brain is {a} now.
+= Gut, mein Gehirn ist jetzt {a}.
+Codex did not answer in time
+= Codex hat nicht rechtzeitig geantwortet
+You are not signed in to ChatGPT
+= Du bist nicht bei ChatGPT angemeldet
+There is no key for {0}
+= Für {0} gibt es keinen Schlüssel
+The model program on your PC did not answer
+= Das Modellprogramm auf deinem PC hat nicht geantwortet
+
+# ChatGpt.cs
+There is no model available for your ChatGPT account.
+= Für dein ChatGPT-Konto ist kein Modell verfügbar.
+You signed out of ChatGPT, so the question was stopped.
+= Du hast dich bei ChatGPT abgemeldet, deshalb wurde die Frage abgebrochen.
+ChatGPT's answer got too long.
+= Die Antwort von ChatGPT wurde zu lang.
+ChatGPT did not want to answer this.
+= ChatGPT wollte darauf nicht antworten.
+ChatGPT gave an empty answer. Please ask again.
+= ChatGPT hat eine leere Antwort geschickt. Frag bitte noch einmal.
+ChatGPT stopped in the middle of the answer. Try again with a shorter request.
+= ChatGPT hat mitten in der Antwort aufgehört. Versuch es mit einer kürzeren Anfrage.
+ChatGPT cannot be reached. Please check your internet connection.
+= ChatGPT ist nicht erreichbar. Prüf bitte deine Internetverbindung.
+No secure connection to ChatGPT was possible, so nothing was sent.
+= Eine sichere Verbindung zu ChatGPT war nicht möglich, deshalb wurde nichts gesendet.
+ChatGPT did not answer in time. Try again in a moment.
+= ChatGPT hat nicht rechtzeitig geantwortet. Versuch es gleich noch einmal.
+The connection to ChatGPT broke off. Please try again.
+= Die Verbindung zu ChatGPT ist abgerissen. Versuch es bitte noch einmal.
+ChatGPT is very busy right now. Try again in a moment.
+= ChatGPT ist gerade stark ausgelastet. Versuch es gleich noch einmal.
+You have reached a ChatGPT usage limit. You can see it on the Usage page of your ChatGPT settings.
+= Du hast ein Nutzungslimit von ChatGPT erreicht. In deinen ChatGPT-Einstellungen siehst du es auf der Seite „Nutzung“.
+The plan of this ChatGPT account or workspace cannot be used with Süzül.
+= Der Plan dieses ChatGPT-Kontos oder Arbeitsbereichs lässt sich nicht mit Süzül verwenden.
+ChatGPT does not let Süzül use your plan right now.
+= ChatGPT erlaubt Süzül gerade nicht, deinen Plan zu verwenden.
+ChatGPT did not accept the sign-in. Please sign in once more.
+= ChatGPT hat die Anmeldung nicht angenommen. Melde dich bitte noch einmal an.
+ChatGPT did not allow this. It may be closed for your country, account or workspace.
+= ChatGPT hat das nicht erlaubt. Vielleicht ist es für dein Land, dein Konto oder deinen Arbeitsbereich gesperrt.
+The chosen ChatGPT model is not available for this account. Choose another one in the settings.
+= Das gewählte ChatGPT-Modell ist für dieses Konto nicht verfügbar. Wähl in den Einstellungen ein anderes.
+This request is too long for ChatGPT.
+= Diese Anfrage ist zu lang für ChatGPT.
+Your ChatGPT sign-in was not accepted. Sign in again in the settings.
+= Deine ChatGPT-Anmeldung wurde nicht angenommen. Melde dich in den Einstellungen neu an.
+ChatGPT gave an unexpected answer. Please try again.
+= ChatGPT hat unerwartet geantwortet. Versuch es bitte noch einmal.
+
+# ChatGptSignIn.cs
+Using ChatGPT plan
+= ChatGPT-Plan wird verwendet
+Manage usage
+= Nutzung verwalten
+Let Süzül think with your own ChatGPT plan. It counts towards your plan or your ChatGPT credits; Süzül itself charges nothing.
+= Lass Süzül mit deinem eigenen ChatGPT-Plan denken. Das wird auf deinen Plan oder dein ChatGPT-Guthaben angerechnet, Süzül selbst kostet nichts.
+You're using your ChatGPT plan
+= Du verwendest deinen ChatGPT-Plan
+What Süzül asks ChatGPT counts towards your plan. You can manage the usage in your ChatGPT settings.
+= Was Süzül ChatGPT fragt, wird auf deinen Plan angerechnet. Die Nutzung kannst du in deinen ChatGPT-Einstellungen verwalten.
+Got it
+= Verstanden
+ChatGPT account
+= ChatGPT-Konto
+Your saved ChatGPT sign-in could not be read. Sign in again in the settings.
+= Deine gespeicherte ChatGPT-Anmeldung ließ sich nicht lesen. Melde dich in den Einstellungen neu an.
+Your ChatGPT sign-in could not be saved. You will have to sign in again after Süzül closes.
+= Deine ChatGPT-Anmeldung ließ sich nicht speichern. Wenn du Süzül beendest, musst du dich neu anmelden.
+A sign-in is already open in the browser. Finish it or cancel it.
+= Im Browser läuft schon eine Anmeldung. Mach sie fertig oder brich sie ab.
+Süzül cannot write to its folder, so the sign-in could not start.
+= Süzül kann nicht in seinen Ordner schreiben, deshalb konnte die Anmeldung nicht starten.
+Your browser could not be opened. Choose a default browser in Windows and try again.
+= Dein Browser ließ sich nicht öffnen. Wähl in Windows einen Standardbrowser und versuch es noch einmal.
+Your browser is open. Sign in with ChatGPT there and allow it. I'll wait here. If it says that your organization restricts this, cancel and try your personal account.
+= Dein Browser ist offen. Melde dich dort mit ChatGPT an und stimm zu, ich warte. Wenn dort steht, dass deine Organisation das einschränkt, brich ab und nimm dein privates Konto.
+You're back. Checking the sign-in.
+= Da bist du wieder, ich prüfe die Anmeldung.
+The sign-in could not open a port on this PC.
+= Die Anmeldung konnte auf diesem PC keinen Anschluss öffnen.
+The sign-in took too long, so I stopped waiting. Try again when you are ready.
+= Die Anmeldung hat zu lange gedauert, ich warte nicht mehr. Versuch es noch einmal, wenn du so weit bist.
+The organization that manages this ChatGPT account does not allow apps such as Süzül. Its administrator can allow it, or you can sign in with your personal account.
+= Die Organisation, die dieses ChatGPT-Konto verwaltet, erlaubt keine Apps wie Süzül. Der Administrator kann es erlauben, oder du meldest dich mit deinem privaten Konto an.
+You did not allow Süzül to use your ChatGPT plan. That's fine, you can try again later if you like.
+= Du hast deinen ChatGPT-Plan nicht freigegeben, das ist in Ordnung. Du kannst es später jederzeit noch einmal versuchen.
+You chose another ChatGPT account in the browser. Choose the same one, or add it as a new account.
+= Du hast im Browser ein anderes ChatGPT-Konto gewählt. Nimm dasselbe oder füge es als neues Konto hinzu.
+The sign-in could not be finished, ChatGPT gave an unexpected answer. Please try again.
+= Die Anmeldung ließ sich nicht abschließen, ChatGPT hat unerwartet geantwortet. Versuch es bitte noch einmal.
+You are signed in, but the use of your ChatGPT plan was not allowed. Sign in again in the settings to allow it.
+= Du bist angemeldet, aber dein ChatGPT-Plan ist nicht freigegeben. Melde dich in den Einstellungen neu an, um ihn freizugeben.
+Your ChatGPT sign-in has ended. Sign in again in the settings.
+= Deine ChatGPT-Anmeldung ist abgelaufen. Melde dich in den Einstellungen neu an.
+All set, you can go back to Süzül.
+= Alles fertig, du kannst zu Süzül zurück.
+The sign-in did not work.
+= Die Anmeldung hat nicht geklappt.
+Your ChatGPT plan is connected. You can close this tab.
+= Dein ChatGPT-Plan ist verbunden. Du kannst diesen Tab schließen.
+Go back to Süzül and try again.
+= Geh zurück zu Süzül und versuch es noch einmal.
+You are not signed in to ChatGPT. You can sign in in the settings.
+= Du bist nicht bei ChatGPT angemeldet. Anmelden kannst du dich in den Einstellungen.
+The ChatGPT sign-in is being renewed right now. Try again in a moment.
+= Die ChatGPT-Anmeldung wird gerade erneuert. Versuch es gleich noch einmal.
+You are signed out, but the saved sign-in could not be deleted. Disconnect Süzül in your ChatGPT settings.
+= Du bist abgemeldet, aber die gespeicherte Anmeldung ließ sich nicht löschen. Trenn Süzül in deinen ChatGPT-Einstellungen.
+You are signed out on this PC, but ChatGPT did not confirm it. You can disconnect Süzül in your ChatGPT settings.
+= Du bist auf diesem PC abgemeldet, aber ChatGPT hat es nicht bestätigt. Du kannst Süzül in deinen ChatGPT-Einstellungen trennen.
+
+# CodexModel.cs
+Codex closed several times in a row. Try again in a minute, and update Codex if it keeps happening.
+= Codex hat sich mehrmals hintereinander beendet. Versuch es in einer Minute noch einmal. Wenn es so bleibt, aktualisiere Codex.
+Codex shows no model for your ChatGPT account.
+= Codex zeigt für dein ChatGPT-Konto kein Modell an.
+Codex is set to use a server that is not OpenAI's. I did not send your words there.
+= In den Einstellungen von Codex steht ein anderer Server als der von OpenAI. Dorthin habe ich deine Worte nicht geschickt.
+There is no ChatGPT sign-in in Codex. Sign in from the settings.
+= In Codex fehlt die ChatGPT-Anmeldung. Melde dich in den Einstellungen an.
+Codex is signed in to another service. Süzül only uses a sign-in with ChatGPT.
+= Codex ist bei einem anderen Dienst angemeldet. Süzül nimmt nur die Anmeldung mit ChatGPT.
+Codex is signed in with an API key, not with your ChatGPT plan. Every question would cost money that way, so I did not ask.
+= Codex ist mit einem API-Schlüssel angemeldet, nicht mit deinem ChatGPT-Plan. So würde jede Frage extra kosten, deshalb habe ich nicht gefragt.
+Codex stopped in the middle of the question. Please try again.
+= Codex hat mitten in der Frage aufgehört. Versuch es bitte noch einmal.
+ChatGPT wanted to do something with Codex instead of answering. I stopped it.
+= ChatGPT wollte mit Codex etwas tun, statt zu antworten. Ich habe es gestoppt.
+Your ChatGPT plan is used up. I did not spend your credits; you can allow it in the settings.
+= Dein ChatGPT-Plan ist aufgebraucht. Dein Guthaben habe ich nicht angerührt. Du kannst es in den Einstellungen erlauben.
+{0} limit: {1}% used{2}.
+= {0}Limit: {1} % verbraucht{2}.
+, renews 
+= , neu ab 
+Monthly
+= Monats-
+Weekly
+= Wochen-
+Daily
+= Tages-
+-day
+= -Tage-
+-hour
+= -Stunden-
+-minute
+= -Minuten-
+HH:mm
+= HH:mm
+Codex gave a sign-in page that is not OpenAI's. I did not open it.
+= Codex hat eine Anmeldeseite genannt, die nicht zu OpenAI gehört. Ich habe sie nicht geöffnet.
+Your browser is open. Sign in with your ChatGPT account on OpenAI's page. I'll wait here.
+= Dein Browser ist offen. Melde dich auf der Seite von OpenAI mit deinem ChatGPT-Konto an, ich warte.
+The sign-in with ChatGPT was not completed. Would you like to try again?
+= Die Anmeldung mit ChatGPT wurde nicht abgeschlossen. Möchtest du es noch einmal versuchen?
+Codex closed unexpectedly. Please try again.
+= Codex hat sich unerwartet beendet. Versuch es bitte noch einmal.
+Codex does not show the chosen ChatGPT model. Choose another one in the settings.
+= Codex zeigt das gewählte ChatGPT-Modell nicht an. Wähl in den Einstellungen ein anderes.
+This version of Codex does not work with Süzül. Update Codex and try again.
+= Diese Version von Codex läuft nicht mit Süzül. Aktualisiere Codex und versuch es noch einmal.
+Codex did not answer in time. Try again in a moment.
+= Codex hat nicht rechtzeitig geantwortet. Versuch es gleich noch einmal.
+Codex gave an unexpected answer. Please try again.
+= Codex hat unerwartet geantwortet. Versuch es bitte noch einmal.
+You have reached the usage limit of your ChatGPT plan.
+= Du hast das Nutzungslimit deines ChatGPT-Plans erreicht.
+ It renews: 
+=  Neu ab: 
+Your ChatGPT workspace has reached its spending limit.
+= Das Ausgabenlimit deines ChatGPT-Arbeitsbereichs ist erreicht.
+ChatGPT did not allow this. It may be closed for your country, your account or by your company's administrator.
+= ChatGPT hat das nicht erlaubt. Vielleicht ist es für dein Land, dein Konto oder von eurem Administrator gesperrt.
+
+# CodexPage.cs
+Way
+= Weg
+Questions go through Codex on your PC. Codex is OpenAI's own program, and it keeps your sign-in.
+= Die Fragen laufen über Codex auf deinem PC. Codex ist das eigene Programm von OpenAI und bewahrt auch deine Anmeldung auf.
+Süzül connects to OpenAI itself. OpenAI does not allow that for every plan and company account.
+= Süzül verbindet sich selbst mit OpenAI. OpenAI erlaubt das nicht bei jedem Plan und jedem Firmenkonto.
+With Codex
+= Mit Codex
+Directly
+= Direkt
+Sign-in does not work? Try it with Codex
+= Anmeldung klappt nicht? Versuch es mit Codex
+You can see the limit in your ChatGPT settings.
+= Das Limit siehst du in deinen ChatGPT-Einstellungen.
+Codex was not found
+= Codex wurde nicht gefunden
+It is OpenAI's own program. Süzül does not download it; install it from OpenAI's page, then look again.
+= Es ist das eigene Programm von OpenAI. Süzül lädt es nicht herunter. Installiere es von der Seite von OpenAI und lass dann noch einmal suchen.
+Look again
+= Noch einmal suchen
+OpenAI's page to install it
+= Installationsseite von OpenAI
+Show the file
+= Datei zeigen
+Your {a} plan is being used.
+= Verwendet wird dein Plan: {a}.
+ If you stop here, you stay signed in to Codex.
+=  Wenn du hier aufhörst, bleibt deine Anmeldung in Codex bestehen.
+Stop using it
+= Nicht mehr verwenden
+This account belongs to a company or school. Its administrator decides whether it may be used with Süzül.
+= Dieses Konto gehört einer Firma oder Schule. Ob es mit Süzül verwendet werden darf, entscheidet dort der Administrator.
+Faster
+= Schneller
+It uses more of your plan.
+= Verbraucht mehr von deinem Plan.
+Use my credits too
+= Auch mein Guthaben nutzen
+When your plan is used up, your ChatGPT credits are spent.
+= Ist dein Plan aufgebraucht, wird dein ChatGPT-Guthaben genommen.
+Account
+= Konto
+Asking Codex.
+= Codex wird gefragt.
+That did not work
+= Das hat nicht geklappt
+The reason is written above.
+= Den Grund siehst du oben.
+Try again
+= Noch einmal versuchen
+The sign-in page of OpenAI opens in your browser.
+= Die Anmeldeseite von OpenAI öffnet sich in deinem Browser.
+Codex uses an API key
+= Codex verwendet einen API-Schlüssel
+Codex keeps the sign-in. Süzül sees neither your password nor your key.
+= Codex bewahrt die Anmeldung auf. Süzül sieht weder dein Passwort noch deinen Schlüssel.
+Süzül does not use it, because every question would cost extra. If you sign in with ChatGPT, Codex's own sign-in changes too.
+= Süzül nimmt ihn nicht, weil dann jede Frage extra kosten würde. Wenn du dich mit ChatGPT anmeldest, ändert sich auch die Anmeldung in Codex.
+This is not codex.exe.
+= Das ist nicht codex.exe.
+This way needs OpenAI's Codex program.
+= Dieser Weg braucht das Programm Codex von OpenAI.
+Codex has an API key, but no sign-in with ChatGPT.
+= Codex hat einen API-Schlüssel, aber keine Anmeldung mit ChatGPT.
+Starting Codex.
+= Codex wird gestartet.
+
+# CodexServer.cs
+OpenAI's Codex program was not found on your PC. The settings show the page to install it.
+= Das Programm Codex von OpenAI wurde auf deinem PC nicht gefunden. In den Einstellungen steht die Seite, von der du es installieren kannst.
+The Codex program I found has no valid OpenAI signature, so I did not start it. Install Codex again from OpenAI's page.
+= Das Programm Codex, das ich gefunden habe, trägt keine gültige Signatur von OpenAI. Deshalb habe ich es nicht gestartet. Installiere Codex neu von der Seite von OpenAI.
+The Codex program could not be started. A security program may have blocked it.
+= Das Programm Codex ließ sich nicht starten. Vielleicht hat ein Sicherheitsprogramm es blockiert.
+
+# DirectBrain.cs
+{a} is not ready
+= {a} ist nicht bereit
+Claude is not connected
+= Claude ist nicht verbunden
+Süzül's brain stopped. The error was logged. Please restart Süzül.
+= Süzüls Gehirn ist stehen geblieben, der Fehler steht im Protokoll. Starte Süzül neu.
+{0} could not finish this in {1} tries
+= {0} hat das in {1} Versuchen nicht geschafft
+{0} gave no steps I can follow. Try saying it differently
+= {0} hat keine brauchbaren Schritte geliefert. Sag es einmal anders
+{0} was not used. You can choose another brain in the settings
+= {0} wurde nicht verwendet. In den Einstellungen kannst du ein anderes Gehirn wählen
+Your limit of {0} requests for today is reached. You can raise it in the settings
+= Dein Limit von {0} Anfragen für heute ist erreicht. In den Einstellungen kannst du es erhöhen
+{0} did not answer in time. Try again in a moment
+= {0} hat nicht rechtzeitig geantwortet. Versuch es gleich noch einmal
+Something unexpected went wrong with {0}. It was logged
+= Bei {0} ist etwas Unerwartetes schiefgegangen. Es steht im Fehlerprotokoll
+
+# Gemini.cs
+You have used up {0} for today. Try again tomorrow or choose a faster model in the settings.
+= Für heute ist deine Nutzung von {0} aufgebraucht. Versuch es morgen wieder oder wähl in den Einstellungen ein schnelleres Modell.
+Google did not allow this for your account or country. You can look at your account and billing in AI Studio.
+= Google hat das für dein Konto oder dein Land nicht erlaubt. Konto und Abrechnung kannst du dir in AI Studio ansehen.
+
+# KeyModel.cs
+There is no key for {0}. Please add it in the settings.
+= Für {0} gibt es keinen Schlüssel. Füge ihn bitte in den Einstellungen hinzu.
+{0} sent an empty answer. Please try again.
+= {0} hat eine leere Antwort geschickt. Versuch es bitte noch einmal.
+There is no model your {0} account can use.
+= Dein Konto bei {0} hat kein Modell, das es nutzen kann.
+The proxy of your network did not allow the connection. Please check the proxy setting of Windows.
+= Der Proxy deines Netzwerks hat die Verbindung nicht zugelassen. Prüf bitte die Proxyeinstellung von Windows.
+The date or time of your PC looks wrong, so no secure connection was possible. Nothing was sent.
+= Datum oder Uhrzeit deines PCs scheinen falsch zu sein, deshalb war keine sichere Verbindung möglich. Es wurde nichts gesendet.
+No secure connection to {0} was possible, so nothing was sent. A security program may be in the way.
+= Eine sichere Verbindung zu {0} war nicht möglich, deshalb wurde nichts gesendet. Vielleicht steht ein Sicherheitsprogramm dazwischen.
+{0} did not answer in time. Try again in a moment.
+= {0} hat nicht rechtzeitig geantwortet. Versuch es gleich noch einmal.
+The connection to {0} broke off. Please try again.
+= Die Verbindung zu {0} ist abgerissen. Versuch es bitte noch einmal.
+A web page answered instead of {0}. Your network may want you to sign in first.
+= Statt {0} hat eine Webseite geantwortet. Vielleicht verlangt dein Netzwerk zuerst eine Anmeldung.
+{0} sent an unexpected answer. Please try again.
+= {0} hat unerwartet geantwortet. Versuch es bitte noch einmal.
+{0} did not allow this. The permissions of your key or your country may not include it.
+= {0} hat das nicht erlaubt. Vielleicht fehlt deinem Schlüssel das Recht dazu, oder es ist in deinem Land gesperrt.
+{0} is very busy right now. Try again in a moment.
+= {0} ist gerade stark ausgelastet. Versuch es gleich noch einmal.
+{0} did not accept this request. The details are in the error log.
+= {0} hat diese Anfrage nicht angenommen. Einzelheiten stehen im Fehlerprotokoll.
+{0} cannot be reached. Please check your internet connection.
+= {0} ist nicht erreichbar. Prüf bitte deine Internetverbindung.
+The {0} key was not accepted. It may have been deleted or copied in part, add it again in the settings.
+= Der Schlüssel für {0} wurde nicht angenommen. Vielleicht ist er gelöscht oder nur zum Teil kopiert. Füge ihn in den Einstellungen neu hinzu.
+Your {0} account has no credit left or has reached its spending limit.
+= Dein Konto bei {0} hat kein Guthaben mehr oder sein Ausgabenlimit erreicht.
+The chosen model is not in your {0} account or was retired. Choose another one in the settings.
+= Das gewählte Modell gibt es in deinem Konto bei {0} nicht oder nicht mehr. Wähl in den Einstellungen ein anderes.
+This request is too long for the chosen model.
+= Diese Anfrage ist zu lang für das gewählte Modell.
+You have reached the limit of {0}. Try again a little later.
+= Das Limit von {0} ist erreicht. Versuch es etwas später noch einmal.
+You have reached the limit of {0}. 
+= Das Limit von {0} ist erreicht. 
+Try again in {0}.
+= Versuch es in {0} noch einmal.
+ second
+=  Sekunde
+ seconds
+=  Sekunden
+ minutes
+=  Minuten
+ hours
+=  Stunden
+{0} did not want to answer this.
+= {0} wollte darauf nicht antworten.
+The answer became too long and stopped in the middle. Can you ask for something shorter?
+= Die Antwort wurde zu lang und brach mittendrin ab. Frag bitte etwas Kürzeres.
+
+# LocalServer.cs
+I do not understand this address. It should look like this: 
+= Diese Adresse verstehe ich nicht. Sie sollte so aussehen: 
+An open connection (http) is only possible to a program on this PC. The address of another computer must begin with https://.
+= Eine unverschlüsselte Verbindung (http) geht nur zu einem Programm auf diesem PC. Die Adresse eines anderen Computers muss mit https:// beginnen.
+This address is outside your PC: {0}. Your words, the names in the window and pictures of the screen go there. Only use an address whose owner you know.
+= Diese Adresse liegt außerhalb deines PCs: {0}. Deine Worte, die Namen im Fenster und Bilder vom Bildschirm gehen dorthin. Nimm nur eine Adresse, deren Besitzer du kennst.
+This model on your PC cannot see pictures. Choose one that can in the settings.
+= Dieses Modell auf deinem PC kann keine Bilder sehen. Wähl in den Einstellungen eins, das es kann.
+This model does not run on your PC but on the internet. Choose one on your PC in the settings.
+= Dieses Modell läuft nicht auf deinem PC, sondern im Internet. Wähl in den Einstellungen eins auf deinem PC.
+The model program is running but has no model. Download one in that program first.
+= Das Modellprogramm läuft, hat aber kein Modell. Lade dort zuerst eins herunter.
+I could not reach the model program on your PC. Is Ollama or LM Studio running?
+= Ich habe das Modellprogramm auf deinem PC nicht erreicht. Läuft Ollama oder LM Studio?
+The model server cannot be reached. Please check the address and your connection.
+= Der Modellserver ist nicht erreichbar. Prüf bitte die Adresse und deine Verbindung.
+The model program needs a key, or did not accept the one you entered.
+= Das Modellprogramm verlangt einen Schlüssel oder hat deinen nicht angenommen.
+The chosen model is not in this program. Choose another one in the settings.
+= Das gewählte Modell gibt es in diesem Programm nicht. Wähl in den Einstellungen ein anderes.
+This request is longer than the model on your PC can keep in mind. Can you set the context length to at least 8192 in the model program?
+= Diese Anfrage ist länger, als das Modell auf deinem PC sich merken kann. Stell bitte im Modellprogramm die Kontextlänge auf mindestens 8192.
+The model on your PC stopped while answering. There may be too little memory, can you try a smaller model?
+= Das Modell auf deinem PC hat beim Antworten aufgehört. Vielleicht reicht der Speicher nicht. Versuch es mit einem kleineren Modell.
+
+# Models.cs
+Paste your key here first.
+= Füge hier zuerst deinen Schlüssel ein.
+There is a space or a stray character in the key. Copy only the key and paste it again.
+= Im Schlüssel steckt ein Leerzeichen oder ein anderes Zeichen. Kopier nur den Schlüssel und füge ihn noch einmal ein.
+This is not an API key but the sign-in of your Claude plan. Your plan works in Süzül only through your own Claude app, so do not enter it here.
+= Das ist kein API-Schlüssel, sondern die Anmeldung deines Claude-Abos. Es läuft in Süzül nur über deine eigene Claude-App. Gib sie hier nicht ein.
+This is an admin key, models do not work with it. Create a normal API key for Süzül.
+= Das ist ein Administratorschlüssel, damit laufen keine Modelle. Erstell für Süzül einen normalen API-Schlüssel.
+This looks like a sign-in token, not an API key. Do not paste it anywhere.
+= Das sieht nach einem Anmeldetoken aus, nicht nach einem API-Schlüssel. Füge es nirgendwo ein.
+This looks like a {0} key, so I did not send it. Paste it under {0} instead.
+= Das sieht nach einem Schlüssel für {0} aus, deshalb habe ich ihn nicht gesendet. Füge ihn dort ein, wo {0} steht.
+The key looks incomplete. Copy all of it and paste it again.
+= Der Schlüssel sieht unvollständig aus. Kopier ihn ganz und füge ihn noch einmal ein.
+It counts towards your plan; Süzül itself charges nothing. When the plan is used up, it touches your ChatGPT credits only if you allow it. With a company plan, its administrator decides whether this is allowed.
+= Das wird auf deinen Plan angerechnet, Süzül selbst kostet nichts. Ist der Plan aufgebraucht, geht es nur an dein ChatGPT-Guthaben, wenn du es erlaubst. Bei einem Firmenplan entscheidet der Administrator, ob das erlaubt ist.
+It counts towards your plan or your ChatGPT credits; Süzül itself charges nothing. OpenAI still calls this way a preview: it may not be open for every account and country.
+= Das wird auf deinen Plan oder dein ChatGPT-Guthaben angerechnet, Süzül selbst kostet nichts. OpenAI nennt diesen Weg noch eine Vorschau: Vielleicht ist er nicht für jedes Konto und Land offen.
+You pay for what you use, separately from a ChatGPT plan. Your OpenAI account needs credit.
+= Du zahlst nach Verbrauch, unabhängig von einem ChatGPT-Plan. Dein OpenAI-Konto braucht Guthaben.
+You pay for what you use, separately from a Claude plan. If you have a plan, connecting the Claude app is enough and no key is needed.
+= Du zahlst nach Verbrauch, unabhängig von einem Claude-Abo. Mit Abo reicht es, die Claude-App zu verbinden, dann brauchst du keinen Schlüssel.
+Google has a free tier. In the free tier Google may use what you write to improve its products.
+= Google hat eine kostenlose Stufe. Dort darf Google das, was du schreibst, zur Verbesserung seiner Produkte verwenden.
+You pay for what you use. The model you choose sets the price.
+= Du zahlst nach Verbrauch, den Preis bestimmt das gewählte Modell.
+Free. It needs Ollama, LM Studio or a similar program that already runs on your PC. The speed depends on your PC.
+= Kostenlos. Du brauchst Ollama, LM Studio oder ein ähnliches Programm, das schon auf deinem PC läuft. Wie schnell es geht, hängt von deinem PC ab.
+
+# OpenRouter.cs
+The spending limit of this {0} key is used up.
+= Das Ausgabenlimit dieses Schlüssels für {0} ist aufgebraucht.
+
+# Secrets.cs
+Your saved sign-in could not be opened on this PC. Please add it again in the settings.
+= Deine gespeicherte Anmeldung ließ sich auf diesem PC nicht öffnen. Füge sie bitte in den Einstellungen noch einmal hinzu.
+Your saved sign-in cannot be read right now. Try again in a moment.
+= Deine gespeicherte Anmeldung lässt sich gerade nicht lesen. Versuch es gleich noch einmal.
+
+# Assistant.cs
+Stopped for your new command
+= Abgebrochen, es kam ein neuer Befehl
+Stopped
+= Gestoppt
+Computer commands: open Chrome, save, volume down, fix this, start dictation. 
+= Computerbefehle: Öffne Chrome, speichern, leiser, korrigier das, Diktat starten. 
+Süzül is closing
+= Süzül wird beendet
+Unexpected error: 
+= Unerwarteter Fehler: 
+Forgotten. Say it again and I'll ask {a} afresh
+= Vergessen. Sag es noch einmal, dann frage ich {a} neu
+I had not remembered the last thing I did. Tell me what you want
+= Was ich zuletzt gemacht habe, weiß ich nicht mehr. Sag mir, was du möchtest
+Not done, you did not approve it
+= Nicht gemacht, du hast nicht zugestimmt
+Could not be completed
+= Das ließ sich nicht abschließen
+Steps done
+= Schritte erledigt
+Nothing was done
+= Es wurde nichts gemacht
+Done
+= Fertig
+{a} could not finish in {b} tries
+= {a} hat es in {b} Versuchen nicht geschafft
+{a} did not answer
+= {a} hat nicht geantwortet
+I could not finish it here. 
+= Das habe ich hier nicht fertig bekommen. 
+. The settings show why
+= . In den Einstellungen steht, warum
+I could not finish it here and Claude is not connected
+= Das habe ich hier nicht fertig bekommen, und Claude ist nicht verbunden
+Claude is not connected. Press “Connect”
+= Claude ist nicht verbunden. Klick auf „Verbinden“
+{a} is waking up…
+= {a} wacht auf …
+{a} is thinking…
+= {a} denkt nach …
+Waiting for {a}. It will be done once connected
+= Ich warte auf {a}. Sobald die Verbindung steht, wird es gemacht
+memory
+= Gedächtnis
+here
+= hier
+ s
+=  s
+
+# CopyHistory.cs
+You have not copied any text since Süzül started.
+= Seit Süzül läuft, hast du noch keinen Text kopiert.
+What you copied:
+= Das hast du kopiert:
+\n\nThere are {a} more before these.
+= \n\nUnd davor noch {a} weitere.
+\n\nJust say “paste number 2”.
+= \n\nSag einfach „füge Nummer 2 ein“.
+Remembering what you copy is off. You can turn it on in Settings > Privacy and safety.
+= Ich merke mir gerade nicht, was du kopierst. Einschalten kannst du das unter Einstellungen > Daten und Sicherheit.
+I forgot what you copied. What is on the clipboard now stays.
+= Ich habe vergessen, was du kopiert hast. Was gerade in der Zwischenablage ist, bleibt.
+There was nothing to forget.
+= Es gab nichts zu vergessen.
+There is no link in what you copied.
+= In dem, was du kopiert hast, ist kein Link.
+There is no email address in what you copied.
+= In dem, was du kopiert hast, ist keine E-Mail-Adresse.
+There is no phone number in what you copied.
+= In dem, was du kopiert hast, ist keine Telefonnummer.
+There is no number in what you copied.
+= In dem, was du kopiert hast, ist keine Nummer.
+There is no address in what you copied.
+= In dem, was du kopiert hast, ist keine Adresse.
+I don't have anything you copied before that.
+= An einen Text, den du davor kopiert hast, erinnere ich mich nicht.
+There is no number {a} in the list. Say “show what I copied” to see it.
+= Eine Nummer {a} gibt es in der Liste nicht. Sag „zeig, was ich kopiert habe“, dann siehst du sie.
+Paste a text here that you copied earlier?
+= Hier einen Text einfügen, den du früher kopiert hast?
+
+# Errands.cs
+That time is over today. You can say it for tomorrow.
+= Diese Uhrzeit ist heute schon vorbei. Du kannst es für morgen sagen.
+At what time? For example: “at 8 am”.
+= Um wie viel Uhr? Zum Beispiel: „um 8 Uhr morgens“.
+\nShall I do it then without asking again?
+= \nSoll ich es dann machen, ohne noch einmal zu fragen?
+\n{a} has to be connected at that time for this.
+= \nDafür muss {a} zu dieser Zeit verbunden sein.
+OK, I did not set it.
+= Gut, ich habe es nicht eingeplant.
+The computer was asleep
+= Der Computer war im Energiesparmodus
+ could not be done: 
+=  ging nicht: 
+ was not done, the computer was asleep at that time.
+=  wurde nicht gemacht, der Computer war zu der Zeit im Energiesparmodus.
+It was time for {a}, but that needs {b}, which is not connected. I did not do it.
+= Es war Zeit für {a}, aber das braucht {b}, und die Verbindung fehlt. Ich habe es nicht gemacht.
+It is time: {a}\nShall I do it now?
+= Es ist so weit: {a}\nSoll ich es jetzt machen?
+ was not done, you did not say yes.
+=  wurde nicht gemacht, du hast nicht Ja gesagt.
+ was not done, something else was running.
+=  wurde nicht gemacht, es lief gerade etwas anderes.
+ was not done, other things came first.
+=  wurde nicht gemacht, anderes kam dazwischen.
+Doing this in a moment: {a}\nPress Esc or say “never mind” to stop it.
+= Das mache ich gleich: {a}\nZum Abbrechen Esc drücken oder „vergiss es“ sagen.
+Doing this in a moment: 
+= Das mache ich gleich: 
+In a moment: {a} · Esc: stop
+= Gleich: {a} · Esc: abbrechen
+
+# Eyes.cs
+(text box)
+= (Textfeld)
+File Explorer
+= Datei-Explorer
+
+# FileFinder.cs
+The list is not that long.
+= So lang ist die Liste nicht.
+Looking for the file
+= Ich suche die Datei
+I found many files, these are the newest:
+= Ich habe viele Dateien gefunden, das sind die neuesten:
+Here it is:
+= Hier ist sie:
+I found {a} files:
+= Ich habe {a} Dateien gefunden:
+\n\nSay “open it” and I'll open it.
+= \n\nSag „öffne sie“, dann öffne ich sie.
+\n\nSay “open the second one”, for example.
+= \n\nSag zum Beispiel „öffne die zweite“.
+I found no screenshot like that.
+= So einen Screenshot habe ich nicht gefunden.
+I found no file called “{a}”.
+= Ich habe keine Datei mit dem Namen „{a}“ gefunden.
+I found no file like that.
+= So eine Datei habe ich nicht gefunden.
+today 
+= heute 
+yesterday 
+= gestern 
+Opening {a}
+= Wird geöffnet: {a}
+“{a}” may be a program or a script. Open it?
+= „{a}“ könnte ein Programm oder ein Skript sein. Trotzdem öffnen?
+
+# Hands.cs
+Working in {a}
+= Ich arbeite in {a}
+Clicking {a}
+= Klick auf {a}
+Double-clicking {a}
+= Doppelklick auf {a}
+Right-clicking {a}
+= Rechtsklick auf {a}
+Pointing at {a}
+= Maus auf {a}
+Switching on {a}
+= Wird eingeschaltet: {a}
+Switching off {a}
+= Wird ausgeschaltet: {a}
+Drawing
+= Ich zeichne
+Dragging {a}
+= Ich ziehe {a}
+Typing
+= Ich tippe
+Putting the new text in place
+= Ich setze den neuen Text ein
+Pasting what you copied
+= Ich füge ein, was du kopiert hast
+Key: {a}
+= Taste: {a}
+Scrolling
+= Ich scrolle
+Waiting for {a}
+= Ich warte auf {a}
+Arranging the window
+= Ich ordne das Fenster an
+Arranging the windows
+= Ich ordne die Fenster an
+Menu: {a}
+= Menü: {a}
+Closing {a}
+= Wird geschlossen: {a}
+Numbering the buttons
+= Ich verteile die Nummern
+Click a spot whose name I can't read? ({a})
+= Auf eine Stelle klicken, deren Namen ich nicht lesen kann? ({a})
+Press “{a}”? ({b})
+= Auf „{a}“ klicken? ({b})
+Waiting until you let go of the mouse
+= Ich warte, bis du die Maus loslässt
+Delete “{a}”?
+= „{a}“ löschen?
+a spot whose name I can't read
+= eine Stelle ohne lesbaren Namen
+Press “{a}”? {b} ({c})
+= „{a}“ drücken? {b} ({c})
+It may close the window.
+= Das könnte das Fenster schließen.
+This button has no name.
+= Diese Schaltfläche hat keinen Namen.
+“{a}” has {b} windows open. Close all of them?
+= Von „{a}“ sind {b} Fenster offen. Alle schließen?
+Settings
+= Einstellungen
+Open “{a}”?
+= „{a}“ öffnen?
+
+# HandsText.cs
+Open this address after your text was read: {a}
+= Nach dem Lesen deines Textes diese Adresse öffnen: {a}
+Reading the selected text
+= Ich lese den markierten Text
+Reading the clipboard
+= Ich lese die Zwischenablage
+Show the text on the clipboard to {a}?
+= Darf {a} den Text aus der Zwischenablage sehen?
+Reading {a}
+= Ich lese {a}
+
+# Helpers.cs
+{a} was damaged, so I started a new one. The old one is kept as {b}.bad.
+= {a} war beschädigt, ich habe neu begonnen. Der alte Stand liegt unter {b}.bad.
+There is nothing left to undo.
+= Es gibt nichts mehr rückgängig zu machen.
+
+# Instant.cs
+Brightness up
+= Bildschirm heller
+Brightness down
+= Bildschirm dunkler
+Set the brightness to {a}
+= Helligkeit auf {a} stellen
+Lock the computer
+= Computer sperren
+Put the computer to sleep
+= Computer in den Energiesparmodus versetzen
+Turn the screen off
+= Bildschirm ausschalten
+Empty the recycle bin
+= Papierkorb leeren
+Save as
+= Speichern unter
+Save a screenshot
+= Screenshot speichern
+I could not read the volume. You can say “set the volume to 30”.
+= Die Lautstärke konnte ich nicht ablesen. Du kannst sagen: „Lautstärke auf 30“.
+This computer has no battery.
+= Dieser Computer hat keinen Akku.
+Windows does not say how full the battery is.
+= Windows verrät nicht, wie voll der Akku ist.
+The battery is at {a}%
+= Der Akku steht bei {a} %
+, full and plugged in.
+= , voll und am Netz.
+ and plugged in.
+=  und hängt am Netz.
+, about {a} left.
+= , das reicht noch etwa {a}.
+I could not read the disks.
+= Ich konnte die Laufwerke nicht lesen.
+There is no disk {a}.
+= Ein Laufwerk {a} gibt es nicht.
+: {a} free of {b}.
+= : {a} von {b} frei.
+ Almost full.
+=  Fast voll.
+You are connected to the internet.
+= Das Internet geht, du bist verbunden.
+No internet. The computer is not on any network.
+= Kein Internet, der Computer ist in keinem Netzwerk.
+You are on a network, but there is no internet.
+= Du bist in einem Netzwerk, aber ohne Internet.
+You are on a network. Windows does not say whether it reaches the internet.
+= Du bist in einem Netzwerk. Ob es ins Internet kommt, verrät Windows nicht.
+The computer is not on any network, so it has no address.
+= Der Computer ist in keinem Netzwerk, also hat er keine Adresse.
+This computer's address on your network is {a}. Websites see a different one.
+= In deinem Netzwerk hat dieser Computer die Adresse {a}. Websites sehen eine andere.
+The computer has been on for {a}.
+= Der Computer läuft schon {a}.
+Screenshot 
+= Screenshot 
+Locking
+= Wird gesperrt
+Put the computer to sleep? What I am watching would stop.
+= Den Computer in den Energiesparmodus versetzen? Was ich gerade beobachte, würde dann abbrechen.
+Put the computer to sleep?
+= Den Computer in den Energiesparmodus versetzen?
+Going to sleep
+= Energiesparmodus kommt
+This computer may go to sleep with its screen, and what I am watching could stop. Turn it off anyway?
+= Mit dem Bildschirm könnte auch der Computer in den Energiesparmodus gehen, dann bricht ab, was ich beobachte. Trotzdem ausschalten?
+Turning the screen off
+= Bildschirm geht aus
+Taking a picture of the screen
+= Ich mache ein Bild vom Bildschirm
+Saved: {a}\nSay “open the last screenshot” to see it.
+= Gespeichert: {a}\nSag „öffne den letzten Screenshot“, dann siehst du es.
+Setting the brightness
+= Ich stelle die Helligkeit ein
+This screen does not let the computer change its brightness. Use the buttons on the screen itself.
+= Bei diesem Bildschirm kann der Computer die Helligkeit nicht ändern. Nimm die Tasten am Bildschirm selbst.
+The brightness is at {a}%. The other screen does not let me change it.
+= Die Helligkeit steht bei {a} %. Am anderen Bildschirm kann ich sie nicht ändern.
+The brightness is at {a}%.
+= Die Helligkeit steht bei {a} %.
+The recycle bin is already empty.
+= Der Papierkorb ist schon leer.
+Empty the recycle bin? This cannot be undone.
+= Den Papierkorb leeren? Das lässt sich nicht rückgängig machen.
+There are {a} items in the recycle bin ({b}). Delete all of them for good?
+= Elemente im Papierkorb: {a} ({b}). Endgültig löschen?
+Emptying the recycle bin
+= Ich leere den Papierkorb
+The recycle bin is empty.
+= Der Papierkorb ist leer.
+Opening “save as”
+= Ich öffne „Speichern unter“
+{a} is open. If nothing plays, choose a song.
+= {a} ist offen. Wenn nichts spielt, wähl einen Song aus.
+
+# Intents.cs
+dddd, MMMM d, yyyy
+= dddd, d. MMMM yyyy
+It is 
+= Es ist 
+Tomorrow is 
+= Morgen ist 
+Today is 
+= Heute ist 
+ and 
+=  und 
+Here
+= Hier
+ (where)
+=  (wo)
+https://en.wikipedia.org/w/index.php?search=
+= https://de.wikipedia.org/w/index.php?search=
+weather in {a}
+= Wetter in {a}
+
+# Layout.cs
+There is only one screen
+= Es gibt nur einen Bildschirm
+Only one screen is connected.
+= Es ist nur ein Bildschirm angeschlossen.
+There is no window change to undo.
+= Es gibt keine Fensteränderung, die ich zurücknehmen könnte.
+No window is minimized.
+= Es ist kein Fenster minimiert.
+Setting the reminder
+= Ich stelle die Erinnerung
+
+# Learner.cs
+All right, I did not do it.
+= Gut, ich habe es nicht gemacht.
+Type “{a}”?
+= „{a}“ schreiben?
+All right, I stopped watching. Nothing was kept.
+= Gut, ich schaue nicht mehr zu. Behalten habe ich nichts.
+I removed the last step. Still watching.
+= Den letzten Schritt habe ich entfernt. Ich schaue weiter zu.
+There are no steps yet.
+= Es gibt noch keine Schritte.
+I am watching already. Say “done” when you have finished.
+= Ich schaue schon zu. Sag „fertig“, wenn du so weit bist.
+{a} steps so far.
+= Schritte bis jetzt: {a}.
+There is no such job.
+= So eine Aufgabe gibt es nicht.
+When you say “{a}” I do this: {b}
+= Wenn du „{a}“ sagst, mache ich das: {b}
+Shall I do it? You can also say “call it …”.
+= Soll ich es machen? Du kannst auch „nenn es …“ sagen.
+Shall I do it? You can also say “delete step {a}” or “call it …”.
+= Soll ich es machen? Du kannst auch „lösche Schritt {a}“ oder „nenn es …“ sagen.
+“{a}” already exists. Shall I learn it from scratch?
+= „{a}“ gibt es schon. Soll ich es neu lernen?
+All right, the old one stays.
+= Gut, das alte bleibt.
+Watching is not available here.
+= Zuschauen geht hier nicht.
+I am watching already.
+= Ich schaue schon zu.
+Windows did not let me watch: 
+= Windows hat mich nicht zuschauen lassen: 
+I'm watching. Do it once, and start by opening the program if you can. Say “done” or press Esc twice when you finish.\n\nI do not watch passwords or private windows. What you type stays on this PC, as part of the lesson. If I get stuck when I do the job later, I'll ask {a} about the remaining steps.
+= Ich schaue zu. Mach es einmal vor, am besten beginnst du damit, das Programm zu öffnen. Sag am Ende „fertig“ oder drück zweimal Esc.\n\nBei Passwörtern und privaten Fenstern schaue ich weg. Was du tippst, bleibt auf diesem PC, in der Aufgabe. Wenn ich später dabei hängen bleibe, frage ich {a} nach den restlichen Schritten.
+Password box, not watching
+= Passwortfeld, ich schaue weg
+Admin window, not watching
+= Administratorfenster, ich sehe nichts
+Private window, not watching
+= Privates Fenster, ich schaue weg
+I am not watching now.
+= Ich schaue gerade nicht zu.
+The program I watched did not answer, so I could not learn it. Can you show it once more?
+= Das Programm hat nicht geantwortet, deshalb konnte ich es nicht lernen. Zeigst du es mir noch einmal?
+Five minutes are up, so I stopped watching.\n
+= Fünf Minuten sind um, ich schaue nicht mehr zu.\n
+That was a hundred steps, so I stopped watching.\n
+= Das waren hundert Schritte, ich schaue nicht mehr zu.\n
+I saw nothing to learn.
+= Ich habe keinen Schritt gesehen, den ich lernen könnte.
+I could not put this job into steps. Can you show me a shorter part of it?
+= Daraus konnte ich keine Schritte machen. Zeigst du mir einen kürzeren Teil davon?
+\n\nI could not learn this: 
+= \n\nDas konnte ich nicht lernen: 
+**Got it.** This is what you did:\n
+= **Verstanden.** Das hast du gemacht:\n
+**I learned “{a}”.**\n
+= **„{a}“ habe ich gelernt.**\n
+\n\nIf the text in step {a} changes, say “ask me every time”.
+= \n\nWenn der Text in Schritt {a} jedes Mal anders ist, sag „frag mich jedes Mal“.
+ If a step is wrong, say “delete step {a}”.
+=  Wenn ein Schritt falsch ist, sag „lösche Schritt {a}“.
+\n\n**What shall I call it?** I'll keep it once it has a name.
+= \n\n**Wie soll es heißen?** Sobald es einen Namen hat, behalte ich es.
+\n\n**Shall I try it once?**
+= \n\n**Soll ich es einmal ausprobieren?**
+I can keep at most {a}. Delete some first.
+= Mehr als {a} kann ich mir nicht merken. Lösch zuerst ein paar.
+It could not be saved, so it is lost when Süzül closes.
+= Speichern ging nicht. Wenn Süzül beendet wird, ist es weg.
+All right. Just say “{a}”.
+= Gut. Sag einfach „{a}“.
+Forget the job “{a}”?
+= „{a}“ vergessen?
+All right, it stays.
+= Gut, es bleibt.
+Forgotten.
+= Vergessen.
+Shall I call it “{a}”?
+= Soll es „{a}“ heißen?
+It is called “{a}” now. Shall I try it once?
+= Es heißt jetzt „{a}“. Soll ich es einmal ausprobieren?
+“{a}” already exists. Choose another name.
+= „{a}“ gibt es schon. Sag einen anderen Namen.
+Saved. From now on, just say “{a}”. Shall I try it once?
+= Gemerkt. Ab jetzt sagst du einfach „{a}“. Soll ich es einmal ausprobieren?
+There are only {a} steps.
+= So viele Schritte sind es nicht, nur {a}.
+That is the only step. Say “forget it” to drop the whole job.
+= Das ist der einzige Schritt. Sag „vergiss es“, wenn du es nicht behalten willst.
+Removed: 
+= Entfernt: 
+Nothing is typed in this step.
+= In diesem Schritt wird nichts getippt.
+Nothing is typed in this job.
+= In dieser Aufgabe wird nichts getippt.
+I did not see all of what you typed, so I have to ask.
+= Ich habe nicht alles gesehen, was du getippt hast, also muss ich fragen.
+All right, I will ask every time.
+= Gut, ich frage jedes Mal.
+All right, I will always type the same thing.
+= Gut, ich schreibe immer dasselbe.
+Let's finish watching first: say “done”.
+= Lass uns erst das Zuschauen beenden: Sag „fertig“.
+What shall I type?
+= Was soll ich schreiben?
+What shall I put into “{a}”?
+= Was soll in „{a}“ stehen?
+\nLast time it was “{a}”. Say “the same” to use it again.
+= \nLetztes Mal war es „{a}“. Sag „dasselbe“, dann nehme ich es wieder.
+
+# Lesson.cs
+Another window was in front.
+= Ein anderes Fenster war vorn.
+I could not find it.
+= Ich konnte es nicht finden.
+The window is not as I learned it, so I did not click blindly.
+= Das Fenster sieht anders aus als beim Lernen, deshalb habe ich nicht blind geklickt.
+Something covers it.
+= Etwas liegt darüber.
+You were using the mouse.
+= Du hast gerade die Maus bewegt.
+That is a password box, you have to fill it in.
+= Das ist ein Passwortfeld, das musst du ausfüllen.
+This step did not work.
+= Dieser Schritt hat nicht geklappt.
+I stopped at step {a}: 
+= Bei Schritt {a} bin ich stehen geblieben: 
+a place without a name
+= eine Stelle ohne Namen
+the place next to {a}
+= die Stelle neben {a}
+You enter your password, then 
+= Du gibst dein Passwort ein, dann: 
+You do your part in the private window, then 
+= Du machst deinen Teil im privaten Fenster, dann: 
+Open the file {a}
+= Datei {a} öffnen
+Open {a}
+= {a} öffnen
+Close {a}
+= {a} schließen
+Click {a}
+= Auf {a} klicken
+Press {a}
+= {a} drücken
+Click the link {a}
+= Auf den Link {a} klicken
+Go to the tab {a}
+= Zum Tab {a} wechseln
+Choose {a} in the menu
+= Im Menü {a} wählen
+Open the list {a}
+= Liste {a} öffnen
+Click the box {a}
+= In das Feld {a} klicken
+Choose {a}
+= {a} auswählen
+Double-click {a}
+= Doppelklick auf {a}
+Right-click {a}
+= Rechtsklick auf {a}
+Point at {a}
+= Maus auf {a}
+Switch on {a}
+= {a} einschalten
+Switch off {a}
+= {a} ausschalten
+Ask you what to type
+= Dich fragen, was ich schreiben soll
+Ask you what to put into {a}
+= Dich fragen, was in {a} stehen soll
+Empty the box {a}
+= Feld {a} leeren
+Type {a}
+= {a} schreiben
+Type {a} into {b}
+= {a} in {b} schreiben
+ {a} times
+=  {a}-mal
+Zoom in
+= Vergrößern
+Zoom out
+= Verkleinern
+Copy (Ctrl+C)
+= Kopieren (Strg+C)
+Paste (Ctrl+V)
+= Einfügen (Strg+V)
+Scroll down
+= Nach unten scrollen
+Scroll up
+= Nach oben scrollen
+Scroll left
+= Nach links scrollen
+Scroll right
+= Nach rechts scrollen
+Draw with the button held
+= Mit gedrückter Maustaste zeichnen
+Drag with the button held
+= Mit gedrückter Maustaste ziehen
+Drag {a} onto {b}
+= {a} auf {b} ziehen
+Backspace
+= Rücktaste
+Del
+= Entf
+Ctrl
+= Strg
+Shift
+= Umschalt
+Space
+= Leertaste
+Up
+= Pfeil hoch
+Down
+= Pfeil runter
+Left
+= Pfeil links
+Right
+= Pfeil rechts
+\n… and {a} more steps
+= \n… und noch {a} mehr
+A job you showed me: 
+= Eine Aufgabe, die du mir gezeigt hast: 
+Something secret belongs here, such as a password. Enter it yourself, then say “Yes”.
+= Hier gehört etwas Geheimes hin, zum Beispiel ein Passwort. Gib es selbst ein und sag dann „Ja“.
+You did something in a private window here, which I did not watch. Do it yourself, then say “Yes”.
+= Hier hast du etwas in einem privaten Fenster gemacht, da habe ich nicht zugeschaut. Mach es selbst und sag dann „Ja“.
+
+# Memory.cs
+The memory file was damaged, so I started a new one.
+= Die Gedächtnisdatei war beschädigt, ich habe neu begonnen.
+
+# Phrases.cs
+You can't divide by zero.
+= Durch null kann man nicht teilen.
+{a}% of {b}
+= {a} % von {b}
+
+# PictureText.cs
+Windows cannot read text in pictures on this PC. Add “Optical character recognition” for your language in Settings > Time & language > Language.
+= Windows kann auf diesem PC keinen Text in Bildern lesen. Füge für deine Sprache die „Optische Zeichenerkennung“ hinzu: Einstellungen > Zeit und Sprache > Sprache.
+Open the window with the text first.
+= Öffne zuerst das Fenster mit dem Text.
+This window is private, I don't read it.
+= Dieses Fenster ist privat, das lese ich nicht.
+Looking at the video
+= Ich sehe mir das Video an
+Looking at the picture
+= Ich sehe mir das Bild an
+I could not tell which picture you mean.
+= Ich konnte nicht erkennen, welches Bild du meinst.
+Draw around the text. Esc cancels
+= Zieh einen Rahmen um den Text. Esc bricht ab
+All right, never mind.
+= Gut, dann nicht.
+I cannot see that place. The window may be minimized or the screen locked.
+= Diese Stelle sehe ich nicht. Vielleicht ist das Fenster minimiert oder der Bildschirm gesperrt.
+Reading the text
+= Ich lese den Text
+There is no text there that I can read.
+= Dort steht kein Text, den ich lesen kann.
+I found no text that I can read. Say “let me select” and draw the place yourself.
+= Ich habe keinen Text gefunden, den ich lesen kann. Sag „lass mich auswählen“ und zieh selbst einen Rahmen.
+I could not pick that out, so this is all the text there
+= Das konnte ich nicht herausfinden, hier ist der ganze Text von dort
+Another program holds the clipboard, so I could not copy it. This is the text
+= Ein anderes Programm hält die Zwischenablage fest, ich konnte nichts kopieren. Das ist der Text
+. It is copied
+= . Er ist kopiert
+Copied, paste it where you like
+= Kopiert, füg es ein, wo du möchtest
+It says
+= Dort steht
+ (the card shows the beginning, all of it is on the clipboard)
+=  (die Karte zeigt den Anfang, alles liegt in der Zwischenablage)
+
+# ProgramPacks.cs
+While {a} is open you can say:
+= Wenn {a} offen ist, kannst du sagen:
+Doing it in Photoshop
+= Ich erledige das in Photoshop
+Photoshop could not do this now. It needs an open picture and a selected layer; if you are typing a text, finish that first.
+= Photoshop konnte das gerade nicht. Es braucht ein offenes Bild und eine ausgewählte Ebene. Wenn du gerade Text schreibst, beende das zuerst.
+Give the command “{a}”? ({b})
+= Den Befehl „{a}“ geben? ({b})
+
+# Recorder.cs
+a click with the middle button
+= ein Klick mit der mittleren Maustaste
+something you had me do in between
+= etwas, das du mich zwischendurch hast machen lassen
+a right click on the desktop
+= ein Rechtsklick auf dem Desktop
+opening “{a}” from the desktop
+= das Öffnen von „{a}“ auf dem Desktop
+a click with Ctrl, Shift or Alt held
+= ein Klick mit gedrückter Strg-, Umschalt- oder Alt-Taste
+a drag with Ctrl, Shift or Alt held
+= ein Ziehen mit gedrückter Strg-, Umschalt- oder Alt-Taste
+a drag from one window to another
+= ein Ziehen von einem Fenster ins andere
+a choice from the clipboard or emoji window of Windows
+= eine Auswahl aus der Zwischenablage oder den Emojis von Windows
+a screenshot
+= ein Screenshot
+everything you typed
+= alles, was du getippt hast
+
+# RecorderHooks.cs
+some moves that were too fast
+= einige Bewegungen, die zu schnell waren
+
+# Routines.cs
+There is no such routine.
+= So eine Routine gibt es nicht.
+There is already a routine with this name.
+= Eine Routine mit diesem Namen gibt es schon.
+“{a}” is as it was.
+= „{a}“ ist wieder wie vorher.
+This name is too short.
+= Dieser Name ist zu kurz.
+This name is too long, five words at most.
+= Dieser Name ist zu lang, höchstens fünf Wörter.
+This name does not work. Choose another one.
+= Dieser Name geht nicht, nimm einen anderen.
+“{a}” is a command already. Give the routine another name.
+= „{a}“ ist schon ein Befehl. Gib der Routine einen anderen Namen.
+Put a comma after the name: “when I say work mode, open Chrome”.
+= Setz ein Komma hinter den Namen: „Wenn ich Arbeitsmodus sage, öffne Chrome“.
+What shall I do? For example: “when I say work mode, open Chrome and Spotify”.
+= Was soll ich dann machen? Zum Beispiel: „Wenn ich Arbeitsmodus sage, öffne Chrome und Spotify“.
+This is too long. Split the routine in two.
+= Das ist zu lang. Teil die Routine in zwei auf.
+I can keep at most {a} routines. Delete some first.
+= Mehr als {a} Routinen kann ich mir nicht merken. Lösch zuerst ein paar.
+Do this when you say “{a}”?
+= Soll ich das machen, wenn du „{a}“ sagst?
+“{a}” already exists. Replace it with this?
+= „{a}“ gibt es schon. Soll ich es durch das hier ersetzen?
+\n(I will ask {a} each time.)
+= \n(Dafür frage ich jedes Mal {a}.)
+OK, I did not learn it.
+= Gut, ich habe es nicht gelernt.
+I forgot the routine “{a}”.
+= Die Routine „{a}“ habe ich vergessen.
+Learned. Just say “{a}”.
+= Gelernt. Sag einfach „{a}“.
+\nIt could not be saved, so it is lost when Süzül closes.
+= \nSpeichern ging nicht. Wenn Süzül beendet wird, ist es weg.
+To the left half
+= In die linke Hälfte
+To the right half
+= In die rechte Hälfte
+To the upper half
+= In die obere Hälfte
+To the lower half
+= In die untere Hälfte
+Minimize
+= Minimieren
+Maximize
+= Maximieren
+Keep on top
+= Immer im Vordergrund
+Bring to the front
+= Nach vorn holen
+To the next screen
+= Auf den nächsten Bildschirm
+Arrange the window
+= Fenster anordnen
+Open Windows settings
+= Windows-Einstellungen öffnen
+Open: 
+= Öffnen: 
+Close: 
+= Schließen: 
+Type: 
+= Schreiben: 
+Click: 
+= Klicken: 
+Show on screen: 
+= Auf dem Bildschirm zeigen: 
+Scroll
+= Scrollen
+Side by side: 
+= Nebeneinander: 
+Every {a}
+= Alle {a}
+After {a}
+= {a} später
+When it is time
+= Wenn es so weit ist
+Wait until it is done, then: 
+= Warten, bis es fertig ist, dann: 
+tell you
+= Bescheid sagen
+Paste what you copied earlier
+= Früher Kopiertes einfügen
+Choose in the menu: 
+= Im Menü wählen: 
+Stop dictation
+= Diktat beenden
+Start dictation
+= Diktat starten
+Hide the numbers
+= Nummern ausblenden
+Show the numbers
+= Nummern zeigen
+Clear the drawings
+= Zeichnungen entfernen
+Set a timer
+= Timer stellen
+Minimize all windows
+= Alle Fenster minimieren
+Bring minimized windows back
+= Minimierte Fenster zurückholen
+Set the volume to {a}
+= Lautstärke auf {a} stellen
+Volume up
+= Lauter
+Volume down
+= Leiser
+Mute
+= Ton aus
+Sound on
+= Ton an
+Play
+= Wiedergabe
+Pause
+= Pause
+Key: 
+= Taste: 
+Delete the routine “{a}”?
+= Die Routine „{a}“ löschen?
+“{a}” does this now: {b}\nTo change it, say: “when I say {c}, …”
+= „{a}“ macht jetzt: {b}\nBring es mir neu bei: „Wenn ich {c} sage, …“
+It is called “{a}” now.
+= Sie heißt jetzt „{a}“.
+That routine is already gone.
+= Diese Routine gibt es nicht mehr.
+“{a}” is back.
+= „{a}“ ist wieder da.
+I deleted the routine “{a}”. Say “undo” to get it back.
+= Die Routine „{a}“ ist gelöscht. Sag „rückgängig“, wenn du sie zurückhaben willst.
+You have no routines yet. Teach one like this: “when I say work mode, open Chrome and Spotify”.
+= Du hast noch keine Routinen. So bringst du mir eine bei: „Wenn ich Arbeitsmodus sage, öffne Chrome und Spotify“.
+Your routines:
+= Deine Routinen:
+\nand {a} more
+= \nund {a} weitere
+
+# Safety.cs
+It may delete something.
+= Es könnte etwas löschen.
+It closes a window or tab.
+= Es schließt ein Fenster oder einen Tab.
+It deletes the selected file.
+= Es löscht die ausgewählte Datei.
+It may send the message.
+= Es könnte die Nachricht senden.
+It may send something.
+= Es könnte etwas senden.
+
+# Settings.cs
+The settings could not be read, so the defaults are used. If you had blocked programs, add them again.
+= Die Einstellungen ließen sich nicht lesen, es gelten die Standardwerte. Wenn du Programme blockiert hattest, füge sie wieder hinzu.
+MMMM d
+= d. MMMM
+
+# SmallTalk.cs
+All right.
+= Alles klar.
+I'm here.|Yes?|Listening.
+= Ich bin da.|Ja?|Ich höre.
+I'm fine too, thanks. What shall we do?|I'm fine too, and ready.
+= Mir geht’s auch gut, danke. Was machen wir?|Mir auch, und ich bin bereit.
+Good morning!
+= Guten Morgen!
+Have a nice day!
+= Dir auch einen schönen Tag!
+Good evening!
+= Guten Abend!
+Good night!
+= Gute Nacht!
+Good morning!|Hello, good morning!
+= Guten Morgen!|Hallo, guten Morgen!
+Good evening!|Hello!|Hi!
+= Guten Abend!|Hallo!|Hi!
+Hello!|Hi!
+= Hallo!|Hi!
+Still here at this hour.|It is late, but I'm ready.
+= Auch um diese Zeit noch da.|Es ist spät, aber ich bin bereit.
+What shall we do?|What can I do for you?|Ready when you are.|How can I help?
+= Was machen wir?|Was kann ich für dich tun?|Ich bin bereit.|Womit fangen wir an?
+Good morning! What shall we start with?|Good morning! Ready when you are.|Good morning, have a lovely day.
+= Guten Morgen! Womit fangen wir an?|Guten Morgen! Ich bin bereit.|Guten Morgen, hab einen schönen Tag.
+Good morning to you too! It is {a}, but who's counting?
+= Dir auch einen guten Morgen! Es ist zwar schon {a}, aber macht nichts.
+Good day to you too!|Thanks, you have a nice day too.
+= Schönen Tag!|Dir auch einen schönen Tag.
+Good evening! What shall we do?|Good evening, how can I help?
+= Guten Abend! Was machen wir?|Guten Abend, was kann ich für dich tun?
+Good night, sleep well.|Good night, see you tomorrow.|Sweet dreams.
+= Gute Nacht, schlaf gut.|Gute Nacht, bis morgen.|Träum was Schönes.
+I'm fine, thanks. How are you?|Feeling good. What shall we do?|All good and ready. What can I do for you?
+= Mir geht’s gut, danke. Und dir?|Bestens. Was machen wir?|Alles gut, ich bin bereit. Was kann ich für dich tun?
+Glad to hear it. What shall we do?|Good. Tell me when you need something.
+= Das freut mich. Was machen wir?|Schön. Sag Bescheid, wenn du etwas brauchst.
+You're welcome.|Any time.|My pleasure.|Glad to help.
+= Gern geschehen.|Jederzeit.|Gerne.|Freut mich.
+No problem.|Never mind.
+= Kein Problem.|Macht nichts.
+Glad to hear it.|Good!|Glad you like it.
+= Das freut mich.|Schön!|Freut mich, dass es dir gefällt.
+Thank you!|Thanks, you too.
+= Danke!|Danke, dir auch.
+I'm here.|Yes, I hear you.|Ready, go ahead.
+= Ich bin da.|Ja, ich höre dich.|Bereit, leg los.
+See you, good night.|Bye, good night.
+= Bis bald, gute Nacht.|Tschüss, gute Nacht.
+See you!|Bye!|Take care.
+= Bis bald!|Tschüss!|Mach’s gut.
+Press the slider icon in the bar to see my settings. My character, the New Year hat, voice and shortcuts are all there.
+= Meine Einstellungen findest du über das Symbol mit den Reglern in der Leiste. Figur, Weihnachtsmütze, Spracheingabe und Tastenkürzel sind alle dort.
+I'm Süzül. I do what you say on this computer: open programs, click, type, remind you. What I don't know, I ask {a}.
+= Ich bin Süzül. Ich mache an diesem Computer, was du sagst: Programme öffnen, klicken, tippen, dich erinnern. Was ich nicht weiß, frage ich {a}.
+Try one of these:\n• Open Chrome and snap it to the left\n• Set the volume to 40\n• Remind me in half an hour to turn off the stove\n• Tell me when the render is done\n• Open the pdf I downloaded yesterday\n• When I say work mode, open Chrome and Spotify\n• Watch me and learn\n• Show me where display scaling is\n• Summarize this page
+= Probier eins davon aus:\n• Öffne Chrome und setz es nach links\n• Lautstärke auf 40\n• Erinner mich in einer halben Stunde daran, den Herd auszumachen\n• Sag Bescheid, wenn das Rendern fertig ist\n• Öffne das PDF, das ich gestern heruntergeladen habe\n• Wenn ich Arbeitsmodus sage, öffne Chrome und Spotify\n• Schau mir zu und lern\n• Zeig mir, wo die Bildschirmskalierung ist\n• Fass diese Seite zusammen
+
+# Timers.cs
+It is time:
+= Es ist so weit:
+You missed:
+= Das hast du verpasst:
+While you were away:
+= Während du weg warst:
+You missed
+= Das hast du verpasst
+It is time: 
+= Es ist so weit: 
+Time is up: 
+= Die Zeit ist um: 
+You asked me to tell you when time is up: 
+= Du wolltest Bescheid bekommen. Die Zeit ist um: 
+You asked me to tell you: it is 
+= Du wolltest Bescheid bekommen: Es ist 
+Alarm: it is 
+= Wecker: Es ist 
+Reminder: 
+= Erinnerung: 
+alarm
+= Wecker
+reminder
+= Erinnerung
+ day
+=  Tag
+ days
+=  Tage
+ hour
+=  Stunde
+ minute
+=  Minute
+0 seconds
+= 0 Sekunden
+today
+= heute
+tomorrow
+= morgen
+yesterday
+= gestern
+every {a}
+= alle {a}
+every day at {a}
+= jeden Tag um {a}
+every weekday at {a}
+= werktags um {a}
+on Saturdays and Sundays at {a}
+= am Wochenende um {a}
+every {a} at {b}
+= jeden {a} um {b}
+ left
+=  übrig
+I can keep at most {a} reminders. Delete some first.
+= Mehr als {a} Erinnerungen kann ich mir nicht merken. Lösch zuerst ein paar.
+OK, 
+= Gut, 
+ I will tell you
+=  sage ich dir Bescheid
+Timer started: 
+= Timer läuft: 
+ · ends 
+=  · endet 
+I will do it: 
+= Das mache ich: 
+I will tell you: 
+= Ich sage dir Bescheid: 
+Alarm set: 
+= Wecker gestellt: 
+I will remind you: 
+= Ich erinnere dich: 
+For what time? For example: “set an alarm for 7”.
+= Auf wie viel Uhr? Zum Beispiel: „Stell einen Wecker auf 7 Uhr“.
+When shall I remind you? Say “in half an hour” or “at 8 pm”.
+= Wann soll ich dich erinnern? Sag „in einer halben Stunde“ oder „um 20 Uhr“.
+How long? For example: “set a timer for 10 minutes”.
+= Wie lange? Zum Beispiel: „Stell einen Timer auf 10 Minuten“.
+At what time? For example: “at 7”.
+= Um wie viel Uhr? Zum Beispiel: „um 7“.
+Remind you of what? For example: “remind me tomorrow at 9 to pay the bill”.
+= Woran soll ich dich erinnern? Zum Beispiel: „Erinner mich morgen um 9 daran, die Rechnung zu bezahlen“.
+At what time? For example: “at 3 pm”.
+= Um wie viel Uhr? Zum Beispiel: „um 15 Uhr“.
+For what time? For example: “at 7”.
+= Auf wie viel Uhr? Zum Beispiel: „um 7“.
+What shall I remind you of, and when?
+= Wann, und woran?
+How long? For example: “10 minutes”.
+= Wie lange? Zum Beispiel: „10 Minuten“.
+No timers or reminders are set.
+= Es sind keine Timer oder Erinnerungen gestellt.
+These are set:
+= Das ist gestellt:
+There is nothing set.
+= Es ist nichts gestellt.
+{a} cancelled.
+= {a} gelöscht.
+That one has already rung, nothing else is set.
+= Der hat schon geklingelt, sonst ist nichts gestellt.
+Which one? You can say “cancel the second one” or “cancel all of them”.
+= Welchen meinst du? Du kannst „lösche den zweiten“ oder „lösche alle“ sagen.
+That one is not set any more.
+= Den gibt es nicht mehr.
+Cancelled: 
+= Gelöscht: 
+It is back: 
+= Wieder da: 
+{a} are set again.
+= {a} sind wieder gestellt.
+There is nothing to snooze.
+= Es gibt nichts zu verschieben.
+There are not that many.
+= So viele sind es nicht.
+There isn't one like that.
+= So einen gibt es nicht.
+
+# Watch.cs
+{a} downloads
+= {a} Downloads
+download
+= Download
+{a} so far
+= bisher {a}
+The download has not moved for a while. I keep watching.
+= Der Download kommt seit einer Weile nicht voran. Ich beobachte ihn weiter.
+The download stopped, but I cannot find the finished file. It may have been cancelled.
+= Der Download hat aufgehört, aber die fertige Datei finde ich nicht. Vielleicht wurde er abgebrochen.
+{a} downloads are done. For {b} of them I cannot find the file.
+= Fertige Downloads: {a}. Bei {b} finde ich die Datei nicht.
+Download finished: {a}
+= Download fertig: {a}
+All {a} downloads are finished.
+= Alle {a} Downloads sind fertig.
+render
+= Rendern
+waiting for it to start
+= ich warte, bis es losgeht
+The render was paused. I'll go on watching when it continues.
+= Das Rendern ist angehalten. Wenn es weitergeht, beobachte ich es weiter.
+The render stopped with an error ({a}).
+= Das Rendern ist mit einem Fehler abgebrochen ({a}).
+{a} was closed before a render started.
+= {a} wurde geschlossen, gerendert wurde nichts.
+{a} was closed. I am not sure whether the render finished.
+= {a} wurde geschlossen. Ob das Rendern fertig wurde, weiß ich nicht sicher.
+The render stopped and its file is gone. It may have been cancelled.
+= Das Rendern hat aufgehört, und die Datei ist weg. Vielleicht wurde es abgebrochen.
+{a} opened a window. The render may be finished or stuck, have a look.
+= {a} hat ein Fenster geöffnet. Vielleicht ist das Rendern fertig, vielleicht hängt es. Sieh mal nach.
+No render started, so I stopped watching.
+= Es hat kein Rendern begonnen, ich beobachte nicht mehr.
+The render does not seem to move. I keep watching.
+= Das Rendern scheint nicht voranzukommen. Ich beobachte es weiter.
+The render stopped, but I am not sure it finished.
+= Das Rendern hat aufgehört, aber ich weiß nicht sicher, ob es fertig ist.
+The render seems to have stopped with its file still open. I keep watching.
+= Das Rendern scheint stehen geblieben zu sein, die Datei ist noch offen. Ich beobachte es weiter.
+The export window has closed. Unless you cancelled it, the render is finished.
+= Das Exportfenster ist zu. Wenn du nicht abgebrochen hast, ist das Rendern fertig.
+{a} has calmed down. If it was a render, it may be finished, but I am not sure.
+= {a} ist zur Ruhe gekommen. Falls es ein Rendern war, könnte es fertig sein, sicher bin ich nicht.
+The render stopped, but I am not sure it finished. Have a look.
+= Das Rendern hat aufgehört, aber ich weiß nicht sicher, ob es fertig ist. Sieh mal nach.
+The render is finished.
+= Das Rendern ist fertig.
+The render is finished: {a}
+= Das Rendern ist fertig: {a}
+The render stopped: {a} files are fine, {b} failed.
+= Das Rendern hat aufgehört. Dateien in Ordnung: {a}, misslungen: {b}.
+The render was not completed. Media Encoder reported an error or was stopped.
+= Das Rendern ist nicht fertig geworden. Media Encoder hat einen Fehler gemeldet oder wurde gestoppt.
+The render ended, but Media Encoder reported errors. Check the file.
+= Das Rendern ist zu Ende, aber Media Encoder hat Fehler gemeldet. Sieh dir die Datei an.
+The render was stopped and may not be finished.
+= Das Rendern wurde gestoppt und ist vielleicht nicht fertig.
+The render is finished, {a} files are ready.
+= Das Rendern ist fertig, {a} Dateien sind bereit.
+It has reached {a}%.
+= Es sind jetzt {a} %.
+It has been at {a}% for a while. I keep watching.
+= Es steht seit einer Weile bei {a} %. Ich beobachte es weiter.
+The copy window closed, but I am not sure it finished; it was at {a}% when I last looked.
+= Das Kopierfenster ist zu, aber ob alles fertig ist, weiß ich nicht sicher. Zuletzt stand es bei {a} %.
+The copy window closed, but I am not sure it finished.
+= Das Kopierfenster ist zu, aber ob alles fertig ist, weiß ich nicht sicher.
+The progress bar is gone. It may be finished, but I am not sure.
+= Der Fortschrittsbalken ist weg. Vielleicht ist es fertig, sicher bin ich nicht.
+The window was closed. I am not sure the work finished.
+= Das Fenster wurde geschlossen. Ob alles fertig ist, weiß ich nicht sicher.
+Copying is finished.
+= Das Kopieren ist fertig.
+Finished: {a}
+= Fertig: {a}
+{a} ended with an error.
+= {a} wurde mit einem Fehler beendet.
+{a} was closed. I am not sure its work finished.
+= {a} wurde geschlossen. Ob die Arbeit fertig war, weiß ich nicht sicher.
+{a} seems to be at rest. Its work may be finished, but I am not sure.
+= {a} scheint nichts mehr zu tun. Vielleicht ist die Arbeit fertig, sicher bin ich nicht.
+The window was closed, I did not see “{a}”.
+= Das Fenster wurde geschlossen, „{a}“ habe ich nicht gesehen.
+“{a}” has appeared.
+= „{a}“ ist aufgetaucht.
+{a} was closed.
+= {a} wurde geschlossen.
+{a}: I cannot watch it any more. 
+= {a}: Das kann ich nicht mehr beobachten. 
+ was not done.
+=  wurde nicht gemacht.
+I see no download in progress. If it is inside a program, say “tell me when this is done” with that window in front.
+= Ich sehe keinen laufenden Download. Wenn er in einem Programm läuft, hol dessen Fenster nach vorn und sag „sag Bescheid, wenn das fertig ist“.
+copying
+= Kopieren
+I see nothing being copied.
+= Ich sehe nichts, was gerade kopiert wird.
+{a} is not open.
+= {a} ist nicht offen.
+I found no window to watch.
+= Ich habe kein Fenster gefunden, das ich beobachten könnte.
+This is a private window, I do not look at it.
+= Das ist ein privates Fenster, da sehe ich nicht hin.
+“{a}” is there already.
+= „{a}“ steht schon da.
+It is at {a}% already.
+= Es sind schon {a} %.
+I cannot see a percentage in this window.
+= In diesem Fenster sehe ich keine Prozentzahl.
+I see nothing in this window that is making progress. You can say “when the render is done” or “when the download is done”.
+= In diesem Fenster sehe ich nichts, was vorangeht. Du kannst „wenn das Rendern fertig ist“ oder „wenn der Download fertig ist“ sagen.
+I see no render in progress.
+= Ich sehe kein laufendes Rendern.
+I can watch at most {a} things at once. Say “stop watching” to make room.
+= Mehr als {a} Dinge auf einmal kann ich nicht beobachten. Sag „hör auf zu beobachten“, dann wird Platz.
+I am watching that already and will tell you.
+= Das beobachte ich schon und sage dir Bescheid.
+When it is done: 
+= Wenn es fertig ist: 
+OK, I am not watching.
+= Gut, ich beobachte es nicht.
+ Afterwards: 
+=  Danach: 
+{a} is open, but it does not seem to render now. When it starts, I will watch it and tell you when it is done.
+= {a} ist offen, scheint aber gerade nicht zu rendern. Wenn es losgeht, beobachte ich es und sage dir, wenn es fertig ist.
+{a} is working hard, I am watching it. I will tell you when it stops.
+= {a} hat viel zu tun, ich beobachte es. Wenn es aufhört, sage ich dir Bescheid.
+{a} is working, I am watching it. I will tell you when it stops.
+= {a} arbeitet, ich beobachte es. Wenn es aufhört, sage ich dir Bescheid.
+the download
+= den Download
+the render
+= das Rendern
+the copying
+= das Kopieren
+I am waiting for {a} and will tell you when it appears.
+= Ich warte auf {a} und sage dir, wenn es auftaucht.
+I am watching {a} and will tell you when it closes.
+= Ich beobachte {a} und sage dir, wenn es geschlossen wird.
+I am watching {a}, now at {b}. I will tell you at {c}%.
+= Ich beobachte {a}, jetzt {b}. Bei {c} % sage ich dir Bescheid.
+I am watching {a}. I will tell you when it is done.
+= Ich beobachte {a}. Wenn es fertig ist, sage ich dir Bescheid.
+I am watching {a}, now at {b}. I will tell you when it is done.
+= Ich beobachte {a}, jetzt {b}. Wenn es fertig ist, sage ich dir Bescheid.
+I am watching {a}.
+= Ich beobachte {a}.
+I am watching {a} and will tell you when it is done.
+= Ich beobachte {a} und sage dir Bescheid, wenn es fertig ist.
+I am watching {a} ({b}).
+= Ich beobachte {a} ({b}).
+I am watching {a} ({b}) and will tell you when it is done.
+= Ich beobachte {a} ({b}) und sage dir Bescheid, wenn es fertig ist.
+I am not watching anything. You can say “tell me when the render is done”.
+= Ich beobachte gerade nichts. Du kannst sagen: „Sag Bescheid, wenn das Rendern fertig ist“.
+I am watching: 
+= Ich beobachte: 
+I am watching:
+= Ich beobachte:
+for {a}
+= schon {a}
+ · then: 
+=  · dann: 
+I am not watching anything like that.
+= So etwas beobachte ich gerade nicht.
+OK, I stopped watching: 
+= Gut, das beobachte ich nicht mehr: 
+OK, I stopped watching {a} things.
+= Gut, {a} Dinge beobachte ich nicht mehr.
+Having a look
+= Ich sehe nach
+
+# WindowsParts.cs
+Windows has no voice for this language, so answers stay silent. You can add one in Settings > Time & language > Speech.
+= In Windows gibt es für diese Sprache keine Stimme, deshalb bleiben die Antworten stumm. Hinzufügen kannst du sie unter Einstellungen > Zeit und Sprache > Spracherkennung.
+Windows reads text in pictures best when it knows the language. You can add this one in Settings > Time & language > Language & region.
+= Text in Bildern liest Windows am besten, wenn es die Sprache kennt. Hinzufügen kannst du sie unter Einstellungen > Zeit und Sprache > Sprache und Region.
+
+# Setup.cs
+I do not know this: {a}
+= Das kenne ich nicht: {a}
+This setup file is incomplete or damaged. Please download it again.
+= Diese Setup-Datei ist unvollständig oder beschädigt. Lade sie bitte noch einmal herunter.
+Where shall Süzül go?
+= Wohin soll Süzül?
+
+# SetupWindow.cs
+Remove Süzül
+= Süzül entfernen
+Süzül setup
+= Süzül einrichten
+Close the window
+= Fenster schließen
+Progress
+= Fortschritt
+Say it, and it glides.
+= Sag es, der Rest gleitet von selbst.
+Language
+= Sprache
+Version {a} · {b} · no administrator rights needed
+= Version {a} · {b} · ohne Administratorrechte
+You already have a newer Süzül: {a}. This setup has {b}.
+= Du hast schon ein neueres Süzül: {a}. Dieses Setup bringt {b} mit.
+Süzül {a} is already here. Repairing replaces missing or damaged files.
+= Süzül {a} ist schon da. Beim Reparieren werden fehlende und beschädigte Dateien erneuert.
+You have {a}, this is {b}. Your settings and what it has learned stay.
+= Du hast {a}, das hier ist {b}. Deine Einstellungen und alles Gelernte bleiben.
+The open Süzül closes for a moment.
+= Das offene Süzül wird dafür einen Moment geschlossen.
+Hide options
+= Optionen ausblenden
+Options
+= Optionen
+Install
+= Installieren
+Keep the newer one
+= Das neuere behalten
+Repair
+= Reparieren
+Update
+= Aktualisieren
+Install {a}
+= {a} installieren
+Folder
+= Ordner
+The plugin for Claude looks for Süzül in the usual folder. With another folder, use the Connect button in the bar.
+= Das Plugin für Claude sucht Süzül im üblichen Ordner. Bei einem anderen Ordner nimm den Knopf „Verbinden“ in der Leiste.
+Desktop icon
+= Symbol auf dem Desktop
+Start with Windows
+= Mit Windows starten
+Süzül opens when you sign in. Set for your account only.
+= Süzül öffnet sich, wenn du dich anmeldest. Gilt nur für dein Konto.
+Putting everything back…
+= Alles kommt zurück an seinen Platz …
+Süzül is packing up…
+= Süzül packt zusammen …
+Süzül is getting its update…
+= Süzül wird erneuert …
+Süzül is moving in…
+= Süzül zieht ein …
+Looking for the right place
+= Der richtige Platz wird gesucht
+Closing the Süzül that is open
+= Das offene Süzül wird geschlossen
+Unpacking Süzül itself. Every file is checked.
+= Süzül selbst wird ausgepackt. Jede Datei wird geprüft.
+Unpacking speech recognition. It turns your voice into text on this PC.
+= Die Spracherkennung wird ausgepackt. Sie macht auf diesem PC aus deiner Stimme Text.
+Removing the files and icons
+= Dateien und Symbole werden entfernt
+Adding it to the Start menu
+= Süzül kommt ins Startmenü
+Süzül is ready.
+= Süzül ist bereit.
+Three keys, wherever you are:
+= Drei Tasten, egal wo du gerade bist:
+Ctrl+Alt+Space
+= Strg+Alt+Leertaste
+They open the bar from any program.
+= Sie öffnen die Leiste, egal in welchem Programm.
+Then type or say one of these:
+= Dann tipp oder sag eins davon:
+Start Süzül
+= Süzül starten
+Later
+= Später
+For harder things it asks your own Claude. Connect it from the bar when you like.
+= Bei Schwierigerem fragt es dein eigenes Claude. Verbinden kannst du es in der Leiste, wann du magst.
+Open calculator
+= Öffne den Rechner
+Remind me in 10 minutes to drink water
+= Erinner mich in 10 Minuten daran, Wasser zu trinken
+Turn the volume down a bit
+= Mach ein bisschen leiser
+There is not enough room.
+= Der Platz reicht nicht.
+This file is damaged.
+= Diese Datei ist beschädigt.
+That did not work.
+= Das hat nicht geklappt.
+Your older version and your settings are still in place.
+= Deine ältere Version und deine Einstellungen sind unverändert da.
+Nothing was changed on your PC.
+= Auf deinem PC wurde nichts verändert.
+Open the details
+= Details öffnen
+Choose another folder
+= Anderen Ordner wählen
+Close setup
+= Setup schließen
+Time to say goodbye?
+= Zeit, Abschied zu nehmen?
+Keep my settings and what it has learned
+= Einstellungen und Gelerntes behalten
+If you come back one day, everything is as you left it.
+= Kommst du eines Tages zurück, ist alles wie vorher.
+Delete them too
+= Auch löschen
+Settings, learned tasks, reminders and saved keys. This cannot be undone.
+= Einstellungen, gelernte Aufgaben, Erinnerungen und gespeicherte Schlüssel. Das lässt sich nicht rückgängig machen.
+Your settings
+= Deine Einstellungen
+Remove
+= Entfernen
+Keep Süzül
+= Süzül behalten
+Goodbye!
+= Mach’s gut!
+Süzül was removed. Thank you for giving it a try.
+= Süzül ist entfernt. Danke, dass du es ausprobiert hast.
+Your settings were deleted too.
+= Deine Einstellungen sind auch gelöscht.
+Your settings are waiting here: {a}
+= Deine Einstellungen warten hier: {a}
+There were other files in its folder. I left them alone: {a}
+= Im Ordner lagen noch andere Dateien. Die habe ich nicht angerührt: {a}
+
+# SetupWork.cs
+This folder cannot be used: {a}
+= Dieser Ordner geht nicht: {a}
+Windows did not let me write: 
+= Windows hat mich nicht schreiben lassen: 
+The disk is full.
+= Das Laufwerk ist voll.
+I could not put everything back. Running the setup again repairs it.
+= Ich konnte nicht alles wiederherstellen. Starte das Setup noch einmal, dann wird es repariert.
+{a} is in use by another program. Close that program and try again.
+= {a} wird von einem anderen Programm verwendet. Schließ es und versuch es noch einmal.
+You already have a newer Süzül: {a}.
+= Du hast schon ein neueres Süzül: {a}.
+There is no such drive: {a}
+= Dieses Laufwerk gibt es nicht: {a}
+Süzül needs {a}, and {b} has {c} free.
+= Süzül braucht {a}, auf {b} sind {c} frei.
+Süzül is still open. Close it from its icon beside the clock, then try again.
+= Süzül ist noch offen. Beende es über das Symbol neben der Uhr und versuch es noch einmal.
+In this folder there is already a file of another program: {a}. Choose another folder.
+= In diesem Ordner liegt schon eine Datei eines anderen Programms: {a}. Wähl einen anderen Ordner.
+The older Süzül is still open. First close it from its icon beside the clock.
+= Das ältere Süzül ist noch offen. Beende es zuerst über das Symbol neben der Uhr.
+Süzül was removed, but I could not delete all of the settings folder: {a}
+= Süzül ist entfernt, aber der Ordner mit den Einstellungen ließ sich nicht ganz löschen: {a}
+
+# AnswerCard.cs
+Copied
+= Kopiert
+Copy
+= Kopieren
+Close (Esc)
+= Schließen (Esc)
+Süzül's answer
+= Antwort von Süzül
+Let it close by itself
+= Von selbst schließen lassen
+Keep it on the screen
+= Auf dem Bildschirm behalten
+
+# Bar.cs
+{0} is used by another program. Open Süzül from its icon.
+= {0} wird von einem anderen Programm verwendet. Öffne Süzül über sein Symbol.
+My place could not be saved: 
+= Mein Platz ließ sich nicht speichern: 
+Voice is not ready.
+= Die Spracheingabe ist nicht bereit.
+Süzül is not ready yet, try again in a moment.
+= Süzül ist noch nicht bereit, versuch es gleich noch einmal.
+
+# BarLogic.cs
+What should I do?
+= Was soll ich tun?
+You reached a ChatGPT limit
+= Du hast ein ChatGPT-Limit erreicht
+. Known commands still work.
+= . Bekannte Befehle gehen weiterhin.
+Listening
+= Ich höre zu
+I hear you
+= Ich höre dich
+Thinking
+= Ich denke nach
+Working on it
+= Ich bin dran
+Asking you
+= Eine Frage an dich
+Something is missing
+= Etwas fehlt noch
+
+# BarView.cs
+Stop listening
+= Nicht mehr zuhören
+Speak
+= Sprechen
+Stop (Esc)
+= Stoppen (Esc)
+{a} is connected
+= {a} ist verbunden
+. Click for the settings.
+= . Klick für die Einstellungen.
+. Click to connect.
+= . Klick zum Verbinden.
+Connect
+= Verbinden
+Ctrl + Alt + Space
+= Strg + Alt + Leertaste
+Yes, do it
+= Ja, mach das
+No
+= Nein
+If you say yes, it happens now, and it may not be possible to undo it.
+= Bei Ja wird es gemacht und lässt sich vielleicht nicht rückgängig machen.
+Command
+= Befehl
+Without an answer, nothing happens  ·  {0} s
+= Ohne Antwort passiert nichts  ·  {0} s
+Press Ctrl+Alt+Space to answer, Esc for no.
+= Strg+Alt+Leertaste zum Antworten, Esc für Nein.
+
+# CharacterPicker.cs
+Playful
+= Verspielt
+Minimal
+= Schlicht
+Just the ball
+= Nur der Ball
+Glider
+= Gleiter
+Turns every task into a little game.
+= Macht aus jeder Aufgabe ein kleines Spiel.
+One ball, one thing in hand.
+= Ein Ball, ein Ding in der Hand.
+No face, no props, the ball you know.
+= Kein Gesicht, keine Requisiten, einfach der Ball.
+The line is wind and turns into whatever it needs.
+= Die Linie ist Wind und wird zu dem, was gerade gebraucht wird.
+
+# ConnectClaude.cs
+Connect to Süzül. If you have the skill “suzul”, use it. If not, start a subagent in the background (model sonnet, effort low) with this:\n“Be the brain of Süzül. Run "{0}" brain and work exactly by what it prints. CLI in that text = "{0}"”\nIf its last word is RESTING it is still connected, do nothing. If you cannot start subagents, do the same yourself.
+= Verbinde dich mit Süzül. Wenn du den Skill „suzul“ hast, nimm ihn. Wenn nicht, starte im Hintergrund einen Subagenten (Modell sonnet, Aufwand low) mit diesem Auftrag:\n„Sei das Gehirn von Süzül. Führe "{0}" brain aus und arbeite genau nach dem, was es ausgibt. CLI in diesem Text = "{0}"“\nIst sein letztes Wort RESTING, besteht die Verbindung weiter, dann tu nichts. Wenn du keine Subagenten starten kannst, mach dasselbe selbst.
+Claude is opening. The text is ready, just send it.
+= Claude öffnet sich. Der Text ist fertig, du musst ihn nur senden.
+Claude Code is opening. The text is ready, press Enter.
+= Claude Code öffnet sich. Der Text ist fertig, drück Enter.
+I did not find the Claude app. The text is copied: paste it into a new Code session in Claude and send it.
+= Die Claude-App habe ich nicht gefunden. Der Text ist kopiert: Füge ihn in Claude in eine neue Code-Sitzung ein und sende ihn.
+
+# Program.cs
+Süzül could not start: 
+= Süzül konnte nicht starten: 
+Something unexpected went wrong. It was logged.
+= Etwas Unerwartetes ist schiefgegangen. Es steht im Fehlerprotokoll.
+The connection for Claude could not be opened: 
+= Die Verbindung für Claude ließ sich nicht öffnen: 
+
+# RecorderMark.cs
+I am watching
+= Ich schaue zu
+ step
+=  Schritt
+ steps
+=  Schritte
+Finish watching
+= Zuschauen beenden
+Finish (Esc, Esc)
+= Fertig (Esc, Esc)
+
+# RegionPicker.cs
+Draw around the text. Esc cancels.
+= Zieh einen Rahmen um den Text. Esc zum Abbrechen.
+
+# SettingsWindow.cs
+Süzül settings
+= Süzül-Einstellungen
+General
+= Allgemein
+Voice
+= Spracheingabe
+Mouse and speed
+= Maus und Tempo
+Privacy and safety
+= Daten und Sicherheit
+Süzül's brain
+= Süzüls Gehirn
+Memory
+= Gedächtnis
+About
+= Über Süzül
+Pages
+= Seiten
+The language Süzül writes and listens in.
+= Die Sprache, in der Süzül schreibt und zuhört.
+Bar position
+= Platz der Leiste
+Drag the bar to wherever you like it.
+= Zieh die Leiste dorthin, wo du sie haben möchtest.
+Top
+= Oben
+Bottom
+= Unten
+Character
+= Figur
+Who rides the line while Süzül works?
+= Wer sitzt auf der Linie, während Süzül arbeitet?
+New Year hat
+= Weihnachtsmütze
+On Automatic, it is worn from December 15 to January 6. Now and then a little snow falls while it waits.
+= Bei „Automatisch“ wird sie vom 15. Dezember bis zum 6. Januar getragen. Beim Warten schneit es dann ab und zu ein wenig.
+Automatic
+= Automatisch
+Always
+= Immer
+Off
+= Aus
+Move while waiting
+= Beim Warten bewegen
+With nothing to do, the line sways a little, moves now and then, and sleeps when you are away. With Windows animations off, it never moves.
+= Gibt es nichts zu tun, wiegt sich die Linie leicht, regt sich ab und zu und schläft, wenn du weg bist. Sind die Windows-Animationen aus, bewegt sie sich nie.
+Answers
+= Antworten
+Show answers on a card
+= Antworten auf einer Karte zeigen
+What Süzül says appears on the screen, where it covers the least. When off, it appears only in the bar.
+= Was Süzül sagt, erscheint über den Fenstern, dort, wo es am wenigsten verdeckt. Ausgeschaltet nur in der Leiste.
+Keep it until I close it
+= Behalten, bis ich sie schließe
+When off, it closes after the time it takes to read.
+= Ausgeschaltet geht sie nach der Lesezeit von selbst.
+Card position
+= Platz der Karte
+Süzül finds the place. Drag the card, and it remembers its place in that program.
+= Süzül sucht den Platz selbst. Zieh die Karte, und sie merkt sich ihren Platz in diesem Programm.
+Let it choose
+= Selbst suchen lassen
+Shortcuts
+= Tastenkürzel
+Open the bar and type
+= Leiste öffnen und tippen
+Start or stop listening
+= Zuhören starten oder beenden
+Stop what is running
+= Stoppen, was gerade läuft
+Earlier commands
+= Frühere Befehle
+Speech recognition
+= Spracherkennung
+Your voice is turned into text on this PC. The recording is not kept and not sent anywhere.
+= Deine Stimme wird auf diesem PC in Text umgewandelt. Die Aufnahme wird nicht aufbewahrt und nirgendwohin gesendet.
+Voice is not ready yet.
+= Die Spracheingabe ist noch nicht bereit.
+Hands-free
+= Freihändig
+The microphone stays on and listens again after each command. When off, it listens only when you ask.
+= Das Mikrofon bleibt an und hört nach jedem Befehl wieder zu. Ausgeschaltet nur, wenn du es willst.
+Listen only for my name
+= Nur auf meinen Namen hören
+In hands-free listening only sentences that begin or end with “Süzül” are commands. The others never leave your PC. The small speech model may sometimes miss the name.
+= Beim freihändigen Zuhören sind nur Sätze Befehle, die mit „Süzül“ beginnen oder enden. Die anderen verlassen deinen PC nie. Das kleine Modell überhört den Namen manchmal.
+Listen when Süzül starts
+= Beim Start zuhören
+The microphone is on from the beginning.
+= Schaltet das Mikrofon ein, sobald Süzül startet.
+Read replies aloud
+= Antworten vorlesen
+It does not listen while it speaks. Esc or the listening key silences it.
+= Beim Sprechen hört es nicht zu. Esc oder die Taste fürs Zuhören bringt es zum Schweigen.
+Timer sound
+= Timer-Ton
+Plays a soft sound when a timer, reminder or planned command is due, and when something it watches is done.
+= Spielt einen leisen Ton, wenn ein Timer, eine Erinnerung oder ein geplanter Befehl fällig ist und wenn etwas Beobachtetes fertig ist.
+Advanced
+= Erweitert
+Choose file
+= Datei wählen
+Default
+= Standard
+Voice model
+= Modell der Spracherkennung
+The model that comes with Süzül is used. You can choose another Whisper model.
+= Verwendet wird das Modell, das Süzül mitbringt. Du kannst ein anderes Whisper-Modell wählen.
+Whisper model
+= Whisper-Modell
+How it clicks
+= So wird geklickt
+Real pointer
+= Echter Zeiger
+The pointer glides to the target and clicks. Works in every program. It waits while you move the mouse.
+= Der Zeiger gleitet zum Ziel und klickt, in jedem Programm. Bewegst du die Maus, wartet er.
+Quiet
+= Ruhig
+Presses buttons through Windows and leaves your pointer alone. Some programs do not support this.
+= Drückt Schaltflächen über Windows und lässt deinen Zeiger in Ruhe. Manche Programme können das nicht.
+Speed
+= Tempo
+Glide time
+= Gleitdauer
+How long the pointer takes to reach its target. 0 means at once.
+= Wie lange der Zeiger bis zum Ziel braucht. 0 heißt sofort.
+Program commands
+= Programmbefehle
+In Premiere, After Effects, Photoshop and others, commands such as “cut here” are done at once with the usual shortcuts. Turn it off if you changed your shortcuts; {a} then does them.
+= In Premiere, After Effects, Photoshop und anderen werden Befehle wie „hier schneiden“ sofort mit den üblichen Tastenkürzeln erledigt. Schalte es aus, wenn du deine Kürzel geändert hast, dann übernimmt {a}.
+Start thinking early
+= Früh mitdenken
+{a} starts thinking while you finish the sentence. Drafts you give up may have reached {b} already.
+= {a} beginnt zu denken, während du den Satz beendest. Verworfene Entwürfe können dann schon bei {b} angekommen sein.
+What goes to Süzül's brain
+= Was an Süzüls Gehirn geht
+Your last commands (12 at most) and the steps done for them, so that you can refer back to them. Forgotten after ten quiet minutes
+= Deine letzten Befehle (höchstens 12) und die Schritte dazu, damit sich einer auf den anderen beziehen kann. Nach zehn ruhigen Minuten sind sie vergessen
+When a command needs {a}: the words you typed or said
+= Wenn ein Befehl {a} braucht: die Worte, die du getippt oder gesagt hast
+The title of the window you work in, its button and field names
+= Der Titel des Fensters, in dem du arbeitest, und die Namen seiner Schaltflächen und Felder
+A picture of that window, if {a} asks to look
+= Ein Bild dieses Fensters, wenn {a} hinsehen möchte
+Text you selected or had read from a picture, with a command about it
+= Text, den du markiert hast oder aus einem Bild lesen lässt, zusammen mit einem Befehl dazu
+If I get stuck in a job you showed me: the steps that are left and the text in them
+= Wenn ich in einer Aufgabe hängen bleibe, die du mir gezeigt hast: die restlichen Schritte und ihr Text
+What stays on this PC
+= Was auf diesem PC bleibt
+Your voice recording
+= Deine Sprachaufnahme
+Password fields and the programs you block
+= Passwortfelder und die Programme, die du blockierst
+Memory and settings
+= Gedächtnis und Einstellungen
+What you copy and the words you taught
+= Was du kopierst und die Wörter, die du beigebracht hast
+Your ChatGPT sign-in and API keys, encrypted by Windows. Each is only shown to the service it belongs to
+= Deine ChatGPT-Anmeldung und deine API-Schlüssel, von Windows verschlüsselt. Alles geht nur an den Dienst, zu dem es gehört
+Screen
+= Bildschirm
+Read text on screen
+= Text auf dem Bildschirm lesen
+For programs that do not tell Windows about their buttons, text is read from the picture. This happens on this PC; the text found may go to {a} with a command.
+= Bei Programmen, die Windows nichts über ihre Schaltflächen verraten, wird der Text aus dem Bild gelesen. Das passiert auf diesem PC. Der gefundene Text kann mit einem Befehl an {a} gehen.
+Safety
+= Sicherheit
+Asks first
+= Fragt vorher
+Sending, deleting, paying, buying, publishing, uninstalling, and closing more than one window.
+= Beim Senden, Löschen, Bezahlen, Kaufen, Veröffentlichen, Deinstallieren und beim Schließen mehrerer Fenster.
+Never touches
+= Rührt es nie an
+Password fields, terminals, the registry editor, password managers, Windows Security, and Claude itself.
+= Passwortfelder, Terminals, den Registrierungs-Editor, Passwortmanager, die Windows-Sicherheit und Claude selbst.
+Blocked programs
+= Blockierte Programme
+Süzül does not touch these programs or show them to {a}. Type the name of the program file, for example outlook.
+= Süzül rührt diese Programme nicht an und zeigt {a} nichts davon. Gib den Namen der Programmdatei ein, zum Beispiel outlook.
+Program name
+= Programmname
+Block
+= Blockieren
+Short, known commands work without Claude. Claude plans everything else.
+= Kurze, bekannte Befehle gehen auch ohne Claude. Alles andere plant Claude.
+To connect
+= So verbindest du
+Press the button. Claude opens with the text already in its box.
+= Klick auf den Knopf. Claude öffnet sich, der Text steht schon im Feld.
+Send the text. Only you can make this last press. If Claude asks for a folder, choose any; if it asks for permission, allow it.
+= Sende den Text. Diesen letzten Klick kann dir niemand abnehmen. Wenn Claude nach einem Ordner fragt, nimm irgendeinen. Wenn es um Erlaubnis bittet, stimm zu.
+When this page says “Connected”, you are ready. While you say nothing, Claude sleeps and uses none of your plan. The connection lasts while Claude stays open.
+= Wenn hier „Verbunden“ steht, bist du so weit. Solange du nichts sagst, schläft Claude und verbraucht nichts von deinem Abo. Die Verbindung hält, solange Claude offen ist.
+Open Claude and connect
+= Claude öffnen und verbinden
+Copy the text
+= Text kopieren
+Copied. Paste it into a new Code session in Claude and send it.
+= Kopiert. Füge ihn in Claude in eine neue Code-Sitzung ein und sende ihn.
+The text to send
+= Der Text zum Senden
+Süzül asks for no API key and never sees your password. The usage limits of your own Claude plan apply.
+= Süzül fragt nach keinem API-Schlüssel und sieht nie dein Passwort. Es gelten die Nutzungslimits deines eigenen Claude-Abos.
+Connected
+= Verbunden
+Not connected
+= Nicht verbunden
+Learned ways
+= Gelernte Wege
+Remember what was learned
+= Gelerntes merken
+Ways that {a} found and that worked are kept. The same command then runs at once, without asking {b}.
+= Wege, die {a} gefunden hat und die funktioniert haben, bleiben gespeichert. Derselbe Befehl läuft dann sofort, ohne {b} zu fragen.
+Saved commands
+= Gespeicherte Befehle
+Counting
+= Wird gezählt
+Memory stays on this PC only. It holds your commands and their steps; text you had typed for you can be part of those steps.
+= Das Gedächtnis bleibt nur auf diesem PC. Darin stehen deine Befehle und ihre Schritte. Auch Text, den du hast schreiben lassen, kann dabei sein.
+Your own commands
+= Deine eigenen Befehle
+To teach a new one, say: “when I say work mode, open Chrome and Spotify”. Or say “watch me and learn” and do it once.
+= So bringst du einen neuen bei: „Wenn ich Arbeitsmodus sage, öffne Chrome und Spotify“. Oder sag „schau mir zu und lern“ und mach es einmal vor.
+Delete: 
+= Löschen: 
+Delete all
+= Alle löschen
+Nothing learned yet.
+= Noch nichts gelernt.
+{0} command learned.
+= {0} Befehl gelernt.
+{0} commands learned.
+= {0} Befehle gelernt.
+Version {0}
+= Version {0}
+In Turkish, süzül means glide: to move through the air without beating your wings. You say it, and it quietly carries it there.
+= Süzül heißt auf Türkisch „gleite“: sich durch die Luft bewegen, ohne mit den Flügeln zu schlagen. Du sagst es, und Süzül trägt es leise hin.
+Your data
+= Deine Daten
+Open folder
+= Ordner öffnen
+Source code
+= Quellcode
+All of Süzül's code is public. It is not a product of Anthropic, OpenAI or Google; Claude, ChatGPT and Gemini are their trademarks.
+= Der ganze Code von Süzül ist öffentlich. Es ist kein Produkt von Anthropic, OpenAI oder Google. Claude, ChatGPT und Gemini sind deren Marken.
+Open its page
+= Seite öffnen
+License and bug reports
+= Lizenz und Fehlerberichte
+Free for personal use, not for commercial use (PolyForm Noncommercial 1.0.0). The file errors.log in the data folder helps with bug reports; look through it before you send it.
+= Kostenlos für den privaten Gebrauch, nicht für kommerzielle Zwecke (PolyForm Noncommercial 1.0.0). Bei einem Fehlerbericht hilft die Datei errors.log im Datenordner. Sieh sie dir an, bevor du sie schickst.
+Not saved: 
+= Nicht gespeichert: 
+Unblock {0}
+= {0} freigeben
+
+# TextParts.cs
+Words you taught
+= Wörter, die du beigebracht hast
+Add a name here that speech recognition gets wrong. You can also teach it by saying: “when I say 'premier', I mean Premiere”. All of it stays on this PC.
+= Füge hier einen Namen hinzu, den die Spracherkennung falsch versteht. Du kannst ihn auch so beibringen: „Wenn ich 'premier' sage, meine ich Premiere“. Alles bleibt auf diesem PC.
+When it hears: 
+= Wenn es das hört: 
+Correct spelling
+= Richtige Schreibweise
+Heard instead (optional)
+= Gehört wird (optional)
+What you copy
+= Was du kopierst
+Remember what I copy
+= Merken, was ich kopiere
+Süzül keeps the last 50 texts you copied, so you can say “paste what I copied before”. They stay in memory only: never on disk, never sent anywhere, gone when Süzül closes. Password managers, blocked programs, private windows and terminals are left out. Text copied from a password extension in the browser may not be recognized as secret. Switching this off forgets everything at once.
+= Süzül behält die letzten 50 Texte, die du kopiert hast. Dann kannst du sagen: „Füge ein, was ich davor kopiert habe“. Sie bleiben nur im Arbeitsspeicher: nie auf der Festplatte, nie irgendwohin gesendet, weg, sobald Süzül beendet wird. Passwortmanager, blockierte Programme, private Fenster und Terminals bleiben außen vor. Was du aus einer Passwort-Erweiterung im Browser kopierst, kann ich vielleicht nicht unterscheiden. Beim Ausschalten ist sofort alles vergessen.
+
+# Tray.cs
+Open Süzül
+= Süzül öffnen
+Hide the bar
+= Leiste ausblenden
+Listen
+= Zuhören
+Quit
+= Beenden
+
+# Dictation.cs
+English dictation: Hello, how are you? Comma, period, question mark, new line, new paragraph, open quote. Scratch that. Stop typing. Stop dictation.
+= Deutsches Diktat: Hallo, wie geht es dir? Komma, Punkt, Fragezeichen, neue Zeile, neuer Absatz, Anführungszeichen auf. Lösch das. Hör auf zu schreiben. Diktat beenden.
+Dictating: I type what you say. “Stop dictation” or Esc ends it
+= Diktat läuft, ich schreibe mit. „Diktat beenden“ oder Esc beendet es
+The cursor is not in a text box. Click where to write, then start dictation
+= Der Cursor steht in keinem Textfeld. Klick dorthin, wo geschrieben werden soll, und starte dann das Diktat
+The window changed, so I ended dictation
+= Das Fenster hat gewechselt, deshalb habe ich das Diktat beendet
+This window runs as administrator, Windows does not let me type there
+= Dieses Fenster läuft als Administrator, dort lässt Windows mich nicht schreiben
+This window is private, I do not type here
+= Dieses Fenster ist privat, hier schreibe ich nicht
+This is a password box, I do not type here
+= Das ist ein Passwortfeld, hier schreibe ich nicht
+This is a terminal, I do not type here
+= Das ist ein Terminal, hier schreibe ich nicht
+A key is held down, I could not type
+= Eine Taste ist noch gedrückt, ich konnte nicht schreiben
+There is nothing to take back
+= Es gibt nichts zurückzunehmen
+The cursor is not right after what I typed, so I deleted nothing
+= Der Cursor steht nicht hinter dem, was ich geschrieben habe. Ich habe nichts gelöscht
+
+# Dictionary.cs
+“{a}” is also a learned word. Delete that one first.
+= „{a}“ ist auch ein gelerntes Wort. Lösch das zuerst.
+I can keep at most {a} words. Delete some first.
+= Mehr als {a} Wörter kann ich mir nicht merken. Lösch zuerst ein paar.
+“{a}” already means something to me. Hearing it as something else would mix up your commands.
+= „{a}“ bedeutet für mich schon etwas. Es anders zu verstehen würde deine Befehle durcheinanderbringen.
+This word is too short.
+= Dieses Wort ist zu kurz.
+This is too long, four words at most.
+= Das ist zu lang, höchstens vier Wörter.
+I cannot use this spelling. Letters and digits only.
+= Diese Schreibweise geht nicht, nur Buchstaben und Ziffern.
+There is no letter in it.
+= Darin ist kein Buchstabe.
+“{a}” is too short, it would be mixed up with other words.
+= „{a}“ ist zu kurz, das würde ich mit anderen Wörtern verwechseln.
+I had not learned the word “{a}”.
+= Das Wort „{a}“ hatte ich nicht gelernt.
+What did you say? Tell me like this: “you misheard, I said open Premiere”.
+= Was hast du gesagt? Sag es mir so: „Du hast dich verhört, ich sagte öffne Premiere“.
+From now on, shall I understand “{a}” when I hear “{b}”?
+= Soll ich ab jetzt „{a}“ verstehen, wenn ich „{b}“ höre?
+All right, when I hear “{a}” I understand {b}. Say “undo” if you don't want that.
+= Gut, wenn ich „{a}“ höre, verstehe ich {b}. Sag „rückgängig“, wenn du das nicht möchtest.
+All right, I will remember the name {a}.
+= Gut, den Namen {a} merke ich mir.
+Undone, “{a}” is as it was.
+= Zurückgenommen, „{a}“ ist wieder wie vorher.
+Learned: {a}. If I still get it wrong, say “you misheard, I said …”.
+= Gelernt: {a}. Wenn ich es wieder falsch verstehe, sag „du hast dich verhört, ich sagte …“.
+That word is already gone.
+= Dieses Wort gibt es nicht mehr.
+I forgot the word “{a}”. Say “undo” to get it back.
+= Das Wort „{a}“ habe ich vergessen. Sag „rückgängig“, wenn du es zurückhaben willst.
+Forget all {a} words I learned?
+= Alle {a} gelernten Wörter vergessen?
+All right, I keep them.
+= Gut, ich behalte sie.
+I forgot them all.
+= Ich habe alle vergessen.
+I have not learned any words yet. Teach me like this: “learn this name: Siobhan” or “when I say 'premier', I mean Premiere”.
+= Ich habe noch keine Wörter gelernt. So bringst du mir eins bei: „Lern diesen Namen: Siobhan“ oder „wenn ich 'premier' sage, meine ich Premiere“.
+Words I learned:
+= Gelernte Wörter:
+ (heard as: 
+=  (gehört als: 
+\nand {a} more. All of them are in Settings > Voice.
+= \nund {a} weitere. Alle stehen unter Einstellungen > Spracheingabe.
+
+# Microphone.cs
+No microphone was found. Connect one and try again.
+= Kein Mikrofon gefunden. Schließ eins an und versuch es noch einmal.
+The microphone stopped. Check it and try again.
+= Das Mikrofon ist ausgefallen. Prüf es und versuch es noch einmal.
+Another program is using the microphone. Close it and try again.
+= Ein anderes Programm verwendet das Mikrofon. Schließ es und versuch es noch einmal.
+The microphone could not be opened (code {a}). Allow desktop apps under Windows Settings > Privacy & security > Microphone.
+= Das Mikrofon ließ sich nicht öffnen (Code {a}). Erlaub Desktop-Apps den Zugriff: Windows-Einstellungen > Datenschutz und Sicherheit > Mikrofon.
+
+# Speaker.cs
+The reply could not be read aloud: 
+= Die Antwort ließ sich nicht vorlesen: 
+Windows has no voice installed.
+= In Windows ist keine Vorlesestimme installiert.
+The sound could not be read.
+= Der Ton ließ sich nicht lesen.
+The sound device does not respond.
+= Das Audiogerät antwortet nicht.
+The sound device could not be opened (code {a}).
+= Das Audiogerät ließ sich nicht öffnen (Code {a}).
+
+# VoiceLoop.cs
+Süzül is closing.
+= Süzül wird beendet.
+Dictation ended
+= Diktat beendet
+Voice stopped: 
+= Spracheingabe gestoppt: 
+Say “Süzül” and I listen
+= Sag „Süzül“, dann höre ich zu
+The microphone was lost, trying again
+= Das Mikrofon ist weg, ich versuche es noch einmal
+No sound at all from the microphone. It may be muted or not allowed.
+= Vom Mikrofon kommt gar kein Ton. Vielleicht ist es stumm oder nicht erlaubt.
+I heard nothing and turned the microphone off
+= Ich habe nichts gehört und das Mikrofon ausgeschaltet
+I took only the first 30 seconds. Say the rest separately.
+= Ich habe nur die ersten 30 Sekunden genommen. Sag den Rest noch einmal extra.
+Turning it into text
+= Wird in Text umgewandelt
+Yes? I'm listening
+= Ja? Ich höre
+Nobody spoke for a minute, so I ended dictation
+= Eine Minute lang hat niemand gesprochen, deshalb habe ich das Diktat beendet
+Didn't catch that. Try again?
+= Das habe ich nicht verstanden. Noch einmal?
+. Stop.
+= . Stopp.
+
+# WhisperServer.cs
+Part of the voice is missing. Install Süzül again to use it. You can still type.
+= Ein Teil der Spracheingabe fehlt. Installiere Süzül neu, um sie zu verwenden. Tippen geht weiterhin.
+The speech model chosen in Settings was not found: 
+= Das gewählte Modell der Spracherkennung wurde nicht gefunden: 
+The speech model's file name may only have English letters: 
+= Der Dateiname dieses Modells darf nur englische Buchstaben enthalten: 
+Voice couldn't start. Try again, or reopen Süzül. You can still type. (
+= Die Spracheingabe konnte nicht starten. Versuch es noch einmal oder starte Süzül neu. Tippen geht weiterhin. (
+not ready after 60 seconds
+= nach 60 Sekunden nicht bereit
+Turning speech into text took more than 30 seconds. Try a shorter command.
+= Die Umwandlung in Text hat über 30 Sekunden gedauert. Versuch einen kürzeren Befehl.
+Speech recognition failed. Try again.
+= Die Spracherkennung hat nicht geklappt. Versuch es noch einmal.
+Voice stopped unexpectedly. Try again.
+= Die Spracheingabe ist unerwartet ausgefallen. Versuch es noch einmal.
+
+# Premiere
+cut here
+= hier schneiden
+Cutting
+= Schneiden
+cut all tracks
+= alle Spuren schneiden
+ripple delete
+= löschen und Lücke schließen
+delete the clip
+= Clip löschen
+close the gap
+= Lücke schließen
+trim the start to here
+= Anfang bis hier kürzen
+trim the end to here
+= Ende bis hier kürzen
+play
+= abspielen
+Playback
+= Wiedergabe
+stop the video
+= Video anhalten
+play pause
+= abspielen oder anhalten
+rewind
+= zurückspulen
+fast forward
+= vorspulen
+go to the start
+= zum Anfang springen
+go to the end
+= zum Ende springen
+next cut
+= zum nächsten Schnitt
+previous cut
+= zum vorherigen Schnitt
+\# frames forward
+= # Frames vor
+\# frames back
+= # Frames zurück
+set the in point
+= In-Punkt setzen
+Marks
+= Markierungen
+set the out point
+= Out-Punkt setzen
+clear in and out
+= In und Out löschen
+mark the clip
+= Clip markieren
+add a marker
+= Marke setzen
+next marker
+= zur nächsten Marke
+previous marker
+= zur vorherigen Marke
+add a transition
+= Übergang hinzufügen
+Adding
+= Hinzufügen
+add an audio transition
+= Audioübergang hinzufügen
+add text
+= Text hinzufügen
+change the speed
+= Geschwindigkeit ändern
+set the audio gain
+= Audioverstärkung einstellen
+unlink audio and video
+= Ton vom Video trennen
+selection tool
+= Auswahlwerkzeug
+Tools
+= Werkzeuge
+razor tool
+= Rasierklingenwerkzeug
+track select forward tool
+= Spurauswahl vorwärts
+ripple edit tool
+= Werkzeug Löschen und Lücke schließen
+rolling edit tool
+= Werkzeug Rollen
+rate stretch tool
+= Werkzeug Rate ausdehnen
+pen tool
+= Zeichenstiftwerkzeug
+hand tool
+= Handwerkzeug
+zoom tool
+= Zoomwerkzeug
+type tool
+= Textwerkzeug
+zoom in
+= vergrößern
+View
+= Ansicht
+zoom out
+= verkleinern
+fit the picture
+= Bild einpassen
+export
+= exportieren
+File
+= Datei
+export this frame
+= diesen Frame exportieren
+import a file
+= Datei importieren
+save the project
+= Projekt speichern
+
+# After Effects
+preview
+= Vorschau abspielen
+Preview
+= Vorschau
+stop the preview
+= Vorschau anhalten
+new solid
+= neue Farbfläche
+Layers
+= Ebenen
+new adjustment layer
+= neue Einstellungsebene
+new null object
+= neues Null-Objekt
+new text layer
+= neue Textebene
+new camera
+= neue Kamera
+duplicate the layer
+= Ebene duplizieren
+split the layer
+= Ebene hier teilen
+pre-compose
+= Unterkomposition erstellen
+fit to the composition
+= an Komposition anpassen
+center the layer
+= Ebene zentrieren
+center the anchor point
+= Ankerpunkt zentrieren
+show position
+= Position zeigen
+Properties and keyframes
+= Eigenschaften und Keyframes
+add a position keyframe
+= Keyframe für Position setzen
+show scale
+= Skalierung zeigen
+add a scale keyframe
+= Keyframe für Skalierung setzen
+show rotation
+= Drehung zeigen
+add a rotation keyframe
+= Keyframe für Drehung setzen
+show opacity
+= Deckkraft zeigen
+add an opacity keyframe
+= Keyframe für Deckkraft setzen
+show anchor point
+= Ankerpunkt zeigen
+add an anchor point keyframe
+= Keyframe für Ankerpunkt setzen
+show the keyframes
+= Keyframes zeigen
+show the effects
+= Effekte zeigen
+add a keyframe
+= Keyframe setzen
+next keyframe
+= zum nächsten Keyframe
+previous keyframe
+= zum vorherigen Keyframe
+easy ease
+= Keyframes weich machen
+rotate tool
+= Drehwerkzeug
+shape tool
+= Formwerkzeug
+anchor point tool
+= Ankerpunktwerkzeug
+composition settings
+= Kompositionseinstellungen
+Composition
+= Komposition
+new composition
+= neue Komposition
+start the work area here
+= Arbeitsbereich hier beginnen
+end the work area here
+= Arbeitsbereich hier beenden
+add to the render queue
+= zur Renderliste hinzufügen
+add to the media encoder queue
+= an Media Encoder schicken
+
+# Photoshop
+remove the background
+= Hintergrund entfernen
+Background and selection
+= Hintergrund und Auswahl
+The background is gone. Say “undo” if you don't like it.
+= Der Hintergrund ist weg. Sag „rückgängig“, wenn es dir nicht gefällt.
+select the subject
+= Motiv auswählen
+deselect
+= Auswahl aufheben
+invert the selection
+= Auswahl umkehren
+new layer
+= neue Ebene
+The new layer is there.
+= Die neue Ebene ist da.
+delete the layer
+= Ebene löschen
+merge the layers
+= Ebenen zusammenfügen
+group the layers
+= Ebenen gruppieren
+make a clipping mask
+= Schnittmaske erstellen
+free transform
+= frei transformieren
+bigger brush
+= größerer Pinsel
+Brush and tools
+= Pinsel und Werkzeuge
+slightly bigger brush
+= etwas größerer Pinsel
+smaller brush
+= kleinerer Pinsel
+slightly smaller brush
+= etwas kleinerer Pinsel
+brush tool
+= Pinselwerkzeug
+The brush tool is selected.
+= Das Pinselwerkzeug ist ausgewählt.
+move tool
+= Verschiebewerkzeug
+The move tool is selected.
+= Das Verschiebewerkzeug ist ausgewählt.
+eraser tool
+= Radiergummi
+The eraser tool is selected.
+= Der Radiergummi ist ausgewählt.
+crop tool
+= Freistellungswerkzeug
+The crop tool is selected.
+= Das Freistellungswerkzeug ist ausgewählt.
+The type tool is selected.
+= Das Textwerkzeug ist ausgewählt.
+lasso tool
+= Lassowerkzeug
+The lasso tool is selected.
+= Das Lassowerkzeug ist ausgewählt.
+rectangular marquee tool
+= Auswahlrechteck
+The rectangular marquee tool is selected.
+= Das Auswahlrechteck ist ausgewählt.
+clone stamp tool
+= Kopierstempel
+The clone stamp tool is selected.
+= Der Kopierstempel ist ausgewählt.
+eyedropper tool
+= Pipette
+The eyedropper tool is selected.
+= Die Pipette ist ausgewählt.
+gradient tool
+= Verlaufswerkzeug
+The gradient tool is selected.
+= Das Verlaufswerkzeug ist ausgewählt.
+The pen tool is selected.
+= Das Zeichenstiftwerkzeug ist ausgewählt.
+The hand tool is selected.
+= Das Handwerkzeug ist ausgewählt.
+The zoom tool is selected.
+= Das Zoomwerkzeug ist ausgewählt.
+open levels
+= Tonwertkorrektur öffnen
+Image
+= Bild
+open curves
+= Gradationskurven öffnen
+open hue and saturation
+= Farbton und Sättigung öffnen
+invert the colors
+= Farben umkehren
+open image size
+= Bildgröße öffnen
+open canvas size
+= Arbeitsfläche öffnen
+fit on screen
+= an Bildschirm anpassen
+show actual size
+= tatsächliche Größe zeigen
+save for web
+= für Web speichern
+
+# Media Encoder
+start the queue
+= Warteschlange starten
+Queue
+= Warteschlange
+stop the queue
+= Warteschlange anhalten
+add a file
+= Datei hinzufügen
+
+# CapCut
+split here
+= hier teilen
+split all tracks
+= alle Spuren teilen
+delete and close the gap
+= löschen und Lücke zumachen
+duplicate the clip
+= Clip duplizieren
+extract the audio
+= Ton extrahieren
+split tool
+= Teilen-Werkzeug
+
+# YouTube
+\# seconds forward
+= # Sekunden vor
+Video
+= Video
+\# seconds back
+= # Sekunden zurück
+skip forward
+= ein Stück vor
+skip back
+= ein Stück zurück
+restart the video
+= Video von vorn starten
+go to the middle of the video
+= zur Mitte des Videos
+speed up
+= schneller abspielen
+slow down
+= langsamer abspielen
+turn on the subtitles
+= Untertitel einschalten
+Picture
+= Bild
+full screen video
+= Video im Vollbild
+exit full screen
+= Vollbild beenden
+theater mode
+= Kinomodus
+
+# Datei-Explorer
+new folder
+= neuer Ordner
+Files
+= Dateien
+rename it
+= umbenennen
+go up a folder
+= einen Ordner nach oben
+open the preview pane
+= Vorschaufenster öffnen
+large icons
+= große Symbole
+details view
+= Detailansicht
+
+# Word
+make it bold
+= fett machen
+Text
+= Text
+remove the bold
+= Fettdruck entfernen
+make it italic
+= kursiv machen
+center the text
+= Text zentrieren
+align left
+= linksbündig
+align right
+= rechtsbündig
+justify
+= Blocksatz
+check the spelling
+= Rechtschreibung prüfen
+
+# Excel
+edit the cell
+= Zelle bearbeiten
+Sheet
+= Tabelle
+add a filter
+= Filter hinzufügen
+select the row
+= Zeile auswählen
+select the column
+= Spalte auswählen
+format the cells
+= Zellen formatieren
+next sheet
+= nächstes Blatt
+previous sheet
+= vorheriges Blatt
+add a sheet
+= neues Blatt
+
+# VS Code
+open the command palette
+= Befehlspalette öffnen
+Code
+= Code
+go to file
+= zu Datei gehen
+search in all files
+= in allen Dateien suchen
+toggle the sidebar
+= Seitenleiste umschalten
+show the explorer
+= Dateiliste zeigen
+format the code
+= Code formatieren
+comment this line
+= Zeile auskommentieren
+uncomment
+= Kommentar entfernen
+go to line #
+= zu Zeile # gehen
+move the line down
+= Zeile nach unten verschieben
+move the line up
+= Zeile nach oben verschieben
+duplicate the line
+= Zeile duplizieren
+go to definition
+= zur Definition gehen
+rename the symbol
+= Symbol umbenennen
+toggle word wrap
+= Zeilenumbruch umschalten
+
+# "alle 5 Minuten", aber "jede Stunde" und "jeden Tag": hier steht in {a} schon das deutsche Wort.
+every Tag
+= jeden Tag
+every Stunde
+= jede Stunde
+every Minute
+= jede Minute
+every Sekunde
+= jede Sekunde
+Every 1 Tag
+= Jeden Tag
+Every 1 Stunde
+= Jede Stunde
+Every 1 Minute
+= Jede Minute

@@ -1,0 +1,3000 @@
+# 简体中文。英文一行，下一行“= ”后面是译文。{a}、{b} 是程序填入内容的位置，可以调换顺序；{0} 也要保留；\n 表示换行。
+# Simplified Chinese. The English text, and below it the translation. See lang/README.md.
+
+# BrainPage.cs
+Your Claude app
+= 你的 Claude 应用
+The default. Works with your own Claude plan. Nothing else is needed.
+= 默认选项。使用你自己的 Claude 会员，不需要别的东西。
+Sign in with ChatGPT
+= 用 ChatGPT 登录
+Works with your own ChatGPT plan. No key, and Süzül itself charges nothing.
+= 使用你自己的 ChatGPT 套餐。不需要密钥，Süzül 本身不收费。
+Your own key
+= 你自己的密钥
+With your key for OpenAI, Anthropic, Gemini or OpenRouter. You pay that service for what you use.
+= 使用你的 OpenAI、Anthropic、Gemini 或 OpenRouter 密钥。用多少，就付给那家服务多少。
+The model on your PC
+= 你电脑上的模型
+The address you gave is outside this PC, so your words go there.
+= 你填的地址不在这台电脑上，你说的话会发到那里。
+With a program you already run, such as Ollama or LM Studio. Nothing leaves your PC.
+= 使用已经在运行的程序，比如 Ollama 或 LM Studio。所有内容都留在你的电脑上。
+Status
+= 状态
+One question first
+= 先问你一件事
+Yes, use it
+= 好，就用它
+Cancel
+= 取消
+Service
+= 服务
+Usage limit reached
+= 已达到使用上限
+You can see and change the limit in your ChatGPT settings.
+= 你可以在 ChatGPT 的设置里查看和修改上限。
+Sign out
+= 退出登录
+Signing out
+= 正在退出登录
+Use this one
+= 改用这个
+You are signed in with this account.
+= 你已用这个账号登录。
+You are signed in, but did not allow Süzül to use your plan.
+= 你已登录，但没有允许 Süzül 使用你的套餐。
+Also signed in.
+= 也已登录。
+Connect your account
+= 连接你的账号
+Allow it
+= 允许使用
+Another account
+= 其他账号
+You can add a second account or workspace.
+= 你可以再添加一个账号或工作空间。
+Add
+= 添加
+They count towards your ChatGPT plan.
+= 计入你的 ChatGPT 套餐用量。
+Sign in on the page that opens in your browser. Süzül waits here and does not see your password.
+= 在浏览器打开的页面上登录。Süzül 会在这里等着，看不到你的密码。
+API key
+= API 密钥
+Yes, delete
+= 是的，删除
+The key is deleted from this PC. You can also revoke it on the page of the service.
+= 密钥会从这台电脑上删除。你也可以到那家服务的网页上把它作废。
+Test
+= 测试
+Testing
+= 正在测试
+The key works. {0} is ready.
+= 密钥可用，{0} 准备好了。
+Delete
+= 删除
+The key is saved
+= 密钥已保存
+Windows opens it for your account only. It is not shown again.
+= 只有你的 Windows 账户能打开它，之后不会再显示出来。
+New {0} key
+= 新的 {0} 密钥
+Paste your {0} key here. It is kept on this PC only, encrypted by Windows, and sent to {0} only.
+= 把你的 {0} 密钥粘贴到这里。它只保存在这台电脑上，由 Windows 加密，并且只会发给 {0}。
+{0} key
+= {0} 密钥
+Get a key on the page of {0}
+= 到 {0} 的网页上获取密钥
+Usage
+= 用量
+Every request sent with a key. Drafts prepared while you type count too.
+= 用密钥发出的所有请求，包括你打字时提前准备的草稿。
+See your spending
+= 查看花费
+Save
+= 保存
+Testing the key
+= 正在测试密钥
+The key works and is saved. {0} is ready.
+= 密钥可用，已保存。{0} 准备好了。
+The key is saved, but could not be tested right now: 
+= 密钥已保存，但现在没法测试：
+The key is saved. 
+= 密钥已保存。
+Daily limit, number of requests
+= 每日上限，请求次数
+Daily limit
+= 每日上限
+After this many requests Süzül stops for the day and tells you.
+= 达到这个次数后，Süzül 当天不再发送请求，并会告诉你。
+Model program
+= 模型程序
+Süzül does not download a model. If Ollama or LM Studio is open, press “Search” and Süzül finds it.
+= Süzül 不会下载模型。如果 Ollama 或 LM Studio 已经打开，点一下“查找”，Süzül 就能找到它。
+Address
+= 地址
+Search
+= 查找
+Searching on this PC
+= 正在这台电脑上查找
+Use
+= 使用
+It is sent to this address only.
+= 只会发到这个地址。
+Key for the model program
+= 模型程序的密钥
+The requests sent to this server.
+= 这个服务器收到的请求。
+They cost nothing. The speed depends on your PC.
+= 不花钱。速度取决于你的电脑。
+I found no model program running. Open one and search again, or type its address.
+= 没找到正在运行的模型程序。先打开它再点“查找”，或者直接填写地址。
+I found more than one program. Choose one.
+= 找到了不止一个程序，选一个吧。
+Found: {0}.
+= 找到了：{0}。
+{0} request today
+= 今天 {0} 次请求
+{0} requests today
+= 今天 {0} 次请求
+Süzül picks a fast one.
+= Süzül 会选一个快的。
+Süzül's choice: {0}
+= Süzül 的选择：{0}
+Model
+= 模型
+Close
+= 收起
+Change
+= 更改
+Getting the list
+= 正在获取列表
+Let Süzül choose
+= 让 Süzül 选
+It picks a fast model.
+= 它会选一个快的模型。
+Now: {0}. It switches when there is a better one.
+= 现在是 {0}。有更好的会自动换。
+ · cannot see pictures of the screen
+=  · 看不了屏幕图片
+There is no model with that name.
+= 没有叫这个名字的模型。
+There are {0} more. Type above to search.
+= 还有 {0} 个，在上面输入名字查找。
+Search models
+= 搜索模型
+Ready
+= 准备好了
+Getting ready
+= 正在准备
+Not ready
+= 还没准备好
+Süzül does short, known commands by itself; {0} plans the rest.
+= 简短的常用指令由 Süzül 自己完成，其余的交给 {0} 来安排。
+this model
+= 这个模型
+Connect your account first.
+= 请先连接你的账号。
+Checking the model program.
+= 正在查看模型程序。
+Add your key first.
+= 请先添加你的密钥。
+That did not work. The error was logged.
+= 没有成功，错误已记入日志。
+
+# BrainServices.cs
+OpenAI
+= OpenAI
+Anthropic
+= Anthropic
+Google
+= Google
+OpenRouter and the company that runs the model you chose
+= OpenRouter 和运行所选模型的公司
+Your words, the names in the window and pictures of the screen go to the model program on this PC. Süzül sends them nowhere else.
+= 你说的话、窗口里的名称和屏幕图片会发给这台电脑上的模型程序。Süzül 不会把它们发到别处。
+This goes through your own Claude app and plan. Süzül has no server of its own.
+= 内容会通过你自己的 Claude 应用和会员处理。Süzül 没有自己的服务器。
+Your words, the names and texts in the window you work in and, when needed, a picture of it go to OpenAI. The Codex program on your PC does this with its own ChatGPT sign-in.
+= 你说的话、当前窗口里的名称和文字，必要时还有窗口的图片，会发给 OpenAI。这由你电脑上的 Codex 程序完成，用的是它自己的 ChatGPT 登录。
+Your words, the names and texts in the window you work in and, when needed, a picture of it go straight to {0}.
+= 你说的话、当前窗口里的名称和文字，必要时还有窗口的图片，会直接发给 {0}。
+Use {0}?
+= 要使用 {0} 吗？
+this model server
+= 这个模型服务器
+the model on your PC
+= 你电脑上的模型
+The Codex program that ChatGPT needs was not found. See the settings
+= 没找到 ChatGPT 需要的 Codex 程序，请看设置
+There is no ChatGPT sign-in in Codex. Sign in from the settings
+= Codex 里还没有登录 ChatGPT，请在设置里登录
+You are not signed in to ChatGPT. Sign in from the settings
+= 你还没有登录 ChatGPT，请在设置里登录
+The address of the model on your PC cannot be used. Press “Search” in the settings
+= 你电脑上模型的地址用不了，请在设置里点“查找”
+There is no key for {0}. Add it in the settings
+= 还没有 {0} 的密钥，请在设置里添加
+Show where codex.exe is
+= 选择 codex.exe 的位置
+
+# BrainWords.cs
+I opened the settings. Choose my brain there; right now it is {a}.
+= 设置已经打开，可以在那里选择我的大脑。现在用的是{a}。
+with your own membership
+= 用的是你自己的会员
+with your own plan
+= 用的是你自己的套餐
+with your own key
+= 用的是你自己的密钥
+I'm Süzül. I do short commands by myself. For the rest I ask {a}, {b}. Say “change your brain” to choose another.
+= 我是 Süzül。简短的指令我自己做，其余的我去问{a}，{b}。想换一个，就说“换个大脑”。
+I'm Süzül. I do short commands by myself. For the rest I ask {a}. Say “change your brain” to choose another.
+= 我是 Süzül。简短的指令我自己做，其余的我去问{a}。想换一个，就说“换个大脑”。
+My brain is {a} already.
+= 我的大脑已经是{a}了。
+You need to agree to this first. I opened the settings; the question is there.
+= 这个需要你先同意。设置已经打开，请在那里选择。
+. I did not switch. The settings are open.
+= 。我没有切换，设置已经打开。
+Use {0} as my brain? You pay for what you use, with your own key.
+= 要用 {0} 做我的大脑吗？用你自己的密钥，用多少付多少。
+All right, I did not switch.
+= 好的，不换了。
+ I could not save this, so it lasts until Süzül closes.
+= 没能保存下来，在 Süzül 关闭前有效。
+All right, my brain is Claude again. If it is not connected, press “Connect” in the bar.
+= 好的，我的大脑换回 Claude 了。如果还没连接，点一下悬浮条上的“连接”。
+All right, my brain is {a} now.
+= 好的，现在我的大脑是{a}。
+Codex did not answer in time
+= Codex 没有及时回应
+You are not signed in to ChatGPT
+= 你还没有登录 ChatGPT
+There is no key for {0}
+= 还没有 {0} 的密钥
+The model program on your PC did not answer
+= 你电脑上的模型程序没有回应
+
+# ChatGpt.cs
+There is no model available for your ChatGPT account.
+= 你的 ChatGPT 账号没有可用的模型。
+You signed out of ChatGPT, so the question was stopped.
+= 你已退出 ChatGPT 登录，所以这个问题停下了。
+ChatGPT's answer got too long.
+= ChatGPT 的回答太长了。
+ChatGPT did not want to answer this.
+= ChatGPT 不愿意回答这个问题。
+ChatGPT gave an empty answer. Please ask again.
+= ChatGPT 的回答是空的，请再问一次。
+ChatGPT stopped in the middle of the answer. Try again with a shorter request.
+= ChatGPT 回答到一半停下了。换个短一点的说法再试试。
+ChatGPT cannot be reached. Please check your internet connection.
+= 连不上 ChatGPT，请检查一下网络。
+No secure connection to ChatGPT was possible, so nothing was sent.
+= 没能和 ChatGPT 建立安全连接，所以什么都没有发送。
+ChatGPT did not answer in time. Try again in a moment.
+= ChatGPT 没有及时回应，过一会儿再试试。
+The connection to ChatGPT broke off. Please try again.
+= 和 ChatGPT 的连接断了，请再试一次。
+ChatGPT is very busy right now. Try again in a moment.
+= ChatGPT 现在很忙，过一会儿再试试。
+You have reached a ChatGPT usage limit. You can see it on the Usage page of your ChatGPT settings.
+= 你的 ChatGPT 用量已达到上限。可以在 ChatGPT 设置的用量页面查看。
+The plan of this ChatGPT account or workspace cannot be used with Süzül.
+= 这个 ChatGPT 账号或工作空间的套餐不能用于 Süzül。
+ChatGPT does not let Süzül use your plan right now.
+= ChatGPT 现在不允许 Süzül 使用你的套餐。
+ChatGPT did not accept the sign-in. Please sign in once more.
+= ChatGPT 没有接受这次登录，请重新登录一次。
+ChatGPT did not allow this. It may be closed for your country, account or workspace.
+= ChatGPT 没有允许这个操作。可能没有对你所在的国家或地区、你的账号或工作空间开放。
+The chosen ChatGPT model is not available for this account. Choose another one in the settings.
+= 这个账号用不了所选的 ChatGPT 模型，请在设置里换一个。
+This request is too long for ChatGPT.
+= 这个请求对 ChatGPT 来说太长了。
+Your ChatGPT sign-in was not accepted. Sign in again in the settings.
+= 你的 ChatGPT 登录没有被接受，请在设置里重新登录。
+ChatGPT gave an unexpected answer. Please try again.
+= ChatGPT 的回应有问题，请再试一次。
+
+# ChatGptSignIn.cs
+Using ChatGPT plan
+= 正在使用 ChatGPT 套餐
+Manage usage
+= 管理用量
+Let Süzül think with your own ChatGPT plan. It counts towards your plan or your ChatGPT credits; Süzül itself charges nothing.
+= 让 Süzül 用你自己的 ChatGPT 套餐来思考。会计入你的套餐或 ChatGPT 积分，Süzül 本身不收费。
+You're using your ChatGPT plan
+= 你正在使用自己的 ChatGPT 套餐
+What Süzül asks ChatGPT counts towards your plan. You can manage the usage in your ChatGPT settings.
+= Süzül 向 ChatGPT 提的问题会计入你的套餐。你可以在 ChatGPT 的设置里管理用量。
+Got it
+= 知道了
+ChatGPT account
+= ChatGPT 账号
+Your saved ChatGPT sign-in could not be read. Sign in again in the settings.
+= 读取不了保存的 ChatGPT 登录信息，请在设置里重新登录。
+Your ChatGPT sign-in could not be saved. You will have to sign in again after Süzül closes.
+= 没能保存你的 ChatGPT 登录信息。Süzül 关闭后需要重新登录。
+A sign-in is already open in the browser. Finish it or cancel it.
+= 浏览器里已经有一个登录页面，请先完成或取消。
+Süzül cannot write to its folder, so the sign-in could not start.
+= Süzül 无法写入自己的文件夹，所以登录没能开始。
+Your browser could not be opened. Choose a default browser in Windows and try again.
+= 打不开浏览器。请在 Windows 里选好默认浏览器，再试一次。
+Your browser is open. Sign in with ChatGPT there and allow it. I'll wait here. If it says that your organization restricts this, cancel and try your personal account.
+= 浏览器已经打开。请在那里用 ChatGPT 登录并允许，我等着。如果提示你的组织有限制，就取消，改用个人账号试试。
+You're back. Checking the sign-in.
+= 你回来了，正在检查登录。
+The sign-in could not open a port on this PC.
+= 登录需要在这台电脑上打开一个端口，但没能打开。
+The sign-in took too long, so I stopped waiting. Try again when you are ready.
+= 登录等得太久，我先停下了。准备好了再试。
+The organization that manages this ChatGPT account does not allow apps such as Süzül. Its administrator can allow it, or you can sign in with your personal account.
+= 管理这个 ChatGPT 账号的组织不允许使用 Süzül 这样的应用。可以请管理员允许，也可以改用个人账号登录。
+You did not allow Süzül to use your ChatGPT plan. That's fine, you can try again later if you like.
+= 你没有允许使用 ChatGPT 套餐，没关系。以后想用可以再试。
+You chose another ChatGPT account in the browser. Choose the same one, or add it as a new account.
+= 你在浏览器里选了另一个 ChatGPT 账号。请选同一个账号，或者把它作为新账号添加。
+The sign-in could not be finished, ChatGPT gave an unexpected answer. Please try again.
+= 登录没能完成，ChatGPT 的回应有问题。请再试一次。
+You are signed in, but the use of your ChatGPT plan was not allowed. Sign in again in the settings to allow it.
+= 你已登录，但没有允许使用 ChatGPT 套餐。想允许的话，请在设置里重新登录。
+Your ChatGPT sign-in has ended. Sign in again in the settings.
+= 你的 ChatGPT 登录已失效，请在设置里重新登录。
+All set, you can go back to Süzül.
+= 都好了，可以回到 Süzül 了。
+The sign-in did not work.
+= 登录没有成功。
+Your ChatGPT plan is connected. You can close this tab.
+= 你的 ChatGPT 套餐已连接，可以关闭这个标签页了。
+Go back to Süzül and try again.
+= 请回到 Süzül 再试一次。
+You are not signed in to ChatGPT. You can sign in in the settings.
+= 你还没有登录 ChatGPT，可以在设置里登录。
+The ChatGPT sign-in is being renewed right now. Try again in a moment.
+= 正在更新 ChatGPT 登录，过一会儿再试试。
+You are signed out, but the saved sign-in could not be deleted. Disconnect Süzül in your ChatGPT settings.
+= 你已退出登录，但没能删除保存的登录信息。请在 ChatGPT 的设置里断开与 Süzül 的连接。
+You are signed out on this PC, but ChatGPT did not confirm it. You can disconnect Süzül in your ChatGPT settings.
+= 你在这台电脑上已退出登录，但 ChatGPT 没有确认。你可以在 ChatGPT 的设置里断开与 Süzül 的连接。
+
+# CodexModel.cs
+Codex closed several times in a row. Try again in a minute, and update Codex if it keeps happening.
+= Codex 连续关闭了好几次。过一分钟再试，还是这样就更新一下 Codex。
+Codex shows no model for your ChatGPT account.
+= Codex 没有显示适合你 ChatGPT 账号的模型。
+Codex is set to use a server that is not OpenAI's. I did not send your words there.
+= Codex 的设置里填的不是 OpenAI 的服务器，所以我没有把你说的话发过去。
+There is no ChatGPT sign-in in Codex. Sign in from the settings.
+= Codex 里还没有登录 ChatGPT，请在设置里登录。
+Codex is signed in to another service. Süzül only uses a sign-in with ChatGPT.
+= Codex 登录的是另一个服务。Süzül 只使用 ChatGPT 登录。
+Codex is signed in with an API key, not with your ChatGPT plan. Every question would cost money that way, so I did not ask.
+= Codex 用的是 API 密钥，不是你的 ChatGPT 套餐。那样每个问题都要花钱，所以我没有问。
+Codex stopped in the middle of the question. Please try again.
+= Codex 问到一半停下了，请再试一次。
+ChatGPT wanted to do something with Codex instead of answering. I stopped it.
+= ChatGPT 没有回答，而是想用 Codex 做别的事，我把它停下了。
+Your ChatGPT plan is used up. I did not spend your credits; you can allow it in the settings.
+= 你的 ChatGPT 套餐用完了。我没有动用你的积分；想用的话可以在设置里允许。
+{0} limit: {1}% used{2}.
+= {0}额度：已用 {1}%{2}。
+, renews 
+= ，重置时间：
+Monthly
+= 每月
+Weekly
+= 每周
+Daily
+= 每日
+-day
+=  天
+-hour
+=  小时
+-minute
+=  分钟
+HH:mm
+= HH:mm
+Codex gave a sign-in page that is not OpenAI's. I did not open it.
+= Codex 给出的登录页面不是 OpenAI 的，我没有打开。
+Your browser is open. Sign in with your ChatGPT account on OpenAI's page. I'll wait here.
+= 浏览器已经打开。请在 OpenAI 的页面上用你的 ChatGPT 账号登录，我等着。
+The sign-in with ChatGPT was not completed. Would you like to try again?
+= ChatGPT 登录没有完成。要再试一次吗？
+Codex closed unexpectedly. Please try again.
+= Codex 意外关闭了，请再试一次。
+Codex does not show the chosen ChatGPT model. Choose another one in the settings.
+= Codex 里没有所选的 ChatGPT 模型，请在设置里换一个。
+This version of Codex does not work with Süzül. Update Codex and try again.
+= 这个版本的 Codex 不能和 Süzül 一起用。请更新 Codex 再试。
+Codex did not answer in time. Try again in a moment.
+= Codex 没有及时回应，过一会儿再试试。
+Codex gave an unexpected answer. Please try again.
+= Codex 的回应有问题，请再试一次。
+You have reached the usage limit of your ChatGPT plan.
+= 你的 ChatGPT 套餐已达到使用上限。
+ It renews: 
+= 重置时间：
+Your ChatGPT workspace has reached its spending limit.
+= 你的 ChatGPT 工作空间已达到消费上限。
+ChatGPT did not allow this. It may be closed for your country, your account or by your company's administrator.
+= ChatGPT 没有允许这个操作。可能没有对你所在的国家或地区、你的账号开放，或者被公司管理员关闭了。
+
+# CodexPage.cs
+Way
+= 方式
+Questions go through Codex on your PC. Codex is OpenAI's own program, and it keeps your sign-in.
+= 问题会经过你电脑上的 Codex。Codex 是 OpenAI 自己的程序，你的登录信息由它保管。
+Süzül connects to OpenAI itself. OpenAI does not allow that for every plan and company account.
+= Süzül 自己连接 OpenAI。不是每种套餐和公司账号 OpenAI 都允许这样做。
+With Codex
+= 通过 Codex
+Directly
+= 直接连接
+Sign-in does not work? Try it with Codex
+= 登录不了？用 Codex 试试
+You can see the limit in your ChatGPT settings.
+= 你可以在 ChatGPT 的设置里查看上限。
+Codex was not found
+= 没找到 Codex
+It is OpenAI's own program. Süzül does not download it; install it from OpenAI's page, then look again.
+= 它是 OpenAI 自己的程序，Süzül 不会替你下载。请从 OpenAI 的网页安装，然后再查找一次。
+Look again
+= 再查找一次
+OpenAI's page to install it
+= OpenAI 的安装页面
+Show the file
+= 选择文件
+Your {a} plan is being used.
+= 用的是你的 {a} 套餐。
+ If you stop here, you stay signed in to Codex.
+= 在这里停用后，Codex 里的登录还会保留。
+Stop using it
+= 停止使用
+This account belongs to a company or school. Its administrator decides whether it may be used with Süzül.
+= 这个账号属于公司或学校，能不能用于 Süzül 由管理员决定。
+Faster
+= 更快
+It uses more of your plan.
+= 会消耗更多套餐用量。
+Use my credits too
+= 也使用我的积分
+When your plan is used up, your ChatGPT credits are spent.
+= 套餐用完后，会消耗你的 ChatGPT 积分。
+Account
+= 账号
+Asking Codex.
+= 正在询问 Codex。
+That did not work
+= 没有成功
+The reason is written above.
+= 原因写在上面。
+Try again
+= 再试一次
+The sign-in page of OpenAI opens in your browser.
+= 会在你的浏览器里打开 OpenAI 的登录页面。
+Codex uses an API key
+= Codex 用的是 API 密钥
+Codex keeps the sign-in. Süzül sees neither your password nor your key.
+= 登录信息由 Codex 保管，Süzül 看不到你的密码和密钥。
+Süzül does not use it, because every question would cost extra. If you sign in with ChatGPT, Codex's own sign-in changes too.
+= Süzül 不会用它，因为每个问题都要另外花钱。如果改用 ChatGPT 登录，Codex 的登录方式也会跟着改变。
+This is not codex.exe.
+= 这不是 codex.exe。
+This way needs OpenAI's Codex program.
+= 这种方式需要 OpenAI 的 Codex 程序。
+Codex has an API key, but no sign-in with ChatGPT.
+= Codex 里有 API 密钥，但没有 ChatGPT 登录。
+Starting Codex.
+= 正在启动 Codex。
+
+# CodexServer.cs
+OpenAI's Codex program was not found on your PC. The settings show the page to install it.
+= 在你的电脑上没找到 OpenAI 的 Codex 程序。设置里有安装页面。
+The Codex program I found has no valid OpenAI signature, so I did not start it. Install Codex again from OpenAI's page.
+= 找到的 Codex 程序没有 OpenAI 的有效签名，所以我没有启动它。请从 OpenAI 的网页重新安装 Codex。
+The Codex program could not be started. A security program may have blocked it.
+= Codex 程序启动不了，可能被安全软件拦住了。
+
+# DirectBrain.cs
+{a} is not ready
+= {a} 还没准备好
+Claude is not connected
+= Claude 还没连接
+Süzül's brain stopped. The error was logged. Please restart Süzül.
+= Süzül 的大脑停下了，错误已记入日志。请重新启动 Süzül。
+{0} could not finish this in {1} tries
+= {0} 试了 {1} 次还是没能完成
+{0} gave no steps I can follow. Try saying it differently
+= {0} 没有给出可以执行的步骤，换个说法试试
+{0} was not used. You can choose another brain in the settings
+= 没有使用 {0}，你可以在设置里换一个大脑
+Your limit of {0} requests for today is reached. You can raise it in the settings
+= 今天的 {0} 次请求上限已经用完，可以在设置里调高
+{0} did not answer in time. Try again in a moment
+= {0} 没有及时回应，过一会儿再试试
+Something unexpected went wrong with {0}. It was logged
+= {0} 出了意外的问题，已记入日志
+
+# Gemini.cs
+You have used up {0} for today. Try again tomorrow or choose a faster model in the settings.
+= 今天的 {0} 用量已经用完。明天再试，或者在设置里换一个更快的模型。
+Google did not allow this for your account or country. You can look at your account and billing in AI Studio.
+= Google 没有对你的账号或所在的国家或地区开放这个功能。可以在 AI Studio 里查看账号和付费情况。
+
+# KeyModel.cs
+There is no key for {0}. Please add it in the settings.
+= 还没有 {0} 的密钥，请在设置里添加。
+{0} sent an empty answer. Please try again.
+= {0} 的回答是空的，请再试一次。
+There is no model your {0} account can use.
+= 你的 {0} 账号没有可用的模型。
+The proxy of your network did not allow the connection. Please check the proxy setting of Windows.
+= 网络里的代理服务器没有允许连接，请检查 Windows 的代理设置。
+The date or time of your PC looks wrong, so no secure connection was possible. Nothing was sent.
+= 电脑的日期或时间好像不对，没能建立安全连接，所以什么都没有发送。
+No secure connection to {0} was possible, so nothing was sent. A security program may be in the way.
+= 没能和 {0} 建立安全连接，所以什么都没有发送。可能是被安全软件挡在中间了。
+{0} did not answer in time. Try again in a moment.
+= {0} 没有及时回应，过一会儿再试试。
+The connection to {0} broke off. Please try again.
+= 和 {0} 的连接断了，请再试一次。
+A web page answered instead of {0}. Your network may want you to sign in first.
+= 回应的不是 {0}，而是一个网页。你的网络可能需要先登录。
+{0} sent an unexpected answer. Please try again.
+= {0} 的回应有问题，请再试一次。
+{0} did not allow this. The permissions of your key or your country may not include it.
+= {0} 没有允许这个操作。可能是密钥的权限不够，或者没有对你所在的国家或地区开放。
+{0} is very busy right now. Try again in a moment.
+= {0} 现在很忙，过一会儿再试试。
+{0} did not accept this request. The details are in the error log.
+= {0} 没有接受这个请求，详细信息在错误日志里。
+{0} cannot be reached. Please check your internet connection.
+= 连不上 {0}，请检查一下网络。
+The {0} key was not accepted. It may have been deleted or copied in part, add it again in the settings.
+= {0} 密钥没有被接受。它可能已被删除，或者没有复制完整，请在设置里重新添加。
+Your {0} account has no credit left or has reached its spending limit.
+= 你的 {0} 账号没有余额了，或者已达到消费上限。
+The chosen model is not in your {0} account or was retired. Choose another one in the settings.
+= 你的 {0} 账号里没有所选的模型，或者它已经下线。请在设置里换一个。
+This request is too long for the chosen model.
+= 这个请求对所选的模型来说太长了。
+You have reached the limit of {0}. Try again a little later.
+= {0} 的额度已用完，稍后再试。
+You have reached the limit of {0}. 
+= {0} 的额度已用完。
+Try again in {0}.
+= {0}后再试。
+ second
+=  秒
+ seconds
+=  秒
+ minutes
+=  分钟
+ hours
+=  小时
+{0} did not want to answer this.
+= {0} 不愿意回答这个问题。
+The answer became too long and stopped in the middle. Can you ask for something shorter?
+= 回答太长，说到一半停下了。能问得短一点吗？
+
+# LocalServer.cs
+I do not understand this address. It should look like this: 
+= 我看不懂这个地址，它应该像这样：
+An open connection (http) is only possible to a program on this PC. The address of another computer must begin with https://.
+= 不加密的连接（http）只能用于这台电脑上的程序。另一台电脑的地址必须以 https:// 开头。
+This address is outside your PC: {0}. Your words, the names in the window and pictures of the screen go there. Only use an address whose owner you know.
+= 这个地址不在你的电脑上：{0}。你说的话、窗口里的名称和屏幕图片都会发到那里。如果不清楚这个地址是谁的，就不要使用。
+This model on your PC cannot see pictures. Choose one that can in the settings.
+= 你电脑上的这个模型看不了图片，请在设置里选一个能看图片的。
+This model does not run on your PC but on the internet. Choose one on your PC in the settings.
+= 这个模型不在你的电脑上运行，而是在网上。请在设置里选一个在你电脑上运行的。
+The model program is running but has no model. Download one in that program first.
+= 模型程序在运行，但里面没有模型。请先在那个程序里下载一个。
+I could not reach the model program on your PC. Is Ollama or LM Studio running?
+= 连不上你电脑上的模型程序。Ollama 或 LM Studio 打开了吗？
+The model server cannot be reached. Please check the address and your connection.
+= 连不上模型服务器，请检查地址和网络。
+The model program needs a key, or did not accept the one you entered.
+= 模型程序需要密钥，或者没有接受你填的密钥。
+The chosen model is not in this program. Choose another one in the settings.
+= 这个程序里没有所选的模型，请在设置里换一个。
+This request is longer than the model on your PC can keep in mind. Can you set the context length to at least 8192 in the model program?
+= 这个请求太长，你电脑上的模型记不下。能在模型程序里把上下文长度（context length）调到至少 8192 吗？
+The model on your PC stopped while answering. There may be too little memory, can you try a smaller model?
+= 你电脑上的模型回答到一半停下了。可能是内存不够，换一个小一点的模型试试？
+
+# Models.cs
+Paste your key here first.
+= 请先把密钥粘贴到这里。
+There is a space or a stray character in the key. Copy only the key and paste it again.
+= 密钥里有空格或别的符号。请只复制密钥，再粘贴一次。
+This is not an API key but the sign-in of your Claude plan. Your plan works in Süzül only through your own Claude app, so do not enter it here.
+= 这不是 API 密钥，而是 Claude 会员的登录信息。它在 Süzül 里只能通过你自己的 Claude 应用使用，不要填在这里。
+This is an admin key, models do not work with it. Create a normal API key for Süzül.
+= 这是管理员密钥，不能用于模型。请为 Süzül 新建一个普通的 API 密钥。
+This looks like a sign-in token, not an API key. Do not paste it anywhere.
+= 这看起来是登录令牌，不是 API 密钥。不要把它粘贴到任何地方。
+This looks like a {0} key, so I did not send it. Paste it under {0} instead.
+= 这看起来是 {0} 的密钥，所以我没有发送。请粘贴到 {0} 那一栏。
+The key looks incomplete. Copy all of it and paste it again.
+= 密钥好像不完整。请全部复制后再粘贴一次。
+It counts towards your plan; Süzül itself charges nothing. When the plan is used up, it touches your ChatGPT credits only if you allow it. With a company plan, its administrator decides whether this is allowed.
+= 会计入你的套餐，Süzül 本身不收费。套餐用完后，只有你允许才会动用 ChatGPT 积分。公司套餐能不能用，由管理员决定。
+It counts towards your plan or your ChatGPT credits; Süzül itself charges nothing. OpenAI still calls this way a preview: it may not be open for every account and country.
+= 会计入你的套餐或 ChatGPT 积分，Süzül 本身不收费。OpenAI 说这种方式还是预览版，不一定对每个账号、每个国家或地区开放。
+You pay for what you use, separately from a ChatGPT plan. Your OpenAI account needs credit.
+= 按用量付费，和 ChatGPT 套餐是分开的。你的 OpenAI 账号里需要有余额。
+You pay for what you use, separately from a Claude plan. If you have a plan, connecting the Claude app is enough and no key is needed.
+= 按用量付费，和 Claude 会员是分开的。如果有会员，连接 Claude 应用就够了，不需要密钥。
+Google has a free tier. In the free tier Google may use what you write to improve its products.
+= Google 有免费额度。使用免费额度时，Google 可能会用你写的内容来改进产品。
+You pay for what you use. The model you choose sets the price.
+= 按用量付费，价格取决于你选的模型。
+Free. It needs Ollama, LM Studio or a similar program that already runs on your PC. The speed depends on your PC.
+= 免费。需要 Ollama、LM Studio 或类似的程序已经在你的电脑上运行。速度取决于你的电脑。
+
+# OpenRouter.cs
+The spending limit of this {0} key is used up.
+= 这个 {0} 密钥已达到消费上限。
+
+# Secrets.cs
+Your saved sign-in could not be opened on this PC. Please add it again in the settings.
+= 保存的登录信息在这台电脑上打不开，请在设置里重新添加。
+Your saved sign-in cannot be read right now. Try again in a moment.
+= 现在读取不了保存的登录信息，过一会儿再试试。
+
+# Assistant.cs
+Stopped for your new command
+= 已放弃，因为来了新指令
+Stopped
+= 已停止
+Computer commands: open Chrome, save, volume down, fix this, start dictation. 
+= 电脑指令：打开 Chrome，保存，声音小一点，修改这段，开始听写。
+Süzül is closing
+= Süzül 正在关闭
+Unexpected error: 
+= 意外错误：
+Forgotten. Say it again and I'll ask {a} afresh
+= 忘掉了。再说一遍，我会重新问{a}
+I had not remembered the last thing I did. Tell me what you want
+= 上一件事没有记下来。直接告诉我你想做什么
+Not done, you did not approve it
+= 没有做，因为你没有同意
+Could not be completed
+= 没能完成
+Steps done
+= 步骤已完成
+Nothing was done
+= 什么都没做
+Done
+= 好了
+{a} could not finish in {b} tries
+= {a}试了 {b} 次还是没能完成
+{a} did not answer
+= {a}没有回答
+I could not finish it here. 
+= 我在这里没能完成。
+. The settings show why
+= ，原因请看设置
+I could not finish it here and Claude is not connected
+= 我在这里没能完成，而且 Claude 还没连接
+Claude is not connected. Press “Connect”
+= Claude 还没连接，请点“连接”
+{a} is waking up…
+= 正在叫醒{a}……
+{a} is thinking…
+= {a}正在思考……
+Waiting for {a}. It will be done once connected
+= 正在等{a}，连接后就会去做
+memory
+= 记忆
+here
+= 本机
+ s
+=  秒
+
+# CopyHistory.cs
+You have not copied any text since Süzül started.
+= Süzül 启动后，你还没有复制过文字。
+What you copied:
+= 你复制过的内容：
+\n\nThere are {a} more before these.
+= \n\n更早的还有 {a} 条。
+\n\nJust say “paste number 2”.
+= \n\n说“粘贴第 2 条”就行。
+Remembering what you copy is off. You can turn it on in Settings > Privacy and safety.
+= 现在没有记录你复制的内容。可以在“设置 > 隐私和安全”里打开。
+I forgot what you copied. What is on the clipboard now stays.
+= 复制记录已清空。剪贴板里现在的内容还在。
+There was nothing to forget.
+= 没有可以忘掉的内容。
+There is no link in what you copied.
+= 你复制的内容里没有链接。
+There is no email address in what you copied.
+= 你复制的内容里没有邮箱地址。
+There is no phone number in what you copied.
+= 你复制的内容里没有电话号码。
+There is no number in what you copied.
+= 你复制的内容里没有数字。
+There is no address in what you copied.
+= 你复制的内容里没有地址。
+I don't have anything you copied before that.
+= 我不记得在那之前你还复制过什么。
+There is no number {a} in the list. Say “show what I copied” to see it.
+= 列表里没有第 {a} 条。说“看看我复制了什么”就能看到列表。
+Paste a text here that you copied earlier?
+= 要把你之前复制的文字粘贴到这里吗？
+
+# Errands.cs
+That time is over today. You can say it for tomorrow.
+= 今天已经过了这个时间。想改到明天，就再说一遍，加上“明天”。
+At what time? For example: “at 8 am”.
+= 几点呢？比如：“早上八点”。
+\nShall I do it then without asking again?
+= \n到时候直接做，不再问你，可以吗？
+\n{a} has to be connected at that time for this.
+= \n到那时{a}需要保持连接。
+OK, I did not set it.
+= 好的，没有设置。
+The computer was asleep
+= 电脑那时在睡眠
+ could not be done: 
+= 没能完成：
+ was not done, the computer was asleep at that time.
+= 没有做，电脑那时在睡眠。
+It was time for {a}, but that needs {b}, which is not connected. I did not do it.
+= {a}的时间到了，但这需要{b}，而它没有连接，所以我没有做。
+It is time: {a}\nShall I do it now?
+= 时间到了：{a}\n现在做吗？
+ was not done, you did not say yes.
+= 没有做，因为你没有同意。
+ was not done, something else was running.
+= 没有做，因为当时正在做别的事。
+ was not done, other things came first.
+= 没有做，因为别的事先来了。
+Doing this in a moment: {a}\nPress Esc or say “never mind” to stop it.
+= 马上要做：{a}\n不想做就按 Esc，或者说“算了”。
+Doing this in a moment: 
+= 马上要做：
+In a moment: {a} · Esc: stop
+= 马上：{a} · Esc 取消
+
+# Eyes.cs
+(text box)
+= （文本框）
+File Explorer
+= 文件资源管理器
+
+# FileFinder.cs
+The list is not that long.
+= 列表没有那么长。
+Looking for the file
+= 正在找文件
+I found many files, these are the newest:
+= 找到了很多文件，最新的是这些：
+Here it is:
+= 找到了：
+I found {a} files:
+= 找到了 {a} 个文件：
+\n\nSay “open it” and I'll open it.
+= \n\n说“打开它”，我就打开。
+\n\nSay “open the second one”, for example.
+= \n\n可以说“打开第二个”，我就打开它。
+I found no screenshot like that.
+= 没找到这样的截图。
+I found no file called “{a}”.
+= 没找到叫“{a}”的文件。
+I found no file like that.
+= 没找到这样的文件。
+today 
+= 今天 
+yesterday 
+= 昨天 
+Opening {a}
+= 正在打开{a}
+“{a}” may be a program or a script. Open it?
+= “{a}”可能是程序或脚本，要打开吗？
+
+# Hands.cs
+Working in {a}
+= 正在操作{a}
+Clicking {a}
+= 正在点击{a}
+Double-clicking {a}
+= 正在双击{a}
+Right-clicking {a}
+= 正在右键点击{a}
+Pointing at {a}
+= 正在指向{a}
+Switching on {a}
+= 正在打开{a}
+Switching off {a}
+= 正在关闭{a}
+Drawing
+= 正在画图
+Dragging {a}
+= 正在拖动{a}
+Typing
+= 正在输入
+Putting the new text in place
+= 正在换上新的文字
+Pasting what you copied
+= 正在粘贴你复制的内容
+Key: {a}
+= 按键：{a}
+Scrolling
+= 正在滚动
+Waiting for {a}
+= 正在等{a}
+Arranging the window
+= 正在摆放窗口
+Arranging the windows
+= 正在排列窗口
+Menu: {a}
+= 菜单：{a}
+Closing {a}
+= 正在关闭{a}
+Numbering the buttons
+= 正在标上数字
+Click a spot whose name I can't read? ({a})
+= 这个位置的名称读不出来，要点击吗？（{a}）
+Press “{a}”? ({b})
+= 要点击“{a}”吗？（{b}）
+Waiting until you let go of the mouse
+= 等你松开鼠标
+Delete “{a}”?
+= 要删除“{a}”吗？
+a spot whose name I can't read
+= 一个读不出名称的位置
+Press “{a}”? {b} ({c})
+= 要点击“{a}”吗？{b}（{c}）
+It may close the window.
+= 这可能会关闭窗口。
+This button has no name.
+= 这个按钮没有名称。
+“{a}” has {b} windows open. Close all of them?
+= “{a}”打开了 {b} 个窗口，全部关闭吗？
+Settings
+= 设置
+Open “{a}”?
+= 要打开“{a}”吗？
+
+# HandsText.cs
+Open this address after your text was read: {a}
+= 你的文字刚被读取过，要打开这个网址吗：{a}
+Reading the selected text
+= 正在读取选中的文字
+Reading the clipboard
+= 正在读取剪贴板
+Show the text on the clipboard to {a}?
+= 要把剪贴板里的文字给{a}看吗？
+Reading {a}
+= 正在读取{a}
+
+# Helpers.cs
+{a} was damaged, so I started a new one. The old one is kept as {b}.bad.
+= {a} 已损坏，新建了一个。旧的保存为 {b}.bad。
+There is nothing left to undo.
+= 没有可以撤销的了。
+
+# Instant.cs
+Brightness up
+= 屏幕调亮
+Brightness down
+= 屏幕调暗
+Set the brightness to {a}
+= 把亮度调到 {a}
+Lock the computer
+= 锁定电脑
+Put the computer to sleep
+= 让电脑睡眠
+Turn the screen off
+= 关闭屏幕
+Empty the recycle bin
+= 清空回收站
+Save as
+= 另存为
+Save a screenshot
+= 保存截图
+I could not read the volume. You can say “set the volume to 30”.
+= 读取不了音量。你可以说“把音量调到 30”。
+This computer has no battery.
+= 这台电脑没有电池。
+Windows does not say how full the battery is.
+= Windows 没有给出电池电量。
+The battery is at {a}%
+= 电池电量 {a}%
+, full and plugged in.
+= ，已充满，电源已接通。
+ and plugged in.
+= ，电源已接通。
+, about {a} left.
+= ，大约还能用 {a}。
+I could not read the disks.
+= 读取不了磁盘。
+There is no disk {a}.
+= 没有磁盘 {a}。
+: {a} free of {b}.
+= ：剩余 {a}，共 {b}。
+ Almost full.
+= 快满了。
+You are connected to the internet.
+= 网络正常，可以上网。
+No internet. The computer is not on any network.
+= 没有网络，电脑没有连接任何网络。
+You are on a network, but there is no internet.
+= 网络连上了，但上不了网。
+You are on a network. Windows does not say whether it reaches the internet.
+= 网络连上了，但 Windows 没有说能不能上网。
+The computer is not on any network, so it has no address.
+= 电脑没有连接网络，所以没有地址。
+This computer's address on your network is {a}. Websites see a different one.
+= 这台电脑在你的网络里的地址是 {a}。网站看到的是另一个地址。
+The computer has been on for {a}.
+= 电脑已经开机 {a}。
+Screenshot 
+= 截图 
+Locking
+= 正在锁定
+Put the computer to sleep? What I am watching would stop.
+= 要让电脑睡眠吗？我正在盯着的事情会停下来。
+Put the computer to sleep?
+= 要让电脑睡眠吗？
+Going to sleep
+= 正在进入睡眠
+This computer may go to sleep with its screen, and what I am watching could stop. Turn it off anyway?
+= 这台电脑关闭屏幕后可能会睡眠，我正在盯着的事情可能会停。还是要关闭屏幕吗？
+Turning the screen off
+= 正在关闭屏幕
+Taking a picture of the screen
+= 正在截屏
+Saved: {a}\nSay “open the last screenshot” to see it.
+= 已保存：{a}\n说“打开最近的截图”就能看到。
+Setting the brightness
+= 正在调整亮度
+This screen does not let the computer change its brightness. Use the buttons on the screen itself.
+= 电脑调不了这块屏幕的亮度，请用显示器上的按键来调。
+The brightness is at {a}%. The other screen does not let me change it.
+= 亮度是 {a}%。另一块屏幕我调不了。
+The brightness is at {a}%.
+= 亮度是 {a}%。
+The recycle bin is already empty.
+= 回收站本来就是空的。
+Empty the recycle bin? This cannot be undone.
+= 要清空回收站吗？清空后无法恢复。
+There are {a} items in the recycle bin ({b}). Delete all of them for good?
+= 回收站里有 {a} 个项目（{b}）。要全部永久删除吗？
+Emptying the recycle bin
+= 正在清空回收站
+The recycle bin is empty.
+= 回收站已清空。
+Opening “save as”
+= 正在打开“另存为”
+{a} is open. If nothing plays, choose a song.
+= {a} 已经打开。如果没有自动播放，就选一首歌吧。
+
+# Intents.cs
+dddd, MMMM d, yyyy
+= yyyy年M月d日，dddd
+It is 
+= 现在是 
+Tomorrow is 
+= 明天是 
+Today is 
+= 今天是 
+ and 
+= 和
+Here
+= 在这里
+ (where)
+= 的位置
+https://en.wikipedia.org/w/index.php?search=
+= https://zh.wikipedia.org/w/index.php?search=
+weather in {a}
+= {a}天气
+
+# Layout.cs
+There is only one screen
+= 只有一块屏幕
+Only one screen is connected.
+= 只连接了一块屏幕。
+There is no window change to undo.
+= 没有可以撤销的窗口变动。
+No window is minimized.
+= 没有最小化的窗口。
+Setting the reminder
+= 正在设置提醒
+
+# Learner.cs
+All right, I did not do it.
+= 好的，没有做。
+Type “{a}”?
+= 要输入“{a}”吗？
+All right, I stopped watching. Nothing was kept.
+= 好的，不看了，什么都没有留下。
+I removed the last step. Still watching.
+= 最后一步去掉了，我还在看。
+There are no steps yet.
+= 还没有任何步骤。
+I am watching already. Say “done” when you have finished.
+= 我已经在看了，做完就说“做完了”。
+{a} steps so far.
+= 目前有 {a} 步。
+There is no such job.
+= 没有这个操作。
+When you say “{a}” I do this: {b}
+= 你说“{a}”时，我会这样做：{b}
+Shall I do it? You can also say “call it …”.
+= 要我做吗？也可以说“叫它……”。
+Shall I do it? You can also say “delete step {a}” or “call it …”.
+= 要我做吗？也可以说“删除第 {a} 步”或“叫它……”。
+“{a}” already exists. Shall I learn it from scratch?
+= “{a}”已经有了，要重新学吗？
+All right, the old one stays.
+= 好的，旧的保留。
+Watching is not available here.
+= 在这里我没法看你操作。
+I am watching already.
+= 我已经在看了。
+Windows did not let me watch: 
+= Windows 不让我看：
+I'm watching. Do it once, and start by opening the program if you can. Say “done” or press Esc twice when you finish.\n\nI do not watch passwords or private windows. What you type stays on this PC, as part of the lesson. If I get stuck when I do the job later, I'll ask {a} about the remaining steps.
+= 我在看了。请做一遍，最好从打开程序开始。做完说“做完了”，或者连按两次 Esc。\n\n密码和隐私窗口我不看。你输入的内容只保存在这台电脑上，存在这个操作里。以后做到一半卡住时，我会拿剩下的步骤去问{a}。
+Password box, not watching
+= 密码框，不看
+Admin window, not watching
+= 管理员窗口，不看
+Private window, not watching
+= 隐私窗口，不看
+I am not watching now.
+= 我现在没有在看。
+The program I watched did not answer, so I could not learn it. Can you show it once more?
+= 刚才看的程序没有回应，所以没学会。能再演示一次吗？
+Five minutes are up, so I stopped watching.\n
+= 五分钟到了，我不看了。\n
+That was a hundred steps, so I stopped watching.\n
+= 已经一百步了，我不看了。\n
+I saw nothing to learn.
+= 没有看到可以学的步骤。
+I could not put this job into steps. Can you show me a shorter part of it?
+= 我没能把它整理成步骤，能演示短一点的吗？
+\n\nI could not learn this: 
+= \n\n这些没学会：
+**Got it.** This is what you did:\n
+= **明白了。** 你做了这些：\n
+**I learned “{a}”.**\n
+= **学会“{a}”了。**\n
+\n\nIf the text in step {a} changes, say “ask me every time”.
+= \n\n如果第 {a} 步的文字每次不一样，就说“每次都问我”。
+ If a step is wrong, say “delete step {a}”.
+= 如果哪一步不对，就说“删除第 {a} 步”。
+\n\n**What shall I call it?** I'll keep it once it has a name.
+= \n\n**给它起个什么名字？** 有了名字我才会保存。
+\n\n**Shall I try it once?**
+= \n\n**要我试一次吗？**
+I can keep at most {a}. Delete some first.
+= 我最多能记住 {a} 个，请先删掉几个。
+It could not be saved, so it is lost when Süzül closes.
+= 没能保存，Süzül 关闭后就没有了。
+All right. Just say “{a}”.
+= 好的，直接说“{a}”就行。
+Forget the job “{a}”?
+= 要忘掉“{a}”这个操作吗？
+All right, it stays.
+= 好的，保留。
+Forgotten.
+= 忘掉了。
+Shall I call it “{a}”?
+= 就叫它“{a}”吗？
+It is called “{a}” now. Shall I try it once?
+= 现在它叫“{a}”了。要我试一次吗？
+“{a}” already exists. Choose another name.
+= “{a}”已经有了，换个名字吧。
+Saved. From now on, just say “{a}”. Shall I try it once?
+= 记住了。以后直接说“{a}”就行。要我试一次吗？
+There are only {a} steps.
+= 总共只有 {a} 步。
+That is the only step. Say “forget it” to drop the whole job.
+= 只有这一步。不想要就说“忘掉它”。
+Removed: 
+= 已去掉：
+Nothing is typed in this step.
+= 这一步没有输入文字。
+Nothing is typed in this job.
+= 这个操作里没有输入文字。
+I did not see all of what you typed, so I have to ask.
+= 你输入的内容我没有全看到，所以只能每次问你。
+All right, I will ask every time.
+= 好的，每次都会问你。
+All right, I will always type the same thing.
+= 好的，以后都输入同样的内容。
+Let's finish watching first: say “done”.
+= 先把这次演示做完吧：做完就说“做完了”。
+What shall I type?
+= 要输入什么？
+What shall I put into “{a}”?
+= “{a}”里要填什么？
+\nLast time it was “{a}”. Say “the same” to use it again.
+= \n上次填的是“{a}”。说“和上次一样”就再用一次。
+
+# Lesson.cs
+Another window was in front.
+= 前面是另一个窗口。
+I could not find it.
+= 没找到它。
+The window is not as I learned it, so I did not click blindly.
+= 窗口和我学的时候不一样，所以我没有乱点。
+Something covers it.
+= 它被别的东西挡住了。
+You were using the mouse.
+= 你当时正在用鼠标。
+That is a password box, you have to fill it in.
+= 那是密码框，需要你自己填。
+This step did not work.
+= 这一步没有成功。
+I stopped at step {a}: 
+= 停在第 {a} 步：
+a place without a name
+= 一个没有名称的位置
+the place next to {a}
+= {a}旁边的位置
+You enter your password, then 
+= 你先输入密码，然后
+You do your part in the private window, then 
+= 你先在隐私窗口里做完你的部分，然后
+Open the file {a}
+= 打开文件{a}
+Open {a}
+= 打开{a}
+Close {a}
+= 关闭{a}
+Click {a}
+= 点击{a}
+Press {a}
+= 按{a}
+Click the link {a}
+= 点击链接{a}
+Go to the tab {a}
+= 切换到标签页{a}
+Choose {a} in the menu
+= 在菜单里选择{a}
+Open the list {a}
+= 展开列表{a}
+Click the box {a}
+= 点击复选框{a}
+Choose {a}
+= 选择{a}
+Double-click {a}
+= 双击{a}
+Right-click {a}
+= 右键点击{a}
+Point at {a}
+= 指向{a}
+Switch on {a}
+= 打开{a}
+Switch off {a}
+= 关闭{a}
+Ask you what to type
+= 问你要输入什么
+Ask you what to put into {a}
+= 问你{a}里要填什么
+Empty the box {a}
+= 清空{a}
+Type {a}
+= 输入{a}
+Type {a} into {b}
+= 在{b}里输入{a}
+ {a} times
+=  {a} 次
+Zoom in
+= 放大
+Zoom out
+= 缩小
+Copy (Ctrl+C)
+= 复制（Ctrl+C）
+Paste (Ctrl+V)
+= 粘贴（Ctrl+V）
+Scroll down
+= 向下滚动
+Scroll up
+= 向上滚动
+Scroll left
+= 向左滚动
+Scroll right
+= 向右滚动
+Draw with the button held
+= 按住鼠标画
+Drag with the button held
+= 按住鼠标拖动
+Drag {a} onto {b}
+= 把{a}拖到{b}上
+Backspace
+= 退格键
+Del
+= Delete
+Ctrl
+= Ctrl
+Shift
+= Shift
+Space
+= 空格键
+Up
+= 向上键
+Down
+= 向下键
+Left
+= 向左键
+Right
+= 向右键
+\n… and {a} more steps
+= \n……还有 {a} 步
+A job you showed me: 
+= 你教过我的操作：
+Something secret belongs here, such as a password. Enter it yourself, then say “Yes”.
+= 这里要填密码之类的私密内容。请自己填好，然后点“好，去做吧”。
+You did something in a private window here, which I did not watch. Do it yourself, then say “Yes”.
+= 这一步是在隐私窗口里做的，我没有看。请自己做完，然后点“好，去做吧”。
+
+# Memory.cs
+The memory file was damaged, so I started a new one.
+= 记忆文件已损坏，新建了一个。
+
+# Phrases.cs
+You can't divide by zero.
+= 不能除以零。
+{a}% of {b}
+= {b} 的 {a}%
+
+# PictureText.cs
+Windows cannot read text in pictures on this PC. Add “Optical character recognition” for your language in Settings > Time & language > Language.
+= Windows 在这台电脑上读不了图片里的文字。请在“设置 > 时间和语言 > 语言”里为你的语言添加“光学字符识别”。
+Open the window with the text first.
+= 请先打开有文字的窗口。
+This window is private, I don't read it.
+= 这是隐私窗口，我不读。
+Looking at the video
+= 正在看视频
+Looking at the picture
+= 正在看图片
+I could not tell which picture you mean.
+= 我没看出你说的是哪张图片。
+Draw around the text. Esc cancels
+= 在文字周围画个框，按 Esc 放弃
+All right, never mind.
+= 好的，算了。
+I cannot see that place. The window may be minimized or the screen locked.
+= 我看不到那个位置，可能窗口最小化了，或者屏幕锁定了。
+Reading the text
+= 正在读取文字
+There is no text there that I can read.
+= 那里没有我能读出的文字。
+I found no text that I can read. Say “let me select” and draw the place yourself.
+= 没找到能读出的文字。说“让我来框选”，再自己框出位置。
+I could not pick that out, so this is all the text there
+= 没能挑出你要的部分，这是那里的全部文字
+Another program holds the clipboard, so I could not copy it. This is the text
+= 剪贴板被别的程序占着，所以没能复制。文字在这里
+. It is copied
+= 。已复制
+Copied, paste it where you like
+= 已复制，粘贴到哪里都行
+It says
+= 上面写着
+ (the card shows the beginning, all of it is on the clipboard)
+= （卡片上只显示开头，完整内容在剪贴板里）
+
+# ProgramPacks.cs
+While {a} is open you can say:
+= 打开{a}时，你可以说：
+Doing it in Photoshop
+= 正在 Photoshop 里操作
+Photoshop could not do this now. It needs an open picture and a selected layer; if you are typing a text, finish that first.
+= Photoshop 现在做不了。需要先打开图片并选中一个图层；如果正在输入文字，请先结束输入。
+Give the command “{a}”? ({b})
+= 要执行“{a}”吗？（{b}）
+
+# Recorder.cs
+a click with the middle button
+= 用鼠标中键的点击
+something you had me do in between
+= 中途让我做的一件事
+a right click on the desktop
+= 在桌面上的右键点击
+opening “{a}” from the desktop
+= 从桌面打开“{a}”
+a click with Ctrl, Shift or Alt held
+= 按住 Ctrl、Shift 或 Alt 的点击
+a drag with Ctrl, Shift or Alt held
+= 按住 Ctrl、Shift 或 Alt 的拖动
+a drag from one window to another
+= 从一个窗口拖到另一个窗口
+a choice from the clipboard or emoji window of Windows
+= 在 Windows 剪贴板或表情窗口里的选择
+a screenshot
+= 一次截图
+everything you typed
+= 你输入的全部内容
+
+# RecorderHooks.cs
+some moves that were too fast
+= 几个太快的动作
+
+# Routines.cs
+There is no such routine.
+= 没有这个自定义指令。
+There is already a routine with this name.
+= 已经有叫这个名字的自定义指令了。
+“{a}” is as it was.
+= “{a}”恢复原样了。
+This name is too short.
+= 这个名字太短了。
+This name is too long, five words at most.
+= 这个名字太长了，短一点吧。
+This name does not work. Choose another one.
+= 这个名字不能用，换一个吧。
+“{a}” is a command already. Give the routine another name.
+= “{a}”本来就是一个指令，请给它换个名字。
+Put a comma after the name: “when I say work mode, open Chrome”.
+= 名字后面请停顿一下，加个逗号：“当我说工作模式，就打开 Chrome”。
+What shall I do? For example: “when I say work mode, open Chrome and Spotify”.
+= 要我做什么呢？比如：“当我说工作模式，就打开 Chrome 和 Spotify”。
+This is too long. Split the routine in two.
+= 太长了，请分成两个。
+I can keep at most {a} routines. Delete some first.
+= 我最多能记住 {a} 个自定义指令，请先删掉几个。
+Do this when you say “{a}”?
+= 以后你说“{a}”，我就这样做，好吗？
+“{a}” already exists. Replace it with this?
+= “{a}”已经有了，要换成这个吗？
+\n(I will ask {a} each time.)
+= \n（每次都会去问{a}。）
+OK, I did not learn it.
+= 好的，没有记住。
+I forgot the routine “{a}”.
+= 自定义指令“{a}”忘掉了。
+Learned. Just say “{a}”.
+= 学会了，直接说“{a}”就行。
+\nIt could not be saved, so it is lost when Süzül closes.
+= \n没能保存，Süzül 关闭后就没有了。
+To the left half
+= 放到左半边
+To the right half
+= 放到右半边
+To the upper half
+= 放到上半边
+To the lower half
+= 放到下半边
+Minimize
+= 最小化
+Maximize
+= 最大化
+Keep on top
+= 保持在最前面
+Bring to the front
+= 切换到前面
+To the next screen
+= 移到下一块屏幕
+Arrange the window
+= 摆放窗口
+Open Windows settings
+= 打开 Windows 设置
+Open: 
+= 打开：
+Close: 
+= 关闭：
+Type: 
+= 输入：
+Click: 
+= 点击：
+Show on screen: 
+= 在屏幕上指出：
+Scroll
+= 滚动
+Side by side: 
+= 并排显示：
+Every {a}
+= 每隔 {a}
+After {a}
+= {a}后
+When it is time
+= 到时间时
+Wait until it is done, then: 
+= 等它完成，然后：
+tell you
+= 告诉你
+Paste what you copied earlier
+= 粘贴之前复制的内容
+Choose in the menu: 
+= 在菜单里选择：
+Stop dictation
+= 结束听写
+Start dictation
+= 开始听写
+Hide the numbers
+= 隐藏数字
+Show the numbers
+= 显示数字
+Clear the drawings
+= 清除画上去的标记
+Set a timer
+= 设置计时器
+Minimize all windows
+= 最小化所有窗口
+Bring minimized windows back
+= 恢复最小化的窗口
+Set the volume to {a}
+= 把音量调到 {a}
+Volume up
+= 调大音量
+Volume down
+= 调小音量
+Mute
+= 静音
+Sound on
+= 取消静音
+Play
+= 播放
+Pause
+= 暂停
+Key: 
+= 按键：
+Delete the routine “{a}”?
+= 要删除自定义指令“{a}”吗？
+“{a}” does this now: {b}\nTo change it, say: “when I say {c}, …”
+= “{a}”现在会做：{b}\n想重新教就说：“当我说{c}，就……”
+It is called “{a}” now.
+= 现在它叫“{a}”了。
+That routine is already gone.
+= 这个自定义指令已经没有了。
+“{a}” is back.
+= “{a}”回来了。
+I deleted the routine “{a}”. Say “undo” to get it back.
+= 自定义指令“{a}”已删除。说“撤销”可以恢复。
+You have no routines yet. Teach one like this: “when I say work mode, open Chrome and Spotify”.
+= 你还没有自定义指令。可以这样教我：“当我说工作模式，就打开 Chrome 和 Spotify”。
+Your routines:
+= 你的自定义指令：
+\nand {a} more
+= \n还有 {a} 个
+
+# Safety.cs
+It may delete something.
+= 这可能会删除内容。
+It closes a window or tab.
+= 这会关闭窗口或标签页。
+It deletes the selected file.
+= 这会删除选中的文件。
+It may send the message.
+= 这可能会把消息发出去。
+It may send something.
+= 这可能会发送内容。
+
+# Settings.cs
+The settings could not be read, so the defaults are used. If you had blocked programs, add them again.
+= 设置读取不了，现在用的是默认设置。如果屏蔽过程序，请重新添加。
+MMMM d
+= M月d日
+
+# SmallTalk.cs
+All right.
+= 好的。
+I'm here.|Yes?|Listening.
+= 我在。|请说。|我听着呢。
+I'm fine too, thanks. What shall we do?|I'm fine too, and ready.
+= 我也很好，谢谢。我们做点什么？|我也很好，随时可以开始。
+Good morning!
+= 早上好！
+Have a nice day!
+= 祝你今天愉快！
+Good evening!
+= 晚上好！
+Good night!
+= 晚安！
+Good morning!|Hello, good morning!
+= 早上好！|你好，早上好！
+Good evening!|Hello!|Hi!
+= 晚上好！|你好！|嗨！
+Hello!|Hi!
+= 你好！|嗨！
+Still here at this hour.|It is late, but I'm ready.
+= 这么晚了，我也还在。|夜深了，不过我准备好了。
+What shall we do?|What can I do for you?|Ready when you are.|How can I help?
+= 我们做点什么？|需要我做什么？|随时可以开始。|有什么可以帮你？
+Good morning! What shall we start with?|Good morning! Ready when you are.|Good morning, have a lovely day.
+= 早上好！先从什么开始？|早上好！随时可以开始。|早上好，祝你今天顺顺利利。
+Good morning to you too! It is {a}, but who's counting?
+= 你也早上好！虽然现在已经 {a} 了，没关系。
+Good day to you too!|Thanks, you have a nice day too.
+= 祝你今天愉快！|你也是，祝你今天愉快。
+Good evening! What shall we do?|Good evening, how can I help?
+= 晚上好！我们做点什么？|晚上好，有什么可以帮你？
+Good night, sleep well.|Good night, see you tomorrow.|Sweet dreams.
+= 晚安，睡个好觉。|晚安，明天见。|做个好梦。
+I'm fine, thanks. How are you?|Feeling good. What shall we do?|All good and ready. What can I do for you?
+= 我很好，谢谢。你呢？|心情不错。我们做点什么？|一切都好。需要我做什么？
+Glad to hear it. What shall we do?|Good. Tell me when you need something.
+= 那就好。我们做点什么？|真好。需要什么就告诉我。
+You're welcome.|Any time.|My pleasure.|Glad to help.
+= 不客气。|随时找我。|应该的。|能帮上忙就好。
+No problem.|Never mind.
+= 没关系。|没事的。
+Glad to hear it.|Good!|Glad you like it.
+= 那就好。|真好！|你喜欢就好。
+Thank you!|Thanks, you too.
+= 谢谢！|谢谢，你也是。
+I'm here.|Yes, I hear you.|Ready, go ahead.
+= 我在。|在，听得到。|准备好了，请说。
+See you, good night.|Bye, good night.
+= 回头见，晚安。|再见，晚安。
+See you!|Bye!|Take care.
+= 回头见！|再见！|拜拜！
+Press the slider icon in the bar to see my settings. My character, the New Year hat, voice and shortcuts are all there.
+= 点悬浮条上的设置图标，就能打开我的设置。形象、新年帽、语音和快捷键都在那里。
+I'm Süzül. I do what you say on this computer: open programs, click, type, remind you. What I don't know, I ask {a}.
+= 我是 Süzül。你说什么，我就在这台电脑上做什么：打开程序、点击、输入文字、提醒你。我不会的，就去问{a}。
+Try one of these:\n• Open Chrome and snap it to the left\n• Set the volume to 40\n• Remind me in half an hour to turn off the stove\n• Tell me when the render is done\n• Open the pdf I downloaded yesterday\n• When I say work mode, open Chrome and Spotify\n• Watch me and learn\n• Show me where display scaling is\n• Summarize this page
+= 可以试试这些：\n• 打开 Chrome，放到左边\n• 把音量调到 40\n• 半小时后提醒我关火\n• 渲染完了告诉我\n• 打开我昨天下载的 PDF\n• 当我说工作模式，就打开 Chrome 和 Spotify\n• 看我做一遍，学会它\n• 告诉我显示缩放在哪里\n• 总结一下这个页面
+
+# Timers.cs
+It is time:
+= 时间到了：
+You missed:
+= 你错过了：
+While you were away:
+= 你不在的时候：
+You missed
+= 你错过了
+It is time: 
+= 时间到了：
+Time is up: 
+= 计时结束：
+You asked me to tell you when time is up: 
+= 你让我告诉你，时间到了：
+You asked me to tell you: it is 
+= 你让我告诉你：现在是 
+Alarm: it is 
+= 闹钟：现在是 
+Reminder: 
+= 提醒：
+alarm
+= 闹钟
+reminder
+= 提醒
+ day
+=  天
+ days
+=  天
+ hour
+=  小时
+ minute
+=  分钟
+0 seconds
+= 0 秒
+today
+= 今天
+tomorrow
+= 明天
+yesterday
+= 昨天
+every {a}
+= 每{a}
+every day at {a}
+= 每天 {a}
+every weekday at {a}
+= 每个工作日 {a}
+on Saturdays and Sundays at {a}
+= 每个周末 {a}
+every {a} at {b}
+= 每{a} {b}
+ left
+= 后结束
+I can keep at most {a} reminders. Delete some first.
+= 我最多能记住 {a} 个提醒，请先删掉几个。
+OK, 
+= 好的，
+ I will tell you
+=  告诉你
+Timer started: 
+= 开始计时：
+ · ends 
+=  · 结束时间 
+I will do it: 
+= 到时候我会做：
+I will tell you: 
+= 到时候告诉你：
+Alarm set: 
+= 闹钟已设好：
+I will remind you: 
+= 到时候提醒你：
+For what time? For example: “set an alarm for 7”.
+= 几点的闹钟？比如：“定个早上七点的闹钟”。
+When shall I remind you? Say “in half an hour” or “at 8 pm”.
+= 什么时候提醒你？可以说“半小时后”或“晚上八点”。
+How long? For example: “set a timer for 10 minutes”.
+= 多长时间？比如：“倒计时十分钟”。
+At what time? For example: “at 7”.
+= 几点？比如：“早上七点”。
+Remind you of what? For example: “remind me tomorrow at 9 to pay the bill”.
+= 提醒你什么？比如：“明天上午九点提醒我交电费”。
+At what time? For example: “at 3 pm”.
+= 几点？比如：“下午三点”。
+For what time? For example: “at 7”.
+= 几点？比如：“早上七点”。
+What shall I remind you of, and when?
+= 什么时候提醒？提醒什么？
+How long? For example: “10 minutes”.
+= 多长时间？比如：“十分钟”。
+No timers or reminders are set.
+= 现在没有计时器或提醒。
+These are set:
+= 已经设好的有：
+There is nothing set.
+= 现在什么都没设。
+{a} cancelled.
+= 已取消 {a} 个。
+That one has already rung, nothing else is set.
+= 那个已经响过了，没有别的了。
+Which one? You can say “cancel the second one” or “cancel all of them”.
+= 要取消哪一个？可以说“取消第二个”，或者“全部取消”。
+That one is not set any more.
+= 那个已经不在了。
+Cancelled: 
+= 已取消：
+It is back: 
+= 恢复了：
+{a} are set again.
+= 恢复了 {a} 个。
+There is nothing to snooze.
+= 没有可以推迟的提醒。
+There are not that many.
+= 没有那么多。
+There isn't one like that.
+= 没有这一个。
+
+# Watch.cs
+{a} downloads
+= {a} 个下载
+download
+= 下载
+{a} so far
+= 已下载 {a}
+The download has not moved for a while. I keep watching.
+= 下载有一会儿没动了，我继续盯着。
+The download stopped, but I cannot find the finished file. It may have been cancelled.
+= 下载停了，但找不到下载好的文件，可能是被取消了。
+{a} downloads are done. For {b} of them I cannot find the file.
+= {a} 个下载完成了，另外 {b} 个找不到文件。
+Download finished: {a}
+= 下载好了：{a}
+All {a} downloads are finished.
+= {a} 个下载全部完成了。
+render
+= 渲染
+waiting for it to start
+= 等它开始
+The render was paused. I'll go on watching when it continues.
+= 渲染暂停了，继续时我会接着看。
+The render stopped with an error ({a}).
+= 渲染出错停下了（{a}）。
+{a} was closed before a render started.
+= {a} 已关闭，渲染还没有开始。
+{a} was closed. I am not sure whether the render finished.
+= {a} 已关闭，我不确定渲染有没有完成。
+The render stopped and its file is gone. It may have been cancelled.
+= 渲染停了，文件也不在了，可能是被取消了。
+{a} opened a window. The render may be finished or stuck, have a look.
+= {a} 弹出了一个窗口。渲染可能完成了，也可能卡住了，去看一下吧。
+No render started, so I stopped watching.
+= 渲染一直没有开始，我就不看了。
+The render does not seem to move. I keep watching.
+= 渲染好像没在动，我继续盯着。
+The render stopped, but I am not sure it finished.
+= 渲染停了，但我不确定有没有完成。
+The render seems to have stopped with its file still open. I keep watching.
+= 渲染好像停了，但文件还没有关闭，我继续盯着。
+The export window has closed. Unless you cancelled it, the render is finished.
+= 导出窗口已经关闭。如果不是你取消的，那就是渲染完成了。
+{a} has calmed down. If it was a render, it may be finished, but I am not sure.
+= {a} 安静下来了。如果刚才在渲染，可能已经完成，但我不确定。
+The render stopped, but I am not sure it finished. Have a look.
+= 渲染停了，但我不确定有没有完成，去看一下吧。
+The render is finished.
+= 渲染完成了。
+The render is finished: {a}
+= 渲染完成了：{a}
+The render stopped: {a} files are fine, {b} failed.
+= 渲染结束：{a} 个文件没问题，{b} 个失败。
+The render was not completed. Media Encoder reported an error or was stopped.
+= 渲染没有完成，Media Encoder 报错或被停止了。
+The render ended, but Media Encoder reported errors. Check the file.
+= 渲染结束了，但 Media Encoder 报告有错误，请检查文件。
+The render was stopped and may not be finished.
+= 渲染被停止，可能没有完成。
+The render is finished, {a} files are ready.
+= 渲染完成了，{a} 个文件都好了。
+It has reached {a}%.
+= 到 {a}% 了。
+It has been at {a}% for a while. I keep watching.
+= 停在 {a}% 有一会儿了，我继续盯着。
+The copy window closed, but I am not sure it finished; it was at {a}% when I last looked.
+= 复制窗口关闭了，但我不确定有没有完成。我最后看到时是 {a}%。
+The copy window closed, but I am not sure it finished.
+= 复制窗口关闭了，但我不确定有没有完成。
+The progress bar is gone. It may be finished, but I am not sure.
+= 进度条不见了，可能完成了，但我不确定。
+The window was closed. I am not sure the work finished.
+= 窗口关闭了，我不确定事情有没有做完。
+Copying is finished.
+= 复制完成了。
+Finished: {a}
+= 完成了：{a}
+{a} ended with an error.
+= {a}出错结束了。
+{a} was closed. I am not sure its work finished.
+= {a}已关闭，我不确定它的事情有没有做完。
+{a} seems to be at rest. Its work may be finished, but I am not sure.
+= {a}好像停下来了，可能已经做完，但我不确定。
+The window was closed, I did not see “{a}”.
+= 窗口关闭了，没有看到“{a}”。
+“{a}” has appeared.
+= “{a}”出现了。
+{a} was closed.
+= {a}已关闭。
+{a}: I cannot watch it any more. 
+= {a}：没法继续看了。
+ was not done.
+= 没有做。
+I see no download in progress. If it is inside a program, say “tell me when this is done” with that window in front.
+= 没看到正在进行的下载。如果是在某个程序里下载，请把那个窗口放到前面，再说“这个好了告诉我”。
+copying
+= 复制
+I see nothing being copied.
+= 没看到正在复制的内容。
+{a} is not open.
+= {a}没有打开。
+I found no window to watch.
+= 没找到可以看的窗口。
+This is a private window, I do not look at it.
+= 这是隐私窗口，我不看。
+“{a}” is there already.
+= “{a}”已经在那里了。
+It is at {a}% already.
+= 已经到 {a}% 了。
+I cannot see a percentage in this window.
+= 在这个窗口里没看到百分比。
+I see nothing in this window that is making progress. You can say “when the render is done” or “when the download is done”.
+= 在这个窗口里没看到有进度的事情。可以说“渲染完了告诉我”或“下载完了告诉我”。
+I see no render in progress.
+= 没看到正在进行的渲染。
+I can watch at most {a} things at once. Say “stop watching” to make room.
+= 我最多同时看 {a} 件事。说“别看了”可以腾出位置。
+I am watching that already and will tell you.
+= 这个我已经在看了，好了会告诉你。
+When it is done: 
+= 完成后：
+OK, I am not watching.
+= 好的，不看了。
+ Afterwards: 
+= 完成后：
+{a} is open, but it does not seem to render now. When it starts, I will watch it and tell you when it is done.
+= {a} 已经打开，但现在好像没有在渲染。开始后我会盯着，完成了告诉你。
+{a} is working hard, I am watching it. I will tell you when it stops.
+= {a} 正在全力工作，我在盯着，停下来就告诉你。
+{a} is working, I am watching it. I will tell you when it stops.
+= {a} 正在工作，我在盯着，停下来就告诉你。
+the download
+= 下载
+the render
+= 渲染
+the copying
+= 复制
+I am waiting for {a} and will tell you when it appears.
+= 我在等{a}，出现了就告诉你。
+I am watching {a} and will tell you when it closes.
+= 我在盯着{a}，关闭了就告诉你。
+I am watching {a}, now at {b}. I will tell you at {c}%.
+= 我在盯着{a}，现在是 {b}，到 {c}% 就告诉你。
+I am watching {a}. I will tell you when it is done.
+= 我在盯着{a}，好了就告诉你。
+I am watching {a}, now at {b}. I will tell you when it is done.
+= 我在盯着{a}，现在是 {b}，好了就告诉你。
+I am watching {a}.
+= 我在盯着{a}。
+I am watching {a} and will tell you when it is done.
+= 我在盯着{a}，好了就告诉你。
+I am watching {a} ({b}).
+= 我在盯着{a}（{b}）。
+I am watching {a} ({b}) and will tell you when it is done.
+= 我在盯着{a}（{b}），好了就告诉你。
+I am not watching anything. You can say “tell me when the render is done”.
+= 我现在没有在看什么。可以说“渲染完了告诉我”。
+I am watching: 
+= 我在盯着：
+I am watching:
+= 我在盯着：
+for {a}
+= 已经 {a}
+ · then: 
+=  · 然后：
+I am not watching anything like that.
+= 我没有在看这样的东西。
+OK, I stopped watching: 
+= 好的，不看了：
+OK, I stopped watching {a} things.
+= 好的，{a} 件事都不看了。
+Having a look
+= 我看一下
+
+# WindowsParts.cs
+Windows has no voice for this language, so answers stay silent. You can add one in Settings > Time & language > Speech.
+= Windows 里没有这种语言的语音，所以回答不会读出来。可以在“设置 > 时间和语言 > 语音”里添加。
+Windows reads text in pictures best when it knows the language. You can add this one in Settings > Time & language > Language & region.
+= Windows 装有这种语言时，读图片里的文字最准确。可以在“设置 > 时间和语言 > 语言和区域”里添加。
+
+# Setup.cs
+I do not know this: {a}
+= 我看不懂这个：{a}
+This setup file is incomplete or damaged. Please download it again.
+= 这个安装文件不完整或已损坏，请重新下载。
+Where shall Süzül go?
+= 把 Süzül 装在哪里？
+
+# SetupWindow.cs
+Remove Süzül
+= 卸载 Süzül
+Süzül setup
+= Süzül 安装程序
+Close the window
+= 关闭窗口
+Progress
+= 进度
+Say it, and it glides.
+= 开口一说，轻松滑翔。
+Language
+= 语言
+Version {a} · {b} · no administrator rights needed
+= 版本 {a} · {b} · 不需要管理员权限
+You already have a newer Süzül: {a}. This setup has {b}.
+= 你已经有更新的 Süzül 了：{a}。这个安装程序里是 {b}。
+Süzül {a} is already here. Repairing replaces missing or damaged files.
+= Süzül {a} 已经装好了。修复会重新放好缺失或损坏的文件。
+You have {a}, this is {b}. Your settings and what it has learned stay.
+= 你现在用的是 {a}，这个是 {b}。你的设置和它学到的东西都会保留。
+The open Süzül closes for a moment.
+= 正在运行的 Süzül 会先关闭一会儿。
+Hide options
+= 收起选项
+Options
+= 选项
+Install
+= 安装
+Keep the newer one
+= 保留新的
+Repair
+= 修复
+Update
+= 更新
+Install {a}
+= 安装 {a}
+Folder
+= 文件夹
+The plugin for Claude looks for Süzül in the usual folder. With another folder, use the Connect button in the bar.
+= Claude 的插件会在默认文件夹里找 Süzül。如果装在别的文件夹，请用悬浮条上的“连接”按钮。
+Desktop icon
+= 桌面图标
+Start with Windows
+= 开机时自动启动
+Süzül opens when you sign in. Set for your account only.
+= 登录 Windows 后自动打开 Süzül，只对你的账户生效。
+Putting everything back…
+= 正在恢复原样……
+Süzül is packing up…
+= Süzül 正在收拾行李……
+Süzül is getting its update…
+= Süzül 正在更新……
+Süzül is moving in…
+= Süzül 正在搬进来……
+Looking for the right place
+= 正在找合适的位置
+Closing the Süzül that is open
+= 正在关闭运行中的 Süzül
+Unpacking Süzül itself. Every file is checked.
+= 正在解压 Süzül 本身，每个文件都会检查。
+Unpacking speech recognition. It turns your voice into text on this PC.
+= 正在解压语音识别，它在这台电脑上把你的话变成文字。
+Removing the files and icons
+= 正在删除文件和图标
+Adding it to the Start menu
+= 正在添加到开始菜单
+Süzül is ready.
+= Süzül 准备好了。
+Three keys, wherever you are:
+= 不管在哪里，按这三个键：
+Ctrl+Alt+Space
+= Ctrl+Alt+空格
+They open the bar from any program.
+= 在任何程序里都能打开悬浮条。
+Then type or say one of these:
+= 然后打字或说一句：
+Start Süzül
+= 启动 Süzül
+Later
+= 以后再说
+For harder things it asks your own Claude. Connect it from the bar when you like.
+= 难一点的事，它会去问你自己的 Claude。想连接时，点悬浮条上的按钮就行。
+Open calculator
+= 打开计算器
+Remind me in 10 minutes to drink water
+= 十分钟后提醒我喝水
+Turn the volume down a bit
+= 声音稍微小一点
+There is not enough room.
+= 空间不够。
+This file is damaged.
+= 这个文件已损坏。
+That did not work.
+= 没有成功。
+Your older version and your settings are still in place.
+= 你原来的版本和设置都还在。
+Nothing was changed on your PC.
+= 你的电脑没有任何改动。
+Open the details
+= 查看详细信息
+Choose another folder
+= 选择别的文件夹
+Close setup
+= 关闭安装程序
+Time to say goodbye?
+= 要说再见了吗？
+Keep my settings and what it has learned
+= 保留我的设置和它学到的东西
+If you come back one day, everything is as you left it.
+= 哪天你回来，一切都还是原来的样子。
+Delete them too
+= 这些也一起删除
+Settings, learned tasks, reminders and saved keys. This cannot be undone.
+= 包括设置、学会的操作、提醒和保存的密钥。删除后无法恢复。
+Your settings
+= 你的设置
+Remove
+= 卸载
+Keep Süzül
+= 留下 Süzül
+Goodbye!
+= 再见！
+Süzül was removed. Thank you for giving it a try.
+= Süzül 已卸载，谢谢你试用它。
+Your settings were deleted too.
+= 你的设置也已删除。
+Your settings are waiting here: {a}
+= 你的设置还留在这里：{a}
+There were other files in its folder. I left them alone: {a}
+= 它的文件夹里还有别的文件，我没有动：{a}
+
+# SetupWork.cs
+This folder cannot be used: {a}
+= 这个文件夹不能用：{a}
+Windows did not let me write: 
+= Windows 不让我写入：
+The disk is full.
+= 磁盘已满。
+I could not put everything back. Running the setup again repairs it.
+= 没能全部恢复原样，重新运行安装程序就能修好。
+{a} is in use by another program. Close that program and try again.
+= {a} 正被别的程序使用。请关闭那个程序再试。
+You already have a newer Süzül: {a}.
+= 你已经有更新的 Süzül 了：{a}。
+There is no such drive: {a}
+= 没有这个磁盘：{a}
+Süzül needs {a}, and {b} has {c} free.
+= Süzül 需要 {a}，而 {b} 只剩 {c}。
+Süzül is still open. Close it from its icon beside the clock, then try again.
+= Süzül 还开着。请右键点击时钟旁边的图标，选择“退出”，然后再试。
+In this folder there is already a file of another program: {a}. Choose another folder.
+= 这个文件夹里已经有另一个程序的文件：{a}。请选别的文件夹。
+The older Süzül is still open. First close it from its icon beside the clock.
+= 旧的 Süzül 还开着。请先右键点击时钟旁边的图标，选择“退出”。
+Süzül was removed, but I could not delete all of the settings folder: {a}
+= Süzül 已卸载，但设置文件夹没能全部删除：{a}
+
+# AnswerCard.cs
+Copied
+= 已复制
+Copy
+= 复制
+Close (Esc)
+= 关闭（Esc）
+Süzül's answer
+= Süzül 的回答
+Let it close by itself
+= 让它自动关闭
+Keep it on the screen
+= 留在屏幕上
+
+# Bar.cs
+{0} is used by another program. Open Süzül from its icon.
+= {0} 被别的程序占用了，请点 Süzül 的图标打开它。
+My place could not be saved: 
+= 没能保存我的位置：
+Voice is not ready.
+= 语音还没准备好。
+Süzül is not ready yet, try again in a moment.
+= Süzül 还没准备好，过一会儿再试试。
+
+# BarLogic.cs
+What should I do?
+= 要我做什么？
+You reached a ChatGPT limit
+= ChatGPT 用量已达到上限
+. Known commands still work.
+= 。常用的简短指令仍然可以用。
+Listening
+= 正在听
+I hear you
+= 听到了
+Thinking
+= 正在思考
+Working on it
+= 正在做
+Asking you
+= 想问问你
+Something is missing
+= 还缺点什么
+
+# BarView.cs
+Stop listening
+= 停止聆听
+Speak
+= 说话
+Stop (Esc)
+= 停止（Esc）
+{a} is connected
+= {a} 已连接
+. Click for the settings.
+= ，点击打开设置。
+. Click to connect.
+= ，点击连接。
+Connect
+= 连接
+Ctrl + Alt + Space
+= Ctrl + Alt + 空格
+Yes, do it
+= 好，去做吧
+No
+= 不要
+If you say yes, it happens now, and it may not be possible to undo it.
+= 同意后就会去做，可能无法撤销。
+Command
+= 指令
+Without an answer, nothing happens  ·  {0} s
+= 不回答就什么都不做  ·  {0} 秒
+Press Ctrl+Alt+Space to answer, Esc for no.
+= 按 Ctrl+Alt+空格 回答，按 Esc 表示不要。
+
+# CharacterPicker.cs
+Playful
+= 顽皮
+Minimal
+= 极简
+Just the ball
+= 只有小球
+Glider
+= 滑翔
+Turns every task into a little game.
+= 把每件事都变成一个小游戏。
+One ball, one thing in hand.
+= 一个小球，手里一样东西。
+No face, no props, the ball you know.
+= 没有表情，没有道具，就是你熟悉的小球。
+The line is wind and turns into whatever it needs.
+= 线条就是风，需要什么就变成什么。
+
+# ConnectClaude.cs
+Connect to Süzül. If you have the skill “suzul”, use it. If not, start a subagent in the background (model sonnet, effort low) with this:\n“Be the brain of Süzül. Run "{0}" brain and work exactly by what it prints. CLI in that text = "{0}"”\nIf its last word is RESTING it is still connected, do nothing. If you cannot start subagents, do the same yourself.
+= 连接到 Süzül。如果你有名为“suzul”的技能（skill），就用它。没有的话，在后台启动一个子代理（model sonnet，effort low），把下面这段话交给它：\n“做 Süzül 的大脑。运行 "{0}" brain，并严格按照它输出的内容去做。文中的 CLI = "{0}"”\n如果它最后一个词是 RESTING，说明仍然连接着，什么都不用做。如果你不能启动子代理，就自己做同样的事。
+Claude is opening. The text is ready, just send it.
+= 正在打开 Claude。文字已经填好，发送就行。
+Claude Code is opening. The text is ready, press Enter.
+= 正在打开 Claude Code。文字已经填好，按回车键就行。
+I did not find the Claude app. The text is copied: paste it into a new Code session in Claude and send it.
+= 没找到 Claude 应用。文字已复制：请在 Claude 里新建一个 Code 会话，粘贴后发送。
+
+# Program.cs
+Süzül could not start: 
+= Süzül 没能启动：
+Something unexpected went wrong. It was logged.
+= 出了点意外，已记入日志。
+The connection for Claude could not be opened: 
+= 没能打开给 Claude 用的连接：
+
+# RecorderMark.cs
+I am watching
+= 正在看你操作
+ step
+=  步
+ steps
+=  步
+Finish watching
+= 结束演示
+Finish (Esc, Esc)
+= 结束（连按两次 Esc）
+
+# RegionPicker.cs
+Draw around the text. Esc cancels.
+= 在文字周围画个框，按 Esc 放弃。
+
+# SettingsWindow.cs
+Süzül settings
+= Süzül 设置
+General
+= 常规
+Voice
+= 语音
+Mouse and speed
+= 鼠标和速度
+Privacy and safety
+= 隐私和安全
+Süzül's brain
+= Süzül 的大脑
+Memory
+= 记忆
+About
+= 关于
+Pages
+= 页面
+The language Süzül writes and listens in.
+= Süzül 显示和聆听时用的语言。
+Bar position
+= 悬浮条的位置
+Drag the bar to wherever you like it.
+= 悬浮条可以拖到你喜欢的任何地方。
+Top
+= 顶部
+Bottom
+= 底部
+Character
+= 形象
+Who rides the line while Süzül works?
+= Süzül 做事时，线条上是谁？
+New Year hat
+= 新年帽
+On Automatic, it is worn from December 15 to January 6. Now and then a little snow falls while it waits.
+= 选“自动”时，从 12 月 15 日戴到 1 月 6 日。等待的时候，偶尔会飘点雪。
+Automatic
+= 自动
+Always
+= 总是
+Off
+= 关闭
+Move while waiting
+= 等待时也动一动
+With nothing to do, the line sways a little, moves now and then, and sleeps when you are away. With Windows animations off, it never moves.
+= 没事做时，线条会轻轻摆动，偶尔动一下，你离开后就睡着。如果关闭了 Windows 动画，它就不动。
+Answers
+= 回答
+Show answers on a card
+= 用卡片显示回答
+What Süzül says appears on the screen, where it covers the least. When off, it appears only in the bar.
+= Süzül 说的话会显示在屏幕前面，放在最不挡东西的地方。关闭后只显示在悬浮条里。
+Keep it until I close it
+= 一直留着，等我来关
+When off, it closes after the time it takes to read.
+= 关闭后，等你差不多读完，它就自己消失。
+Card position
+= 卡片的位置
+Süzül finds the place. Drag the card, and it remembers its place in that program.
+= Süzül 会自己找位置。你也可以拖动卡片，它会记住在那个程序里的位置。
+Let it choose
+= 让它自己选
+Shortcuts
+= 快捷键
+Open the bar and type
+= 打开悬浮条并输入
+Start or stop listening
+= 开始或停止聆听
+Stop what is running
+= 停止正在做的事
+Earlier commands
+= 之前的指令
+Speech recognition
+= 语音识别
+Your voice is turned into text on this PC. The recording is not kept and not sent anywhere.
+= 语音在这台电脑上转成文字。录音不会保留，也不会发到任何地方。
+Voice is not ready yet.
+= 语音还没准备好。
+Hands-free
+= 持续聆听
+The microphone stays on and listens again after each command. When off, it listens only when you ask.
+= 麦克风一直开着，每条指令之后继续听。关闭后，只在你需要时才听。
+Listen only for my name
+= 叫“Süzül”才听
+In hands-free listening only sentences that begin or end with “Süzül” are commands. The others never leave your PC. The small speech model may sometimes miss the name.
+= 持续聆听时，只有以“Süzül”开头或结尾的话才算指令，其他的话不会离开你的电脑。小的语音模型有时可能听漏名字。
+Listen when Süzül starts
+= 启动后就开始听
+The microphone is on from the beginning.
+= Süzül 一启动就打开麦克风。
+Read replies aloud
+= 朗读回答
+It does not listen while it speaks. Esc or the listening key silences it.
+= 朗读时不会聆听。按 Esc 或聆听键可以让它安静。
+Timer sound
+= 提示音
+Plays a soft sound when a timer, reminder or planned command is due, and when something it watches is done.
+= 计时器、提醒、预定的指令到时间，或者盯着的事情完成时，轻轻响一声。
+Advanced
+= 高级
+Choose file
+= 选择文件
+Default
+= 恢复默认
+Voice model
+= 语音模型
+The model that comes with Süzül is used. You can choose another Whisper model.
+= 现在用的是 Süzül 自带的模型，你也可以选别的 Whisper 模型。
+Whisper model
+= Whisper 模型
+How it clicks
+= 点击方式
+Real pointer
+= 真实指针
+The pointer glides to the target and clicks. Works in every program. It waits while you move the mouse.
+= 指针滑到目标上再点击，所有程序里都能用。你在动鼠标时它会等一等。
+Quiet
+= 安静点击
+Presses buttons through Windows and leaves your pointer alone. Some programs do not support this.
+= 通过 Windows 按下按钮，不动你的鼠标指针。有些程序不支持。
+Speed
+= 速度
+Glide time
+= 滑动时间
+How long the pointer takes to reach its target. 0 means at once.
+= 指针滑到目标需要多久。0 表示立刻到达。
+Program commands
+= 程序专用指令
+In Premiere, After Effects, Photoshop and others, commands such as “cut here” are done at once with the usual shortcuts. Turn it off if you changed your shortcuts; {a} then does them.
+= 在 Premiere、After Effects、Photoshop 等程序里，“在这里剪开”这样的指令会直接用默认快捷键完成。如果你改过快捷键，就关闭它，改由{a}来做。
+Start thinking early
+= 提前思考
+{a} starts thinking while you finish the sentence. Drafts you give up may have reached {b} already.
+= 你还没说完，{a}就开始想了。你放弃的草稿可能已经发给了{b}。
+What goes to Süzül's brain
+= 会发给 Süzül 大脑的内容
+Your last commands (12 at most) and the steps done for them, so that you can refer back to them. Forgotten after ten quiet minutes
+= 你最近的指令（最多 12 条）和对应的步骤，这样前后才能接得上。十分钟没有新指令，就会忘掉
+When a command needs {a}: the words you typed or said
+= 需要{a}的指令：你打的字或说的话
+The title of the window you work in, its button and field names
+= 当前窗口的标题，以及里面按钮和输入框的名称
+A picture of that window, if {a} asks to look
+= 这个窗口的图片，只有{a}要求看时才发
+Text you selected or had read from a picture, with a command about it
+= 和指令有关的文字：你选中的，或者从图片里读出来的
+If I get stuck in a job you showed me: the steps that are left and the text in them
+= 做你教过的操作卡住时：剩下的步骤和其中的文字
+What stays on this PC
+= 只留在这台电脑上的内容
+Your voice recording
+= 你的录音
+Password fields and the programs you block
+= 密码框和你屏蔽的程序
+Memory and settings
+= 记忆和设置
+What you copy and the words you taught
+= 你复制的内容和教过的词
+Your ChatGPT sign-in and API keys, encrypted by Windows. Each is only shown to the service it belongs to
+= 你的 ChatGPT 登录信息和 API 密钥，由 Windows 加密。每一个都只会交给它所属的服务
+Screen
+= 屏幕
+Read text on screen
+= 读取屏幕上的文字
+For programs that do not tell Windows about their buttons, text is read from the picture. This happens on this PC; the text found may go to {a} with a command.
+= 有些程序不告诉 Windows 自己有哪些按钮，这时就从图片里读文字。读取在这台电脑上完成，读到的文字可能会随指令发给{a}。
+Safety
+= 安全
+Asks first
+= 会先问你
+Sending, deleting, paying, buying, publishing, uninstalling, and closing more than one window.
+= 发送、删除、付款、购买、发布、卸载，以及一次关闭多个窗口。
+Never touches
+= 绝不会碰
+Password fields, terminals, the registry editor, password managers, Windows Security, and Claude itself.
+= 密码框、终端、注册表编辑器、密码管理器、Windows 安全中心，还有 Claude 自己。
+Blocked programs
+= 屏蔽的程序
+Süzül does not touch these programs or show them to {a}. Type the name of the program file, for example outlook.
+= Süzül 不会操作这些程序，也不会让{a}看到。填写程序的文件名，比如 outlook。
+Program name
+= 程序名称
+Block
+= 屏蔽
+Short, known commands work without Claude. Claude plans everything else.
+= 简短的常用指令不需要 Claude，其余的由 Claude 来安排。
+To connect
+= 连接方法
+Press the button. Claude opens with the text already in its box.
+= 点一下按钮，Claude 会打开，文字已经填在输入框里。
+Send the text. Only you can make this last press. If Claude asks for a folder, choose any; if it asks for permission, allow it.
+= 把文字发出去，这最后一下只能你自己来。如果 Claude 要你选文件夹，随便选一个；如果它请求权限，就允许。
+When this page says “Connected”, you are ready. While you say nothing, Claude sleeps and uses none of your plan. The connection lasts while Claude stays open.
+= 这里显示“已连接”就好了。你不说话时 Claude 在休息，不消耗会员用量。只要 Claude 开着，连接就一直在。
+Open Claude and connect
+= 打开 Claude 并连接
+Copy the text
+= 复制文字
+Copied. Paste it into a new Code session in Claude and send it.
+= 已复制。在 Claude 里新建一个 Code 会话，粘贴后发送。
+The text to send
+= 要发送的文字
+Süzül asks for no API key and never sees your password. The usage limits of your own Claude plan apply.
+= Süzül 不要 API 密钥，也看不到你的密码。用量上限以你自己的 Claude 会员为准。
+Connected
+= 已连接
+Not connected
+= 未连接
+Learned ways
+= 学到的做法
+Remember what was learned
+= 记住学到的做法
+Ways that {a} found and that worked are kept. The same command then runs at once, without asking {b}.
+= {a}找到并且成功的做法会保存下来。以后同样的指令直接执行，不用再问{b}。
+Saved commands
+= 保存的指令
+Counting
+= 正在统计
+Memory stays on this PC only. It holds your commands and their steps; text you had typed for you can be part of those steps.
+= 记忆只留在这台电脑上，里面是你的指令和对应的步骤，也可能包含让它替你输入的文字。
+Your own commands
+= 你自己的指令
+To teach a new one, say: “when I say work mode, open Chrome and Spotify”. Or say “watch me and learn” and do it once.
+= 想教新的，就说：“当我说工作模式，就打开 Chrome 和 Spotify”。或者说“看我做一遍，学会它”，然后做一遍。
+Delete: 
+= 删除：
+Delete all
+= 全部删除
+Nothing learned yet.
+= 还没有学到什么。
+{0} command learned.
+= 学到了 {0} 条指令。
+{0} commands learned.
+= 学到了 {0} 条指令。
+Version {0}
+= 版本 {0}
+In Turkish, süzül means glide: to move through the air without beating your wings. You say it, and it quietly carries it there.
+= Süzül 是土耳其语，意思是“滑翔”：不扇翅膀，在空中轻轻滑过。读作 sü-zül，ü 和拼音里的 ü 一样。你说一声，它就轻轻滑过去，把事情做好。
+Your data
+= 你的数据
+Open folder
+= 打开文件夹
+Source code
+= 源代码
+All of Süzül's code is public. It is not a product of Anthropic, OpenAI or Google; Claude, ChatGPT and Gemini are their trademarks.
+= Süzül 的全部代码都是公开的。它不是 Anthropic、OpenAI 或 Google 的产品；Claude、ChatGPT 和 Gemini 是它们的商标。
+Open its page
+= 打开网页
+License and bug reports
+= 许可证和问题反馈
+Free for personal use, not for commercial use (PolyForm Noncommercial 1.0.0). The file errors.log in the data folder helps with bug reports; look through it before you send it.
+= 个人使用免费，不得用于商业用途（PolyForm Noncommercial 1.0.0）。反馈问题时，数据文件夹里的 errors.log 会有帮助；发送之前请先看一遍内容。
+Not saved: 
+= 没有保存：
+Unblock {0}
+= 取消屏蔽 {0}
+
+# TextParts.cs
+Words you taught
+= 教过的词
+Add a name here that speech recognition gets wrong. You can also teach it by saying: “when I say 'premier', I mean Premiere”. All of it stays on this PC.
+= 语音识别总是听错的名字，可以加在这里。也可以直接说：“我说普瑞米尔，就是指 Premiere”。这些都只留在这台电脑上。
+When it hears: 
+= 如果听成：
+Correct spelling
+= 正确写法
+Heard instead (optional)
+= 容易听成什么（可不填）
+What you copy
+= 你复制的内容
+Remember what I copy
+= 记住我复制的内容
+Süzül keeps the last 50 texts you copied, so you can say “paste what I copied before”. They stay in memory only: never on disk, never sent anywhere, gone when Süzül closes. Password managers, blocked programs, private windows and terminals are left out. Text copied from a password extension in the browser may not be recognized as secret. Switching this off forgets everything at once.
+= Süzül 会保留你最近复制的 50 段文字，这样你可以说“粘贴我之前复制的内容”。它们只在内存里：不写入硬盘，不发到任何地方，Süzül 关闭就没有了。密码管理器、屏蔽的程序、隐私窗口和终端里的内容不会记录。从浏览器密码扩展里复制的内容，我可能分辨不出来。关闭这个开关，会立刻全部忘掉。
+
+# Tray.cs
+Open Süzül
+= 打开 Süzül
+Hide the bar
+= 隐藏悬浮条
+Listen
+= 开始聆听
+Quit
+= 退出
+
+# Dictation.cs
+English dictation: Hello, how are you? Comma, period, question mark, new line, new paragraph, open quote. Scratch that. Stop typing. Stop dictation.
+= 以下是普通话听写：你好，最近怎么样？逗号，句号，问号，感叹号，换行，另起一段，左引号。删掉这个。别打字了。结束听写。
+Dictating: I type what you say. “Stop dictation” or Esc ends it
+= 正在听写，你说什么我就写什么。说“结束听写”或按 Esc 结束
+The cursor is not in a text box. Click where to write, then start dictation
+= 光标不在文本框里。先点一下要写字的地方，再开始听写
+The window changed, so I ended dictation
+= 窗口变了，所以听写已结束
+This window runs as administrator, Windows does not let me type there
+= 这个窗口以管理员身份运行，Windows 不让我在那里输入
+This window is private, I do not type here
+= 这是隐私窗口，我不在这里输入
+This is a password box, I do not type here
+= 这是密码框，我不在这里输入
+This is a terminal, I do not type here
+= 这是终端，我不在这里输入
+A key is held down, I could not type
+= 有按键被按住了，没能输入
+There is nothing to take back
+= 没有可以收回的内容
+The cursor is not right after what I typed, so I deleted nothing
+= 光标不在我刚写的文字后面，所以什么都没删
+
+# Dictionary.cs
+“{a}” is also a learned word. Delete that one first.
+= “{a}”也是教过的词，请先删掉那个。
+I can keep at most {a} words. Delete some first.
+= 我最多能记住 {a} 个词，请先删掉几个。
+“{a}” already means something to me. Hearing it as something else would mix up your commands.
+= “{a}”在我这里已经有别的用处了。再把它听成别的词，你的指令就会乱。
+This word is too short.
+= 这个词太短了。
+This is too long, four words at most.
+= 太长了，短一点吧。
+I cannot use this spelling. Letters and digits only.
+= 这种写法不行，只能用文字和数字。
+There is no letter in it.
+= 里面没有文字。
+“{a}” is too short, it would be mixed up with other words.
+= “{a}”太短了，会和别的词混在一起。
+I had not learned the word “{a}”.
+= 我没有学过“{a}”这个词。
+What did you say? Tell me like this: “you misheard, I said open Premiere”.
+= 你刚才说的是什么？这样告诉我：“听错了，我说的是打开 Premiere”。
+From now on, shall I understand “{a}” when I hear “{b}”?
+= 以后听到“{b}”，就当作“{a}”，好吗？
+All right, when I hear “{a}” I understand {b}. Say “undo” if you don't want that.
+= 好的，听到“{a}”，我就当作{b}。不想这样就说“撤销”。
+All right, I will remember the name {a}.
+= 好的，我记住{a}这个名字了。
+Undone, “{a}” is as it was.
+= 已撤销，“{a}”恢复原样。
+Learned: {a}. If I still get it wrong, say “you misheard, I said …”.
+= 学会了：{a}。如果还是听错，就说“听错了，我说的是……”。
+That word is already gone.
+= 那个词已经没有了。
+I forgot the word “{a}”. Say “undo” to get it back.
+= “{a}”这个词忘掉了。说“撤销”可以恢复。
+Forget all {a} words I learned?
+= 要忘掉学过的全部 {a} 个词吗？
+All right, I keep them.
+= 好的，都保留。
+I forgot them all.
+= 全都忘掉了。
+I have not learned any words yet. Teach me like this: “learn this name: Siobhan” or “when I say 'premier', I mean Premiere”.
+= 我还没有学过词。可以这样教我：“记住这个名字：陈奕迅”，或者“我说普瑞米尔，就是指 Premiere”。
+Words I learned:
+= 我学过的词：
+ (heard as: 
+= （听成：
+\nand {a} more. All of them are in Settings > Voice.
+= \n还有 {a} 个，全部在“设置 > 语音”里。
+
+# Microphone.cs
+No microphone was found. Connect one and try again.
+= 没找到麦克风。请接上一个再试。
+The microphone stopped. Check it and try again.
+= 麦克风停了，请检查一下再试。
+Another program is using the microphone. Close it and try again.
+= 麦克风正被别的程序使用。请关闭那个程序再试。
+The microphone could not be opened (code {a}). Allow desktop apps under Windows Settings > Privacy & security > Microphone.
+= 麦克风打不开（代码 {a}）。请在 Windows“设置 > 隐私和安全性 > 麦克风”里允许桌面应用使用。
+
+# Speaker.cs
+The reply could not be read aloud: 
+= 没能朗读回答：
+Windows has no voice installed.
+= Windows 里没有安装语音。
+The sound could not be read.
+= 读取不了声音。
+The sound device does not respond.
+= 音频设备没有响应。
+The sound device could not be opened (code {a}).
+= 音频设备打不开（代码 {a}）。
+
+# VoiceLoop.cs
+Süzül is closing.
+= Süzül 正在关闭。
+Dictation ended
+= 听写已结束
+Voice stopped: 
+= 语音停了：
+Say “Süzül” and I listen
+= 说“Süzül”，我就听着
+The microphone was lost, trying again
+= 麦克风断开了，正在重试
+No sound at all from the microphone. It may be muted or not allowed.
+= 麦克风一点声音都没有，可能被静音了，或者没有权限。
+I heard nothing and turned the microphone off
+= 什么都没听到，麦克风已关闭
+I took only the first 30 seconds. Say the rest separately.
+= 我只听了前 30 秒，剩下的请分开说。
+Turning it into text
+= 正在转成文字
+Yes? I'm listening
+= 我在，请说
+Nobody spoke for a minute, so I ended dictation
+= 一分钟没有人说话，听写已结束
+Didn't catch that. Try again?
+= 没听清，再说一遍？
+. Stop.
+= 。停。
+
+# WhisperServer.cs
+Part of the voice is missing. Install Süzül again to use it. You can still type.
+= 语音功能缺了一部分，重新安装 Süzül 就能用。打字不受影响。
+The speech model chosen in Settings was not found: 
+= 没找到设置里选的语音模型：
+The speech model's file name may only have English letters: 
+= 语音模型的文件名只能用英文字母：
+Voice couldn't start. Try again, or reopen Süzül. You can still type. (
+= 语音启动不了。请再试一次，或者重新打开 Süzül。打字不受影响。（
+not ready after 60 seconds
+= 60 秒后还没准备好
+Turning speech into text took more than 30 seconds. Try a shorter command.
+= 语音转文字超过了 30 秒，说短一点试试。
+Speech recognition failed. Try again.
+= 语音识别失败，请再试一次。
+Voice stopped unexpectedly. Try again.
+= 语音意外停止了，请再试一次。
+
+# ProgramPacks.cs, Premiere
+cut here
+= 在这里剪开
+Cutting
+= 剪辑
+cut all tracks
+= 剪开所有轨道
+ripple delete
+= 波纹删除
+delete the clip
+= 删除这个剪辑
+close the gap
+= 关闭间隙
+trim the start to here
+= 把开头修剪到这里
+trim the end to here
+= 把结尾修剪到这里
+play
+= 播放
+Playback
+= 播放控制
+stop the video
+= 停下视频
+play pause
+= 播放或暂停
+rewind
+= 倒带
+fast forward
+= 快进
+go to the start
+= 跳到开头
+go to the end
+= 跳到结尾
+next cut
+= 下一个剪辑点
+previous cut
+= 上一个剪辑点
+\# frames forward
+= 前进 # 帧
+\# frames back
+= 后退 # 帧
+set the in point
+= 标记入点
+Marks
+= 标记
+set the out point
+= 标记出点
+clear in and out
+= 清除入点和出点
+mark the clip
+= 标记这个剪辑
+add a marker
+= 添加标记
+next marker
+= 下一个标记
+previous marker
+= 上一个标记
+add a transition
+= 添加转场
+Adding
+= 添加
+add an audio transition
+= 添加音频过渡
+add text
+= 添加文字
+change the speed
+= 调整播放速度
+set the audio gain
+= 调整音频增益
+unlink audio and video
+= 音画分离
+selection tool
+= 选择工具
+Tools
+= 工具
+razor tool
+= 剃刀工具
+track select forward tool
+= 向前选择轨道工具
+ripple edit tool
+= 波纹编辑工具
+rolling edit tool
+= 滚动编辑工具
+rate stretch tool
+= 比率拉伸工具
+pen tool
+= 钢笔工具
+hand tool
+= 手形工具
+zoom tool
+= 缩放工具
+type tool
+= 文字工具
+zoom in
+= 放大
+View
+= 视图
+zoom out
+= 缩小
+fit the picture
+= 画面适合窗口
+export
+= 导出
+File
+= 文件
+export this frame
+= 导出这一帧
+import a file
+= 导入文件
+save the project
+= 保存项目
+
+# ProgramPacks.cs, After Effects
+preview
+= 预览
+Preview
+= 预览
+stop the preview
+= 停止预览
+new solid
+= 新建纯色图层
+Layers
+= 图层
+new adjustment layer
+= 新建调整图层
+new null object
+= 新建空对象
+new text layer
+= 新建文本图层
+new camera
+= 新建摄像机
+duplicate the layer
+= 复制一层
+split the layer
+= 拆分图层
+pre-compose
+= 预合成
+fit to the composition
+= 适合合成大小
+center the layer
+= 图层居中
+center the anchor point
+= 锚点居中
+show position
+= 显示位置属性
+Properties and keyframes
+= 属性和关键帧
+add a position keyframe
+= 给位置打关键帧
+show scale
+= 显示缩放属性
+add a scale keyframe
+= 给缩放打关键帧
+show rotation
+= 显示旋转属性
+add a rotation keyframe
+= 给旋转打关键帧
+show opacity
+= 显示不透明度属性
+add an opacity keyframe
+= 给不透明度打关键帧
+show anchor point
+= 显示锚点属性
+add an anchor point keyframe
+= 给锚点打关键帧
+show the keyframes
+= 显示所有关键帧
+show the effects
+= 显示效果
+add a keyframe
+= 添加关键帧
+next keyframe
+= 下一个关键帧
+previous keyframe
+= 上一个关键帧
+easy ease
+= 缓动
+rotate tool
+= 旋转工具
+shape tool
+= 形状工具
+anchor point tool
+= 锚点工具
+composition settings
+= 合成设置
+Composition
+= 合成
+new composition
+= 新建合成
+start the work area here
+= 工作区从这里开始
+end the work area here
+= 工作区到这里结束
+add to the render queue
+= 添加到渲染队列
+add to the media encoder queue
+= 添加到 Media Encoder 队列
+
+# ProgramPacks.cs, Photoshop
+remove the background
+= 去掉背景
+Background and selection
+= 背景和选区
+The background is gone. Say “undo” if you don't like it.
+= 背景去掉了。不满意就说“撤销”。
+select the subject
+= 选择主体
+deselect
+= 取消选区
+invert the selection
+= 反选
+new layer
+= 新建图层
+The new layer is there.
+= 新图层建好了。
+delete the layer
+= 删除图层
+merge the layers
+= 合并图层
+group the layers
+= 图层编组
+make a clipping mask
+= 创建剪贴蒙版
+free transform
+= 自由变换
+bigger brush
+= 画笔大一点
+Brush and tools
+= 画笔和工具
+slightly bigger brush
+= 画笔稍微大一点
+smaller brush
+= 画笔小一点
+slightly smaller brush
+= 画笔稍微小一点
+brush tool
+= 画笔工具
+The brush tool is selected.
+= 已选择画笔工具。
+move tool
+= 移动工具
+The move tool is selected.
+= 已选择移动工具。
+eraser tool
+= 橡皮擦工具
+The eraser tool is selected.
+= 已选择橡皮擦工具。
+crop tool
+= 裁剪工具
+The crop tool is selected.
+= 已选择裁剪工具。
+The type tool is selected.
+= 已选择文字工具。
+lasso tool
+= 套索工具
+The lasso tool is selected.
+= 已选择套索工具。
+rectangular marquee tool
+= 矩形选框工具
+The rectangular marquee tool is selected.
+= 已选择矩形选框工具。
+clone stamp tool
+= 仿制图章工具
+The clone stamp tool is selected.
+= 已选择仿制图章工具。
+eyedropper tool
+= 吸管工具
+The eyedropper tool is selected.
+= 已选择吸管工具。
+gradient tool
+= 渐变工具
+The gradient tool is selected.
+= 已选择渐变工具。
+The pen tool is selected.
+= 已选择钢笔工具。
+The hand tool is selected.
+= 已选择抓手工具。
+The zoom tool is selected.
+= 已选择缩放工具。
+open levels
+= 打开色阶
+Image
+= 图像
+open curves
+= 打开曲线
+open hue and saturation
+= 打开色相饱和度
+invert the colors
+= 颜色反相
+open image size
+= 打开图像大小
+open canvas size
+= 打开画布大小
+fit on screen
+= 按屏幕大小显示
+show actual size
+= 显示实际大小
+save for web
+= 存储为 Web 格式
+
+# ProgramPacks.cs, Media Encoder
+start the queue
+= 开始队列
+Queue
+= 队列
+stop the queue
+= 停止队列
+add a file
+= 添加文件
+
+# ProgramPacks.cs, CapCut
+split here
+= 从这里分割
+split all tracks
+= 分割所有轨道
+delete and close the gap
+= 删除并合上间隙
+duplicate the clip
+= 复制这个片段
+extract the audio
+= 分离音频
+split tool
+= 分割工具
+
+# ProgramPacks.cs, YouTube
+\# seconds forward
+= 快进 # 秒
+Video
+= 视频
+\# seconds back
+= 快退 # 秒
+skip forward
+= 往后跳一点
+skip back
+= 往回跳一点
+restart the video
+= 从头播放
+go to the middle of the video
+= 跳到视频中间
+speed up
+= 加快播放
+slow down
+= 放慢播放
+turn on the subtitles
+= 打开字幕
+Picture
+= 画面
+full screen video
+= 全屏播放
+exit full screen
+= 退出全屏
+theater mode
+= 影院模式
+
+# ProgramPacks.cs, Dosya Gezgini
+new folder
+= 新建文件夹
+Files
+= 文件
+rename it
+= 重命名
+go up a folder
+= 返回上一级文件夹
+open the preview pane
+= 打开预览窗格
+large icons
+= 大图标
+details view
+= 详细信息视图
+
+# ProgramPacks.cs, Word
+make it bold
+= 加粗
+Text
+= 文字
+remove the bold
+= 取消加粗
+make it italic
+= 改成斜体
+center the text
+= 文字居中
+align left
+= 左对齐
+align right
+= 右对齐
+justify
+= 两端对齐
+check the spelling
+= 检查拼写
+
+# ProgramPacks.cs, Excel
+edit the cell
+= 编辑单元格
+Sheet
+= 工作表
+add a filter
+= 添加筛选
+select the row
+= 选中这一行
+select the column
+= 选中这一列
+format the cells
+= 设置单元格格式
+next sheet
+= 下一个工作表
+previous sheet
+= 上一个工作表
+add a sheet
+= 新建工作表
+
+# ProgramPacks.cs, VS Code
+open the command palette
+= 打开命令面板
+Code
+= 代码
+go to file
+= 转到文件
+search in all files
+= 在所有文件里搜索
+toggle the sidebar
+= 切换侧边栏
+show the explorer
+= 显示资源管理器
+format the code
+= 格式化代码
+comment this line
+= 注释这一行
+uncomment
+= 取消注释
+go to line #
+= 转到第 # 行
+move the line down
+= 把这一行下移
+move the line up
+= 把这一行上移
+duplicate the line
+= 复制这一行
+go to definition
+= 转到定义
+rename the symbol
+= 重命名符号
+toggle word wrap
+= 切换自动换行

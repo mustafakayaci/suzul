@@ -1,0 +1,1104 @@
+# Deutsche Sätze für alles, was Süzül selbst kann. Links der englische Satz, rechts, wie man es auf Deutsch sagt. Wie das geht, steht in README.md.
+# Großbuchstaben, Umlaute, Satzzeichen und Leerzeichen zählen nicht. Was hier fehlt, beantwortet das Gehirn (Claude, ChatGPT ...).
+
+# ---- Listen -------------------------------------------------------------------------------------------------------------
+
+@stop = stopp; stop; stoppen; halt; hör auf; hör auf damit; hör sofort auf; aufhören; sofort aufhören; halt an; stopp das; sei still; sei ruhig
+@and = und; und den; und die; und das; und dann; dann; danach; und danach; anschließend; und anschließend; sowie
+@polite = bitte; mal; bitte mal; mal bitte; mal eben; mal kurz; mal schnell; mal wieder; doch; doch mal; doch bitte; doch bitte mal; eben; kurz; schnell; jetzt; jetzt bitte; einmal; einfach; danke; bitte danke; für mich; mir; mir bitte; mir mal; kannst du; kannst du bitte; kannst du mal; kannst du mir; könntest du; könntest du bitte; könntest du mal; könntest du mir; würdest du; würdest du bitte; magst du; kann ich; ich möchte; ich möchte gern; ich möchte gerne; ich will; ich würde gern; ich würde gerne; süzül; hey süzül; hallo süzül; hey; also; so; nun; na dann; okay; ok; gut; du; gerne; gern; sofort; los
+@refuse = nein; nee; nö; ne; nein danke; lass; lass es; lass das; lass mal; lass gut sein; lass es sein; lass es gut sein; vergiss es; vergiss das; egal; ist egal; schon gut; passt schon; doch nicht; nicht; lieber nicht; bloß nicht; nicht nötig; nicht mehr nötig; abbrechen; abbruch; brich ab; brich das ab; brich es ab; hat sich erledigt; schon erledigt; möchte ich nicht; will ich nicht; stopp; halt; ach
+@correct = nein; nee; nö; nicht das; nicht da; nicht dort; nicht der; nicht die; nicht den; nicht dieses; nicht diese; nicht diesen; falsch; das falsche; die falsche; der falsche; falsches fenster; im falschen fenster; falsche stelle; falscher knopf; falsche taste; ich meine; ich meinte; ich wollte; eigentlich; besser gesagt; genauer gesagt; vielmehr; das heißt; doch lieber; lieber doch; stattdessen; sorry; entschuldigung; pardon; moment, ; warte,
+@correct-end = meine ich; meinte ich; wollte ich; habe ich gemeint; stattdessen; nicht das; nicht dieses; nicht der; nicht die; nicht den
+@correct-whole = (das/die/der/den) (rechte/rechten/linke/linken/obere/oberen/untere/unteren/mittlere/mittleren/andere/anderen/richtige/richtigen/erste/ersten/zweite/zweiten/dritte/dritten/letzte/letzten/nächste/nächsten/große/großen/kleine/kleinen/rote/roten/blaue/blauen/grüne/grünen) (/daneben/darunter/darüber); (rechts/links/oben/unten) daneben; (rechts/links) davon
+@add = und; und dann; und noch; und auch; ach und; außerdem; auch noch; dann noch; danach; danach noch; zusätzlich; dazu; dazu noch; plus
+
+@selected = markiert*; meine markierung; die markierung; ausgewählte*; was ich ausgewählt habe; was ausgewählt ist; die auswahl; meine auswahl
+@this = das; dies; dieses; diese; diesen; dieser; diesem; es; ihn; den text; dem text; der text; den satz; den absatz; die mail; die nachricht; hier; darauf; davon
+@on-text = übersetz*; korrigier*; verbesser*; berichtig*; überarbeit*; prüf*; zusammenfass*; zusammenzufass*; fass*; zusammen; kürz*; verkürz*; verlänger*; länger; ausführlich*; erklär*; erläuter*; umschreib*; umzuschreib*; umformulier*; formulier*; (schreib/schreibe) (das/es/den text/den satz/die mail/diesen text/diesen satz) (um/neu/anders/besser/kürzer/länger); umgeschrieben; antwort*; beantwort*; höflich*; förmlich*; formell*; freundlich*; professionell*; locker*; sachlich*; einfacher; vereinfach*; verständlich*; rechtschreib*; grammatik*; tippfehler*; kommafehler; stichpunkt*; stichwort*; aufzählung; großbuchstaben; kleinbuchstaben; bedeutet; bedeutung; heißt; auf deutsch; auf englisch; ins deutsche; ins englische; auf türkisch; auf chinesisch; auf französisch; auf spanisch; vorles*; lies
+
+@changing = das; dies; diese; dieser; dieses; diesen; diesem; dem hier; es; ihn; hier; da; dort; daraus; darin; damit; davon; dazu; heute; heutige*; morgen; morgige*; gestern; gestrige*; jetzt; gerade; aktuell*; momentan*; letzte*; letzten; vorige*; vorherige*; neueste*; neuste*; nächste*; erste; ersten; erstes; zweite*; dritte*; markiert*; ausgewählt*; auswahl; geöffnet*; antwort*; beantwort*; übersetz*; fass*; zusammenfass*; zusammenfassung
+@toggle = umschalt*; umstell*; umdreh*; umkehr*; schalt* … um; stell* … um; dreh* … um; wechsel*; wechsle*; tausch*; toggle*; andersherum; umgekehrt; an und aus; an oder aus
+@clipboard = zwischenablage; kopiert*; das kopierte; einfüg*; einzufüg*; eingefügt; füg*; clipboard
+
+@phantom = untertitel; untertitel der amara.org community; untertitel von stephanie geiges; untertitel im auftrag des zdf für funk; untertitel im auftrag des zdf für funk 2017; untertitel im auftrag des zdf; untertitelung im auftrag des zdf*; untertitelung des zdf*; untertitelung aufgrund der amara.org community; untertitelung; untertitel erstellt*; copyright wdr*; swr 2020; swr 2021; ard text im auftrag von funk*; vielen dank fürs zuschauen; vielen dank für's zuschauen; danke fürs zuschauen; vielen dank für das zuschauen; vielen dank fürs zuhören; danke fürs zuhören; vielen dank für ihre aufmerksamkeit; vielen dank für die aufmerksamkeit; vielen dank fürs zuschauen und bis zum nächsten mal; bis zum nächsten mal; bis zum nächsten video; wir sehen uns im nächsten video; das war's für heute; abonniert den kanal; abonniert meinen kanal; abonnieren nicht vergessen; bitte abonnieren; musik; applaus; ruhige musik; spannende musik; stille
+@phantom-thanks = danke; vielen dank; dankeschön; danke schön; vielen herzlichen dank; herzlichen dank; tschüss; tschüs; bis dann
+@call = hey; hallo; hi; he; ey; ok; okay; du; na; also; moin; servus; guten morgen; guten tag; guten abend
+@name = süzül; suzul; züzül; süsül; zuzul; susul; süssül; süßül; süzühl; sühzül; süzüll; süzöl; sözül; süzil; süßühl; süßöl; sützül; suzül; süzul; zusul; züsül; sürzül; suzuhl
+
+@dictation = diktat*; diktier*; mitschreib*; schreib* mit
+@sign-not-after = der; die; das; den; dem; des; ein; einen; einem; eines; dieser; diesen; diesem; dieses; diese; jeder; jeden; jedem; jedes; kein; keinen; mein; meinen; dein; deinen; sein; seinen; ihr; ihren; unser; unseren; am; im; vom; zum; beim; an; auf; erster; ersten; zweiter; zweiten; dritter; dritten; letzter; letzten; nächster; nächsten; wichtiger; wichtigen; wichtigste; guter; guten; toter; toten; wunder; wunden; schwacher; schwachen; starker; starken; roter; roten; springende; springenden; gleichen; einziger; einzigen; pro; mehrere; viele; alle; zwei; drei; vier; fünf
+@sign-not-before = eins; zwei; drei; vier; fünf; sechs; sieben; acht; neun; zehn; elf; zwölf; null; für
+@sign: , = komma; beistrich
+@sign: . = punkt; schlusspunkt
+@sign: ? = fragezeichen
+@sign: ! = ausrufezeichen; ausrufungszeichen; rufzeichen
+@sign: : = doppelpunkt
+@sign: ; = semikolon; strichpunkt
+@sign: … = auslassungspunkte; drei punkte; punkt punkt punkt
+@sign: – = gedankenstrich
+@sign: new line = neue zeile; nächste zeile; zeilenumbruch
+@sign: new paragraph = neuer absatz; nächster absatz; neuer abschnitt
+@sign: open „ = anführungszeichen (auf/öffnen/unten); anführungsstriche (auf/öffnen/unten); gänsefüßchen (auf/unten)
+@sign: close “ = anführungszeichen (zu/schließen/oben); anführungsstriche (zu/schließen/oben); gänsefüßchen (zu/oben)
+@sign: open ( = klammer (auf/öffnen); runde klammer auf
+@sign: close ) = klammer (zu/schließen); runde klammer zu
+
+@ending = s; 's; es; n
+@no-name = ja; nein; ok; okay; gut; das; dies; es; hier; da; dort; bitte; danke; fertig; weiter; genug; was; wer; wie; wo; wann; warum; ich; du; wir; eins; zwei; drei; und; dann; vielleicht; doch; falsch; richtig; abbrechen; noch mal; alles; nichts
+@ask = was; wer; wen; wem; wie; wo; wohin; woher; wann; warum; wieso; weshalb; welche; welcher; welches; welchen; wozu; wofür; womit; woran; ob
+
+# Wörter, die mitten im Satz klein beginnen, auch wenn das Diktat sie am Anfang eines Stücks groß schreibt.
+@small = der; die; das; den; dem; des; ein; eine; einen; einem; einer; eines; kein; keine; keinen; keinem; keiner; mein; meine; meinen; meinem; meiner; meines; dein; deine; deinen; deinem; deiner; sein; seine; seinen; seinem; seiner; ihr; ihre; ihren; ihrem; ihrer; unser; unsere; unseren; unserem; unserer; euer; eure; euren; dieser; diese; dieses; diesen; diesem; jeder; jede; jedes; jeden; jedem; jener; jene; welcher; welche; welches; welchen; mancher; manche; manchen; solche; solcher; solchen; alle; allen; aller; alles; beide; beiden; viele; vielen; wenige; wenigen; mehrere; einige; einigen; etwas; nichts; jemand; niemand; man; ich; du; er; sie; es; wir; mich; dich; sich; uns; euch; mir; dir; ihm; ihn; ihnen; selbst; selber; und; oder; aber; sondern; denn; weil; dass; ob; wenn; als; wie; bis; bevor; nachdem; während; seit; seitdem; damit; obwohl; falls; sobald; solange; sowie; sowohl; weder; noch; entweder; außerdem; jedoch; doch; trotzdem; deshalb; deswegen; daher; darum; also; dann; danach; davor; dabei; dadurch; dafür; dagegen; daran; darauf; daraus; darin; darüber; darunter; davon; dazu; in; im; ins; an; am; ans; auf; aus; bei; beim; mit; nach; von; vom; zu; zum; zur; für; durch; gegen; ohne; um; über; unter; vor; hinter; neben; zwischen; wegen; trotz; gegenüber; statt; innerhalb; außerhalb; entlang; laut; pro; ab; nicht; nie; niemals; immer; oft; manchmal; selten; schon; nur; auch; sehr; ganz; ziemlich; fast; etwa; ungefähr; genau; eben; gerade; jetzt; gleich; sofort; bald; später; früher; heute; gestern; morgen; übermorgen; vorgestern; hier; da; dort; dorthin; hierher; oben; unten; links; rechts; vorn; vorne; hinten; innen; außen; überall; nirgends; irgendwo; irgendwann; irgendwie; vielleicht; wahrscheinlich; sicher; bestimmt; natürlich; leider; hoffentlich; eigentlich; allerdings; übrigens; wirklich; einfach; gern; gerne; lieber; besser; mehr; weniger; zuerst; zuletzt; schließlich; endlich; wieder; weiter; zusammen; allein; mal; so; sonst; ebenfalls; ebenso; somit; zudem; was; wer; wen; wem; wessen; wo; wohin; woher; wann; warum; wieso; weshalb; wozu; wofür; womit; bin; bist; ist; sind; seid; war; warst; waren; wäre; wären; gewesen; habe; hast; hat; haben; hatte; hatten; hätte; hätten; gehabt; werde; wirst; wird; werden; wurde; wurden; würde; würden; geworden; worden; kann; kannst; können; konnte; konnten; könnte; könnten; muss; musst; müssen; musste; mussten; müsste; soll; sollst; sollen; sollte; sollten; will; willst; wollen; wollte; wollten; darf; darfst; dürfen; durfte; dürfte; mag; möchte; möchten; möchtest; gehe; geht; gehen; ging; gegangen; komme; kommt; kommen; kam; gekommen; mache; macht; machen; machte; gemacht; sage; sagt; sagen; sagte; gesagt; gebe; gibt; geben; gab; gegeben; nehme; nimmt; nehmen; nahm; genommen; sehe; sieht; sehen; sah; gesehen; finde; findet; finden; fand; gefunden; stehe; steht; stehen; stand; liegt; liegen; lag; bleibt; bleiben; blieb; lässt; lassen; ließ; hält; halten; hielt; weiß; wissen; wusste; gewusst; denke; denkt; denken; dachte; glaube; glaubt; glauben; meint; braucht; brauchen; brauche; gebraucht; heißt; heißen; kennt; kennen; zeigt; zeigen; spricht; sprechen; schreibt; schreiben; schreibe; geschrieben; liest; lesen; arbeitet; arbeiten; arbeite; fährt; fahren; fahre; gefahren; bringt; bringen; gebracht; kauft; kaufen; gekauft; beginnt; beginnen; begonnen; wartet; warten; warte; hört; hören; hilft; helfen; treffen; trifft; freue; freut; freuen; danke; bitte; bitten; schicke; schickt; schicken; geschickt; sende; senden; gesendet; gut; gute; guten; guter; gutes; schlecht; neu; neue; neuen; neuer; neues; alt; alte; alten; alter; altes; groß; große; großen; großer; großes; klein; kleine; kleinen; kleiner; kleines; lang; lange; langen; kurz; kurze; kurzen; hoch; hohe; hohen; schnell; schnelle; langsam; langsame; schön; schöne; schönen; wichtig; wichtige; wichtigen; richtig; richtige; falsch; falsche; erste; ersten; erster; erstes; zweite; zweiten; dritte; dritten; letzte; letzten; letzter; letztes; nächste; nächsten; nächster; nächstes; andere; anderen; anderer; anderes; eigene; eigenen; ganze; ganzen; halb; halbe; verschiedene; möglich; nötig; klar; fertig; bereit; einzelne; weitere; weiteren; bekannt; besonders; besondere; eins; zwei; drei; vier; fünf; sechs; sieben; acht; neun; zehn; elf; zwölf; zwanzig; hundert; tausend; ja; nein
+
+# Alltagswörter. Sie werden nie für einen falsch gehörten Namen gehalten.
+@everyday = zeit; tag; tage; tagen; woche; wochen; monat; monate; jahr; jahre; jahren; stunde; stunden; minute; minuten; sekunde; abend; nacht; mittag; uhr; montag; dienstag; mittwoch; donnerstag; freitag; samstag; sonntag; wochenende; januar; februar; märz; april; mai; juni; juli; august; september; oktober; november; dezember; mann; frau; kind; kinder; leute; mensch; menschen; freund; freunde; freundin; familie; mutter; vater; mama; papa; eltern; bruder; schwester; oma; opa; chef; kollege; kollegen; kunde; kunden; herr; name; namen; haus; wohnung; zimmer; küche; bad; tür; fenster; tisch; stuhl; bett; garten; straße; stadt; land; platz; ort; weg; auto; bus; bahn; zug; fahrrad; flug; urlaub; reise; hotel; geld; euro; preis; rechnung; konto; karte; bank; markt; laden; geschäft; einkauf; essen; trinken; wasser; kaffee; tee; brot; milch; käse; fleisch; obst; apfel; müll; wäsche; wetter; regen; sonne; schnee; arbeit; büro; firma; projekt; termin; termine; besprechung; meeting; aufgabe; aufgaben; plan; pläne; idee; problem; lösung; frage; fragen; antwort; antworten; bericht; vertrag; angebot; auftrag; unterlagen; brief; mail; mails; nachricht; nachrichten; anruf; telefon; handy; nummer; adresse; text; texte; satz; sätze; wort; wörter; seite; seiten; buch; bild; bilder; foto; fotos; video; videos; film; filme; musik; lied; lieder; song; ton; spiel; spiele; datei; dateien; ordner; dokument; dokumente; tabelle; liste; programm; programme; computer; rechner; laptop; bildschirm; maus; tastatur; drucker; internet; browser; tab; link; knopf; taste; menü; passwort; anfang; ende; teil; teile; stück; punkt; grund; beispiel; fall; fälle; art; weise; sache; sachen; ding; dinge; stelle; zahl; hilfe; spaß; glück; angst; gefühl; leben; welt; schule; lehrer; schüler; studium; prüfung; arzt; krankenhaus; polizei; hund; katze; öffne; öffnen; schließ; schließe; schließen; starte; starten; such; suche; suchen; spielen; stell; stellen; setz; setze; zeig; zeige; lösch; lösche; löschen; speicher; speichern; kopier; kopieren; druck; drucken; lies; vorlesen; mach; geh; komm; nimm; gib; sag; ruf; rufen; antworte; übersetze; erinnere; wecke; deutsch; englisch; türkisch; chinesisch; deutschland; berlin; österreich; schweiz; europa; hallo; tschüss; entschuldigung; okay; toll; super; prima; leicht; schwer; warm; kalt; heiß; müde; krank; gesund; offen; geschlossen; leise; hell; dunkel; rot; blau; grün; gelb; schwarz; eine; einen; einem; einer; eines; kein; keine; keinen; keinem; keiner; mein; meine; meinen; meinem; meiner; meines; dein; deine; deinen; deinem; deiner; sein; seine; seinen; seinem; seiner; ihre; ihren; ihrem; ihrer; unser; unsere; unseren; unserem; unserer; euer; eure; euren; dieser; diese; dieses; diesen; diesem; jeder; jede; jedes; jeden; jedem; jener; jene; welcher; welche; welches; welchen; mancher; manche; manchen; solche; solcher; solchen; alle; allen; aller; alles; beide; beiden; viele; vielen; wenige; wenigen; mehrere; einige; einigen; etwas; nichts; jemand; niemand; mich; dich; sich; euch; ihnen; selbst; selber; oder; aber; sondern; denn; weil; dass; wenn; bevor; nachdem; während; seit; seitdem; damit; obwohl; falls; sobald; solange; sowie; sowohl; weder; noch; entweder; außerdem; jedoch; doch; trotzdem; deshalb; deswegen; daher; darum; also; dann; danach; davor; dabei; dadurch; dafür; dagegen; daran; darauf; daraus; darin; darüber; darunter; davon; dazu; beim; nach; durch; gegen; ohne; über; unter; hinter; neben; zwischen; wegen; trotz; gegenüber; statt; innerhalb; außerhalb; entlang; laut; nicht; niemals; immer; manchmal; selten; schon; auch; sehr; ganz; ziemlich; fast; etwa; ungefähr; genau; eben; gerade; jetzt; gleich; sofort; bald; später; früher; heute; gestern; morgen; übermorgen; vorgestern; hier; dort; dorthin; hierher; oben; unten; links; rechts; vorn; vorne; hinten; innen; außen; überall; nirgends; irgendwo; irgendwann; irgendwie; vielleicht; wahrscheinlich; sicher; bestimmt; natürlich; leider; hoffentlich; eigentlich; allerdings; übrigens; wirklich; einfach; gern; gerne; lieber; besser; mehr; weniger; zuerst; zuletzt; schließlich; endlich; wieder; weiter; zusammen; allein; sonst; ebenfalls; ebenso; somit; zudem; wessen; wohin; woher; wann; warum; wieso; weshalb; wozu; wofür; womit; bist; sind; seid; warst; waren; wäre; wären; gewesen; habe; hast; haben; hatte; hatten; hätte; hätten; gehabt; werde; wirst; wird; werden; wurde; wurden; würde; würden; geworden; worden; kann; kannst; können; konnte; konnten; könnte; könnten; muss; musst; müssen; musste; mussten; müsste; soll; sollst; sollen; sollte; sollten; will; willst; wollen; wollte; wollten; darf; darfst; dürfen; durfte; dürfte; möchte; möchten; möchtest; gehe; geht; gehen; ging; gegangen; komme; kommt; kommen; gekommen; mache; macht; machen; machte; gemacht; sage; sagt; sagen; sagte; gesagt; gebe; gibt; geben; gegeben; nehme; nimmt; nehmen; nahm; genommen; sehe; sieht; sehen; gesehen; finde; findet; finden; fand; gefunden; stehe; steht; stehen; stand; liegt; liegen; bleibt; bleiben; blieb; lässt; lassen; ließ; hält; halten; hielt; weiß; wissen; wusste; gewusst; denke; denkt; denken; dachte; glaube; glaubt; glauben; meint; braucht; brauchen; brauche; gebraucht; heißt; heißen; kennt; kennen; zeigt; zeigen; spricht; sprechen; schreibt; schreiben; schreibe; geschrieben; liest; lesen; arbeitet; arbeiten; arbeite; fährt; fahren; fahre; gefahren; bringt; bringen; gebracht; kauft; kaufen; gekauft; beginnt; beginnen; begonnen; wartet; warten; warte; hört; hören; hilft; helfen; treffen; trifft; freue; freut; freuen; danke; bitte; bitten; schicke; schickt; schicken; geschickt; sende; senden; gesendet; gute; guten; guter; gutes; schlecht; neue; neuen; neuer; neues; alte; alten; alter; altes; groß; große; großen; großer; großes; klein; kleine; kleinen; kleiner; kleines; lang; lange; langen; kurz; kurze; kurzen; hoch; hohe; hohen; schnell; schnelle; langsam; langsame; schön; schöne; schönen; wichtig; wichtige; wichtigen; richtig; richtige; falsch; falsche; erste; ersten; erster; erstes; zweite; zweiten; dritte; dritten; letzte; letzten; letzter; letztes; nächste; nächsten; nächster; nächstes; andere; anderen; anderer; anderes; eigene; eigenen; ganze; ganzen; halb; halbe; verschiedene; möglich; nötig; klar; fertig; bereit; einzelne; weitere; weiteren; bekannt; besonders; besondere; eins; zwei; drei; vier; fünf; sechs; sieben; acht; neun; zehn; zwölf; zwanzig; hundert; tausend; nein
+
+# ---- Zeiten --------------------------------------------------------------------------------------------------------------
+
+# Uhrzeiten, die als solche zu erkennen sind: "9 Uhr", "9:30", "9 Uhr 30", "halb drei", "Viertel nach neun", "zehn vor acht", "fünf nach halb vier".
+@clock: {n} = {n} uhr
+@clock: {n}:{nn} = {n} uhr (und/) {nn} (minuten/)
+@clock: midnight = mitternacht
+@clock: 1:05 = (fünf/5) (minuten/) nach (eins/ein uhr/1)
+@clock: 1:10 = (zehn/10) (minuten/) nach (eins/ein uhr/1)
+@clock: 1:15 = viertel nach (eins/ein uhr/1); viertel (zwei/2)
+@clock: 1:20 = (zwanzig/20) (minuten/) nach (eins/ein uhr/1)
+@clock: 1:25 = (fünf/5) vor halb (zwei/2)
+@clock: 1:30 = halb (zwei/2)
+@clock: 1:35 = (fünf/5) nach halb (zwei/2)
+@clock: 1:40 = (zwanzig/20) (minuten/) vor (zwei/2)
+@clock: 1:45 = viertel vor (zwei/2); (dreiviertel/drei viertel) (zwei/2)
+@clock: 1:50 = (zehn/10) (minuten/) vor (zwei/2)
+@clock: 1:55 = (fünf/5) (minuten/) vor (zwei/2)
+@clock: 2:05 = (fünf/5) (minuten/) nach (zwei/2)
+@clock: 2:10 = (zehn/10) (minuten/) nach (zwei/2)
+@clock: 2:15 = viertel nach (zwei/2); viertel (drei/3)
+@clock: 2:20 = (zwanzig/20) (minuten/) nach (zwei/2)
+@clock: 2:25 = (fünf/5) vor halb (drei/3)
+@clock: 2:30 = halb (drei/3)
+@clock: 2:35 = (fünf/5) nach halb (drei/3)
+@clock: 2:40 = (zwanzig/20) (minuten/) vor (drei/3)
+@clock: 2:45 = viertel vor (drei/3); (dreiviertel/drei viertel) (drei/3)
+@clock: 2:50 = (zehn/10) (minuten/) vor (drei/3)
+@clock: 2:55 = (fünf/5) (minuten/) vor (drei/3)
+@clock: 3:05 = (fünf/5) (minuten/) nach (drei/3)
+@clock: 3:10 = (zehn/10) (minuten/) nach (drei/3)
+@clock: 3:15 = viertel nach (drei/3); viertel (vier/4)
+@clock: 3:20 = (zwanzig/20) (minuten/) nach (drei/3)
+@clock: 3:25 = (fünf/5) vor halb (vier/4)
+@clock: 3:30 = halb (vier/4)
+@clock: 3:35 = (fünf/5) nach halb (vier/4)
+@clock: 3:40 = (zwanzig/20) (minuten/) vor (vier/4)
+@clock: 3:45 = viertel vor (vier/4); (dreiviertel/drei viertel) (vier/4)
+@clock: 3:50 = (zehn/10) (minuten/) vor (vier/4)
+@clock: 3:55 = (fünf/5) (minuten/) vor (vier/4)
+@clock: 4:05 = (fünf/5) (minuten/) nach (vier/4)
+@clock: 4:10 = (zehn/10) (minuten/) nach (vier/4)
+@clock: 4:15 = viertel nach (vier/4); viertel (fünf/5)
+@clock: 4:20 = (zwanzig/20) (minuten/) nach (vier/4)
+@clock: 4:25 = (fünf/5) vor halb (fünf/5)
+@clock: 4:30 = halb (fünf/5)
+@clock: 4:35 = (fünf/5) nach halb (fünf/5)
+@clock: 4:40 = (zwanzig/20) (minuten/) vor (fünf/5)
+@clock: 4:45 = viertel vor (fünf/5); (dreiviertel/drei viertel) (fünf/5)
+@clock: 4:50 = (zehn/10) (minuten/) vor (fünf/5)
+@clock: 4:55 = (fünf/5) (minuten/) vor (fünf/5)
+@clock: 5:05 = (fünf/5) (minuten/) nach (fünf/5)
+@clock: 5:10 = (zehn/10) (minuten/) nach (fünf/5)
+@clock: 5:15 = viertel nach (fünf/5); viertel (sechs/6)
+@clock: 5:20 = (zwanzig/20) (minuten/) nach (fünf/5)
+@clock: 5:25 = (fünf/5) vor halb (sechs/6)
+@clock: 5:30 = halb (sechs/6)
+@clock: 5:35 = (fünf/5) nach halb (sechs/6)
+@clock: 5:40 = (zwanzig/20) (minuten/) vor (sechs/6)
+@clock: 5:45 = viertel vor (sechs/6); (dreiviertel/drei viertel) (sechs/6)
+@clock: 5:50 = (zehn/10) (minuten/) vor (sechs/6)
+@clock: 5:55 = (fünf/5) (minuten/) vor (sechs/6)
+@clock: 6:05 = (fünf/5) (minuten/) nach (sechs/6)
+@clock: 6:10 = (zehn/10) (minuten/) nach (sechs/6)
+@clock: 6:15 = viertel nach (sechs/6); viertel (sieben/7)
+@clock: 6:20 = (zwanzig/20) (minuten/) nach (sechs/6)
+@clock: 6:25 = (fünf/5) vor halb (sieben/7)
+@clock: 6:30 = halb (sieben/7)
+@clock: 6:35 = (fünf/5) nach halb (sieben/7)
+@clock: 6:40 = (zwanzig/20) (minuten/) vor (sieben/7)
+@clock: 6:45 = viertel vor (sieben/7); (dreiviertel/drei viertel) (sieben/7)
+@clock: 6:50 = (zehn/10) (minuten/) vor (sieben/7)
+@clock: 6:55 = (fünf/5) (minuten/) vor (sieben/7)
+@clock: 7:05 = (fünf/5) (minuten/) nach (sieben/7)
+@clock: 7:10 = (zehn/10) (minuten/) nach (sieben/7)
+@clock: 7:15 = viertel nach (sieben/7); viertel (acht/8)
+@clock: 7:20 = (zwanzig/20) (minuten/) nach (sieben/7)
+@clock: 7:25 = (fünf/5) vor halb (acht/8)
+@clock: 7:30 = halb (acht/8)
+@clock: 7:35 = (fünf/5) nach halb (acht/8)
+@clock: 7:40 = (zwanzig/20) (minuten/) vor (acht/8)
+@clock: 7:45 = viertel vor (acht/8); (dreiviertel/drei viertel) (acht/8)
+@clock: 7:50 = (zehn/10) (minuten/) vor (acht/8)
+@clock: 7:55 = (fünf/5) (minuten/) vor (acht/8)
+@clock: 8:05 = (fünf/5) (minuten/) nach (acht/8)
+@clock: 8:10 = (zehn/10) (minuten/) nach (acht/8)
+@clock: 8:15 = viertel nach (acht/8); viertel (neun/9)
+@clock: 8:20 = (zwanzig/20) (minuten/) nach (acht/8)
+@clock: 8:25 = (fünf/5) vor halb (neun/9)
+@clock: 8:30 = halb (neun/9)
+@clock: 8:35 = (fünf/5) nach halb (neun/9)
+@clock: 8:40 = (zwanzig/20) (minuten/) vor (neun/9)
+@clock: 8:45 = viertel vor (neun/9); (dreiviertel/drei viertel) (neun/9)
+@clock: 8:50 = (zehn/10) (minuten/) vor (neun/9)
+@clock: 8:55 = (fünf/5) (minuten/) vor (neun/9)
+@clock: 9:05 = (fünf/5) (minuten/) nach (neun/9)
+@clock: 9:10 = (zehn/10) (minuten/) nach (neun/9)
+@clock: 9:15 = viertel nach (neun/9); viertel (zehn/10)
+@clock: 9:20 = (zwanzig/20) (minuten/) nach (neun/9)
+@clock: 9:25 = (fünf/5) vor halb (zehn/10)
+@clock: 9:30 = halb (zehn/10)
+@clock: 9:35 = (fünf/5) nach halb (zehn/10)
+@clock: 9:40 = (zwanzig/20) (minuten/) vor (zehn/10)
+@clock: 9:45 = viertel vor (zehn/10); (dreiviertel/drei viertel) (zehn/10)
+@clock: 9:50 = (zehn/10) (minuten/) vor (zehn/10)
+@clock: 9:55 = (fünf/5) (minuten/) vor (zehn/10)
+@clock: 10:05 = (fünf/5) (minuten/) nach (zehn/10)
+@clock: 10:10 = (zehn/10) (minuten/) nach (zehn/10)
+@clock: 10:15 = viertel nach (zehn/10); viertel (elf/11)
+@clock: 10:20 = (zwanzig/20) (minuten/) nach (zehn/10)
+@clock: 10:25 = (fünf/5) vor halb (elf/11)
+@clock: 10:30 = halb (elf/11)
+@clock: 10:35 = (fünf/5) nach halb (elf/11)
+@clock: 10:40 = (zwanzig/20) (minuten/) vor (elf/11)
+@clock: 10:45 = viertel vor (elf/11); (dreiviertel/drei viertel) (elf/11)
+@clock: 10:50 = (zehn/10) (minuten/) vor (elf/11)
+@clock: 10:55 = (fünf/5) (minuten/) vor (elf/11)
+@clock: 11:05 = (fünf/5) (minuten/) nach (elf/11)
+@clock: 11:10 = (zehn/10) (minuten/) nach (elf/11)
+@clock: 11:15 = viertel nach (elf/11); viertel (zwölf/12)
+@clock: 11:20 = (zwanzig/20) (minuten/) nach (elf/11)
+@clock: 11:25 = (fünf/5) vor halb (zwölf/12)
+@clock: 11:30 = halb (zwölf/12)
+@clock: 11:35 = (fünf/5) nach halb (zwölf/12)
+@clock: 11:40 = (zwanzig/20) (minuten/) vor (zwölf/12)
+@clock: 11:45 = viertel vor (zwölf/12); (dreiviertel/drei viertel) (zwölf/12)
+@clock: 11:50 = (zehn/10) (minuten/) vor (zwölf/12)
+@clock: 11:55 = (fünf/5) (minuten/) vor (zwölf/12)
+@clock: 12:05 = (fünf/5) (minuten/) nach (zwölf/12)
+@clock: 12:10 = (zehn/10) (minuten/) nach (zwölf/12)
+@clock: 12:15 = viertel nach (zwölf/12); viertel (eins/ein uhr/1)
+@clock: 12:20 = (zwanzig/20) (minuten/) nach (zwölf/12)
+@clock: 12:25 = (fünf/5) vor halb (eins/ein uhr/1)
+@clock: 12:30 = halb (eins/ein uhr/1)
+@clock: 12:35 = (fünf/5) nach halb (eins/ein uhr/1)
+@clock: 12:40 = (zwanzig/20) (minuten/) vor (eins/ein uhr/1)
+@clock: 12:45 = viertel vor (eins/ein uhr/1); (dreiviertel/drei viertel) (eins/ein uhr/1)
+@clock: 12:50 = (zehn/10) (minuten/) vor (eins/ein uhr/1)
+@clock: 12:55 = (fünf/5) (minuten/) vor (eins/ein uhr/1)
+
+# Tage, mit und ohne Tageszeit.
+@date: today = heute
+@date: tomorrow = morgen
+@date: the day after tomorrow = übermorgen; über morgen
+@date: tomorrow morning = morgen (früh/vormittag/in der früh/am morgen)
+@date: tomorrow noon = morgen (mittag/am mittag)
+@date: tomorrow afternoon = morgen (nachmittag/am nachmittag)
+@date: tomorrow evening = morgen (abend/am abend)
+@date: tomorrow night = morgen nacht
+@date: this morning = heute (früh/morgen/vormittag)
+@date: today noon = heute mittag
+@date: this afternoon = heute nachmittag
+@date: this evening = heute abend
+@date: tonight = heute nacht
+@date: on monday = (am/diesen/kommenden/nächsten/am nächsten/am kommenden/) (montag)
+@date: on monday morning = (am/diesen/kommenden/nächsten/) montag(morgen/früh/vormittag); (am/diesen/kommenden/nächsten/) montag (morgen/früh/vormittag)
+@date: on monday afternoon = (am/diesen/kommenden/nächsten/) montag(nachmittag); (am/diesen/kommenden/nächsten/) montag (nachmittag)
+@date: on monday evening = (am/diesen/kommenden/nächsten/) montag(abend); (am/diesen/kommenden/nächsten/) montag (abend)
+@date: on tuesday = (am/diesen/kommenden/nächsten/am nächsten/am kommenden/) (dienstag)
+@date: on tuesday morning = (am/diesen/kommenden/nächsten/) dienstag(morgen/früh/vormittag); (am/diesen/kommenden/nächsten/) dienstag (morgen/früh/vormittag)
+@date: on tuesday afternoon = (am/diesen/kommenden/nächsten/) dienstag(nachmittag); (am/diesen/kommenden/nächsten/) dienstag (nachmittag)
+@date: on tuesday evening = (am/diesen/kommenden/nächsten/) dienstag(abend); (am/diesen/kommenden/nächsten/) dienstag (abend)
+@date: on wednesday = (am/diesen/kommenden/nächsten/am nächsten/am kommenden/) (mittwoch)
+@date: on wednesday morning = (am/diesen/kommenden/nächsten/) mittwoch(morgen/früh/vormittag); (am/diesen/kommenden/nächsten/) mittwoch (morgen/früh/vormittag)
+@date: on wednesday afternoon = (am/diesen/kommenden/nächsten/) mittwoch(nachmittag); (am/diesen/kommenden/nächsten/) mittwoch (nachmittag)
+@date: on wednesday evening = (am/diesen/kommenden/nächsten/) mittwoch(abend); (am/diesen/kommenden/nächsten/) mittwoch (abend)
+@date: on thursday = (am/diesen/kommenden/nächsten/am nächsten/am kommenden/) (donnerstag)
+@date: on thursday morning = (am/diesen/kommenden/nächsten/) donnerstag(morgen/früh/vormittag); (am/diesen/kommenden/nächsten/) donnerstag (morgen/früh/vormittag)
+@date: on thursday afternoon = (am/diesen/kommenden/nächsten/) donnerstag(nachmittag); (am/diesen/kommenden/nächsten/) donnerstag (nachmittag)
+@date: on thursday evening = (am/diesen/kommenden/nächsten/) donnerstag(abend); (am/diesen/kommenden/nächsten/) donnerstag (abend)
+@date: on friday = (am/diesen/kommenden/nächsten/am nächsten/am kommenden/) (freitag)
+@date: on friday morning = (am/diesen/kommenden/nächsten/) freitag(morgen/früh/vormittag); (am/diesen/kommenden/nächsten/) freitag (morgen/früh/vormittag)
+@date: on friday afternoon = (am/diesen/kommenden/nächsten/) freitag(nachmittag); (am/diesen/kommenden/nächsten/) freitag (nachmittag)
+@date: on friday evening = (am/diesen/kommenden/nächsten/) freitag(abend); (am/diesen/kommenden/nächsten/) freitag (abend)
+@date: on saturday = (am/diesen/kommenden/nächsten/am nächsten/am kommenden/) (samstag/sonnabend)
+@date: on saturday morning = (am/diesen/kommenden/nächsten/) samstag(morgen/früh/vormittag); (am/diesen/kommenden/nächsten/) samstag (morgen/früh/vormittag); (am/diesen/kommenden/nächsten/) sonnabend(morgen/früh/vormittag); (am/diesen/kommenden/nächsten/) sonnabend (morgen/früh/vormittag)
+@date: on saturday afternoon = (am/diesen/kommenden/nächsten/) samstag(nachmittag); (am/diesen/kommenden/nächsten/) samstag (nachmittag); (am/diesen/kommenden/nächsten/) sonnabend(nachmittag); (am/diesen/kommenden/nächsten/) sonnabend (nachmittag)
+@date: on saturday evening = (am/diesen/kommenden/nächsten/) samstag(abend); (am/diesen/kommenden/nächsten/) samstag (abend); (am/diesen/kommenden/nächsten/) sonnabend(abend); (am/diesen/kommenden/nächsten/) sonnabend (abend)
+@date: on sunday = (am/diesen/kommenden/nächsten/am nächsten/am kommenden/) (sonntag)
+@date: on sunday morning = (am/diesen/kommenden/nächsten/) sonntag(morgen/früh/vormittag); (am/diesen/kommenden/nächsten/) sonntag (morgen/früh/vormittag)
+@date: on sunday afternoon = (am/diesen/kommenden/nächsten/) sonntag(nachmittag); (am/diesen/kommenden/nächsten/) sonntag (nachmittag)
+@date: on sunday evening = (am/diesen/kommenden/nächsten/) sonntag(abend); (am/diesen/kommenden/nächsten/) sonntag (abend)
+@date: {n} january = am {n} (januar/jänner)
+@date: {n} february = am {n} (februar)
+@date: {n} march = am {n} (märz)
+@date: {n} april = am {n} (april)
+@date: {n} may = am {n} (mai)
+@date: {n} june = am {n} (juni)
+@date: {n} july = am {n} (juli)
+@date: {n} august = am {n} (august)
+@date: {n} september = am {n} (september)
+@date: {n} october = am {n} (oktober)
+@date: {n} november = am {n} (november)
+@date: {n} december = am {n} (dezember)
+
+# Was sich wiederholt.
+@often: every day = jeden tag; täglich; tag für tag
+@often: every morning = jeden (morgen/vormittag); morgens; jeden tag morgens
+@often: every noon = jeden mittag; mittags
+@often: every afternoon = jeden nachmittag; nachmittags
+@often: every evening = jeden abend; abends
+@often: every night = jede nacht; nachts
+@often: every weekday = werktags; an werktagen; jeden werktag; unter der woche; an jedem werktag; wochentags; montags bis freitags; montag bis freitag; von montag bis freitag
+@often: on weekends = am wochenende immer; jedes wochenende; an wochenenden; immer am wochenende
+@often: every monday = jeden (montag); montags
+@often: every tuesday = jeden (dienstag); dienstags
+@often: every wednesday = jeden (mittwoch); mittwochs
+@often: every thursday = jeden (donnerstag); donnerstags
+@often: every friday = jeden (freitag); freitags
+@often: every saturday = jeden (samstag/sonnabend); samstags; sonnabends
+@often: every sunday = jeden (sonntag); sonntags
+
+# Hinter "um" und vor "morgens" reicht die Zahl allein.
+@hour: {clock} = {clock}
+@hour: {n} = {n}
+
+# Wann. In {zeit} steht nur, was nichts anderes sein kann: "Kauf drei Eier" ist nicht "um drei", und "Kapitel 3" auch nicht. {when} nimmt auch die Zahl allein, für "Wecker 7" und
+# für die Antwort auf "Wann?".
+@when: {zeit} = {zeit}
+@when: at {n} = {n}
+@when: {date} at {n} = {date} {n}
+@when: {often} at {n} = {often} {n}
+@zeit: at {hour} = (um/gegen/so um/ab/so gegen/punkt/um punkt) {hour}
+@zeit: at {clock} = {clock}
+@zeit: at noon = mittags; am mittag; zu mittag; um 12 uhr mittags
+@zeit: at midnight = um mitternacht; zu mitternacht
+@zeit: at {hour} in the morning = (um/gegen/) {hour} (morgens/früh/in der früh/vormittags/am morgen/am vormittag)
+@zeit: at {hour} in the afternoon = (um/gegen/) {hour} (nachmittags/mittags/am nachmittag)
+@zeit: at {hour} in the evening = (um/gegen/) {hour} (abends/am abend)
+@zeit: at {hour} at night = (um/gegen/) {hour} (nachts/in der nacht)
+@zeit: {date} = {date}
+@zeit: {date} at {hour} = {date} (um/gegen/so um/so gegen/ab) {hour}; (um/gegen) {hour} {date}
+@zeit: {date} at {clock} = {date} {clock}; {clock} {date}
+@zeit: {date} at noon = {date} (mittags/am mittag/zu mittag)
+@zeit: {date} at midnight = {date} um mitternacht
+@zeit: {date} at {hour} in the morning = {date} (um/gegen/) {hour} (morgens/früh/in der früh/vormittags/am morgen/am vormittag)
+@zeit: {date} at {hour} in the afternoon = {date} (um/gegen/) {hour} (nachmittags/mittags/am nachmittag)
+@zeit: {date} at {hour} in the evening = {date} (um/gegen/) {hour} (abends/am abend)
+@zeit: {date} at {hour} at night = {date} (um/gegen/) {hour} (nachts/in der nacht)
+@zeit: {often} = {often}
+@zeit: {often} at {hour} = {often} (um/gegen) {hour}; um {hour} {often}
+@zeit: {often} at {clock} = {often} {clock}; {clock} {often}
+@zeit: in {n} seconds = in {n} (sekunde/sekunden)
+@zeit: in {n} minutes = in {n} (minute/minuten/min); {n} minuten später; nach {n} minuten
+@zeit: in {n} hours = in {n} (stunde/stunden/std); {n} stunden später
+@zeit: in {n} days = in {n} (tag/tagen)
+@zeit: in {n} weeks = in {n} (woche/wochen)
+@zeit: in 7 days = heute in einer woche
+@zeit: in 30 minutes = in (einer/ner/'ner) halben stunde; in einer halben; in 'ner halben stunde
+@zeit: in 15 minutes = in einer viertelstunde; in einer viertel stunde; in ner viertelstunde
+@zeit: in 45 minutes = in einer dreiviertelstunde; in einer dreiviertel stunde; in ner dreiviertelstunde
+@zeit: in 90 minutes = in (anderthalb/eineinhalb/einundeinhalb) stunden
+@zeit: in 150 minutes = in (zweieinhalb/zwei einhalb) stunden
+@zeit: in 210 minutes = in (dreieinhalb/drei einhalb) stunden
+@zeit: in 270 minutes = in (viereinhalb/vier einhalb) stunden
+@zeit: in {n} hours and {n2} minutes = in {n} (stunde/stunden) (und/) {n2} (minute/minuten)
+@zeit: in {n} minutes and {n2} seconds = in {n} (minute/minuten) (und/) {n2} (sekunde/sekunden)
+@zeit: in 5 minutes = in ein paar minuten
+@zeit: tomorrow at {hour} = in einem tag (um/gegen) {hour}
+@zeit: the day after tomorrow at {hour} = in (zwei/2) tagen (um/gegen) {hour}
+@zeit: every {n} minutes = alle {n} minuten; immer nach {n} minuten
+@zeit: every {n} hours = alle {n} stunden
+@zeit: every {n} days = alle {n} tage
+@zeit: every 2 days = jeden zweiten tag
+@zeit: every hour = jede stunde; stündlich; einmal (pro/in der) stunde; zu jeder vollen stunde; immer zur vollen stunde
+@zeit: every 30 minutes = jede halbe stunde; alle halbe stunde; alle halben stunden; halbstündlich
+@zeit: every 15 minutes = jede viertelstunde; alle viertelstunde
+@zeit: every minute = jede minute
+
+# Wie lange etwas dauert.
+@long: {n} seconds = {n} (sekunde/sekunden)
+@long: {n} minutes = {n} (minute/minuten/min)
+@long: {n} hours = {n} (stunde/stunden)
+@long: {n} hours and {n2} minutes = {n} (stunde/stunden) (und/) {n2} (minute/minuten)
+@long: {n} minutes and {n2} seconds = {n} (minute/minuten) (und/) {n2} (sekunde/sekunden)
+@long: 30 minutes = (eine/ne/) halbe stunde; (einer/) halben stunde
+@long: 15 minutes = (eine/ne/) viertelstunde; (einer/) viertelstunde
+@long: 45 minutes = (eine/ne/) dreiviertelstunde; (einer/) dreiviertelstunde
+@long: 90 minutes = (anderthalb/eineinhalb) stunden
+@long: 150 minutes = zweieinhalb stunden
+@long: 210 minutes = dreieinhalb stunden
+
+# Von wann eine Datei ist.
+@day: yesterday = gestern; von gestern; vom gestrigen tag
+@day: today = heute; von heute
+@day: this week = diese woche; von dieser woche; aus dieser woche; in dieser woche
+@day: last week = letzte woche; von letzter woche; vorige woche; aus der letzten woche; in der letzten woche; von der letzten woche
+
+# ---- Rechnen ----------------------------------------------------------------------------------------------------------------
+
+what is {n} percent of {n2} = (was sind/wie viel sind/wieviel sind/was ist/) {n} prozent von {n2}; wie viel (ist/ergibt) {n} prozent von {n2}
+square root of {n} = (was ist/) (die/) (wurzel/quadratwurzel) (aus/von) {n}; wurzel {n}
+@op: + = plus; und; addiert mit
+@op: - = minus; weniger
+@op: * = mal; x; multipliziert mit
+@op: / = geteilt durch; durch; dividiert durch
+what is {sum} = (was ist/was sind/was macht/was ergibt/wie viel ist/wie viel sind/wieviel ist/wieviel sind/wie viel macht/wie viel ergibt) {sum}; (rechne/berechne/rechne mal) (mir/) {sum} (aus/); {sum} (ausrechnen/gleich)
+{sum} = {sum}
+
+# ---- Etwas später tun ----------------------------------------------------------------------------------------------------
+
+# "Mach um 9 Chrome auf", "in 10 Minuten Spotify schließen". Hinter der Zeit steht der Befehl auf Deutsch, denn so wird er gemerkt und gezeigt. Diese Zeilen
+# müssen vor denen für "öffne" und "schließ" stehen, sonst gehört die Zeit zum Namen des Programms.
+{zeit} öffne {app} = {zeit} (den/die/das/) {app} (öffnen/starten/aufmachen); (öffne/öffnen/starte/start) (den/die/das/) {app} {zeit}; (mach/mache) (den/die/das/) {app} {zeit} auf; (öffne/öffnen/starte/start) {zeit} (den/die/das/) {app}; (mach/mache) {zeit} (den/die/das/) {app} auf
+{zeit} schließ {app} = {zeit} (den/die/das/) {app} (schließen/beenden/zumachen); (schließ/schließe/beende) (den/die/das/) {app} {zeit}; (mach/mache) (den/die/das/) {app} {zeit} zu; (schließ/schließe/beende) {zeit} (den/die/das/) {app}; (mach/mache) {zeit} (den/die/das/) {app} zu
+{zeit} lauter = (mach/mache/dreh/stell) (es/das/die musik/den ton/) {zeit} (es/) lauter; {zeit} lauter (machen/stellen/)
+{zeit} leiser = (mach/mache/dreh/stell) (es/das/die musik/den ton/) {zeit} (es/) leiser; {zeit} leiser (machen/stellen/)
+{zeit} Lautstärke auf {n} Prozent = (stell/stelle/setz/mach/mache) {zeit} (die/) lautstärke auf {n} (prozent/); (stell/stelle/setz/mach/mache) (die/) lautstärke {zeit} auf {n} (prozent/)
+{zeit} Ton aus = (mach/mache/schalt/schalte/stell) {zeit} (den ton/ton) (aus/ab); (mach/mache/schalt/schalte/stell) den ton {zeit} (aus/ab); (schalt/schalte) {zeit} (alles/den computer/) stumm
+{zeit} Musik anhalten = (stopp/stoppe/pausier/pausiere) {zeit} (die/) musik; (halt/halte/mach/mache) {zeit} (die/) musik (an/aus); (halt/halte/mach/mache) die musik {zeit} (an/aus); (stopp/stoppe/pausiere) die musik {zeit}
+{zeit} Computer sperren = (sperr/sperre) {zeit} (den/meinen/) (computer/pc/rechner/laptop); (sperr/sperre) (den/meinen/) (computer/pc/rechner/laptop) {zeit}
+{zeit} Bildschirm ausschalten = (mach/mache/schalt/schalte) {zeit} (den/) (bildschirm/monitor) aus; (mach/mache/schalt/schalte) den (bildschirm/monitor) {zeit} aus
+{zeit} Computer in den Energiesparmodus = (schick/schicke/versetz/versetze/leg) {zeit} {pc} schlafen; (schick/schicke/versetz/versetze/leg/bring) {zeit} {pc} in den {ruhe}; (schick/schicke/versetz/versetze/leg) {pc} {zeit} schlafen; (schick/schicke/versetz/versetze/bring) {pc} {zeit} in den {ruhe}
+{zeit} {does} = {zeit} {does}
+{does} {zeit} = {does} {zeit}
+
+# ---- Dateien ---------------------------------------------------------------------------------------------------------------------------
+
+@kind: pdf = pdf; pdf datei; pdf dokument
+@kind: word = word datei; word dokument; worddatei; worddokument
+@kind: excel = excel datei; excel tabelle; exceldatei; exceltabelle; excel liste
+@kind: powerpoint = powerpoint datei; powerpoint; powerpointdatei
+@kind: presentation = präsentation; powerpoint präsentation
+@kind: spreadsheet = tabelle; kalkulationstabelle
+@kind: zip = zip datei; zip; zip archiv; zipdatei; archiv
+@kind: picture = bild; bilder; bilddatei; grafik
+@kind: photo = foto; fotos; aufnahme
+@kind: video = video; videos; film; videodatei; clip
+@kind: mp3 = mp3; mp3 datei; musikdatei; audiodatei
+@kind: file = datei; dateien
+@kind: document = dokument; dokumente; unterlagen
+@nth: first = (erste/ersten/erstes/1.); nummer eins; eins
+@nth: second = (zweite/zweiten/zweites/2.); nummer zwei
+@nth: third = (dritte/dritten/drittes/3.); nummer drei
+@nth: fourth = (vierte/vierten/viertes/4.); nummer vier
+@nth: fifth = (fünfte/fünften/fünftes/5.); nummer fünf
+@nth: sixth = (sechste/sechsten/sechstes/6.); nummer sechs
+@nth: seventh = (siebte/siebten/siebtes/siebente/7.); nummer sieben
+@nth: eighth = (achte/achten/achtes/8.); nummer acht
+@nth: ninth = (neunte/neunten/neuntes/9.); nummer neun
+@nth: last = (letzte/letzten/letztes)
+@neu: latest = letzte; letzten; letztes; neueste; neuesten; neuestes; neuste; neusten; jüngste; aktuellste
+@artikel: the = die; das; den; meine; mein; meinen; mir die; mir das; mir den
+@geladen: downloaded = heruntergeladen; runtergeladen; geladen; gedownloadet; herunter geladen; runter geladen
+open the {kind} i downloaded {day} = (öffne/öffnen/zeig/zeige) {artikel} {kind} (die/das/den) ich {day} {geladen} habe (öffnen/); (öffne/öffnen/zeig/zeige) {artikel} {day} (heruntergeladene/runtergeladene/heruntergeladenen) {kind}; (mach/mache) {artikel} {kind} auf (die/das/den) ich {day} {geladen} habe; (mach/mache) {artikel} {kind} (die/das/den) ich {day} {geladen} habe auf; {artikel} {kind} (die/das/den) ich {day} {geladen} habe öffnen
+open what i downloaded {day} = (öffne/zeig) was ich {day} {geladen} habe; (mach/mache) auf was ich {day} {geladen} habe
+open the last {kind} i downloaded = (öffne/öffnen/zeig/zeige) (mir/) (die/das/den) {neu} (heruntergeladene/runtergeladene/heruntergeladenen/runtergeladenen) {kind}; (öffne/öffnen/zeig/zeige) (mir/) (die/das/den) {neu} {kind} (die/das/den) ich (heruntergeladen/runtergeladen/geladen) habe; (öffne/öffnen/zeig) (die/das/den) (heruntergeladene/runtergeladene/zuletzt heruntergeladene/zuletzt runtergeladene) {kind}; (mach/mache) (die/das/den) {neu} (heruntergeladene/runtergeladene) {kind} auf
+open the last download = (öffne/öffnen/zeig/zeige) (mir/) (den/meinen/) {neu} download; (mach/mache) (den/meinen) {neu} download auf; (den/) {neu} download öffnen; öffne was ich zuletzt (heruntergeladen/runtergeladen) habe
+open the latest {kind} = (öffne/öffnen/zeig/zeige) (mir/) (die/das/den/mein/meine) {neu} {kind}; (mach/mache) (die/das/den) {neu} {kind} auf; (die/das/den/) {neu} {kind} (öffnen/aufmachen)
+open the {kind} from {day} = (öffne/öffnen/zeig/zeige) (mir/) (die/das/den/meine/mein) {kind} {day}; (mach/mache) (die/das/den) {kind} {day} auf; (die/das/den/) {kind} {day} (öffnen/aufmachen)
+open the {kind} called {x} = (öffne/öffnen/zeig/zeige) (mir/) (die/das/den) {kind} (namens/mit dem namen/mit namen/die/das/der) {x} (heißt/); (öffne/öffnen/zeig/zeige) (mir/) (die/das/den) {kind} {x}; (mach/mache) (die/das/den) {kind} (namens/mit dem namen/) {x} auf; (die/das/den/) {kind} (namens/mit dem namen/) {x} (öffnen/aufmachen)
+find the {kind} called {x} = (such/suche/find/finde) (mir/) (die/das/den/nach der/nach dem/nach einer/nach einem) {kind} (namens/mit dem namen/mit namen/) {x}; (die/das/den/) {kind} {x} (suchen/finden)
+where is the {kind} called {x} = wo ist (die/das/der/meine/mein) {kind} (namens/mit dem namen/mit namen/) {x}; wo (finde ich/find ich/liegt/habe ich) (die/das/der/meine/mein) {kind} (namens/mit dem namen/) {x}; wo liegt {kind} {x}
+where is the {kind} i downloaded {day} = wo ist (die/das/der) {kind} (die/das/den) ich {day} (heruntergeladen/runtergeladen/geladen) habe
+open the last screenshot = (öffne/öffnen/zeig/zeige) (mir/) (den/das/meinen/mein) {neu} (screenshot/bildschirmfoto); (mach/mache) (den/das) {neu} (screenshot/bildschirmfoto) auf; (den/) {neu} (screenshot/bildschirmfoto) (öffnen/zeigen/anzeigen)
+open the screenshot from {day} = (öffne/öffnen/zeig/zeige) (mir/) (den/das/die/meine/meinen) (screenshot/screenshots/bildschirmfoto) (von/) {day}; (mach/mache) (den/das) (screenshot/bildschirmfoto) {day} auf; (den/) (screenshot/bildschirmfoto) {day} (öffnen/zeigen)
+open the {nth} one = (öffne/öffnen/zeig/zeige/nimm) (mir/) (die/das/den/) {nth} (datei/davon/); (mach/mache) (die/das/den) {nth} auf; (die/das/den) {nth} (öffnen/bitte/)
+open it = (öffne/öffnen/zeig/zeige) (sie/es/das/ihn/die datei); (mach/mache) (sie/es/das/ihn) auf; öffnen; (sie/es/das/ihn) öffnen
+
+# ---- Programme, Fenster, Seiten -------------------------------------------------------------------------------------------
+
+# Programme, die auf Deutsch anders heißen. Alle anderen Namen gehen so weiter, wie sie gesagt wurden.
+@prog: chrome = chrom; crome; krome; krom; google chrom; google crome
+@prog: calculator = taschenrechner; rechner
+@prog: notepad = editor; texteditor; notizblock; windows editor; notepad
+@prog: file explorer = explorer; datei explorer; dateiexplorer; windows explorer; dateimanager
+@prog: settings = einstellungen; windows einstellungen; systemeinstellungen; pc einstellungen; computereinstellungen
+@prog: calendar = kalender
+@prog: camera = kamera
+@prog: photos = fotos; fotos app; windows fotos
+@prog: task manager = task manager; taskmanager
+@prog: control panel = systemsteuerung
+@prog: sticky notes = kurznotizen; haftnotizen
+@prog: sound recorder = audiorekorder; sprachrekorder; diktiergerät
+@prog: media player = medienwiedergabe; medienplayer; windows media player
+@prog: clock = uhr; uhr app; alarm und uhr
+@prog: snipping tool = snipping tool; ausschneidewerkzeug
+@prog: store = store; microsoft store; windows store; app store
+@prog: weather = wetter app
+@prog: this pc = dieser pc; diesen pc; arbeitsplatz; meinen computer; mein computer
+@prog: files = meine dateien; dateien
+@prog: google maps = google maps; google karten; karten; landkarten
+@prog: google translate = google übersetzer; übersetzer; google translate
+@prog: google calendar = google kalender
+@prog: google photos = google fotos
+
+open {prog} = (öffne/öffnen/starte/start/zeig/zeige) (den/die/das/meinen/meine/mein/) {prog}; (mach/mache) (den/die/das/meinen/meine/mein/) {prog} auf; (den/die/das/meinen/meine/mein/) {prog} (öffnen/starten/aufmachen/aufrufen/auf/zeigen/anzeigen); ruf (den/die/das/meinen/meine/mein/) {prog} auf
+open {app} = (öffne/öffnen/starte/start) (den/die/das/meinen/meine/mein/die seite/die website/das programm/die app/) {app}; (mach/mache) (den/die/das/meinen/meine/mein/die seite/das programm/die app/) {app} auf; (den/die/das/meinen/meine/mein/die seite/das programm/die app/) {app} (öffnen/starten/aufmachen/aufrufen); ruf (den/die/das/meinen/meine/mein/die seite/die website/) {app} auf
+open {app} = (öffne/öffnen/starte/start) (den/die/das/meinen/meine/mein/) {app} (browser/app/programm/anwendung); (mach/mache) (den/die/das/) {app} (browser/app/programm) auf; (den/die/das/) {app} (browser/app/programm) (öffnen/starten/aufmachen)
+open whatsapp = (öffne/öffnen/starte/start) whats app; (mach/mache) whats app auf; whats app (öffnen/starten/aufmachen)
+close whatsapp = (schließ/schließe/beende) whats app; (mach/mache) whats app zu; whats app (schließen/beenden/zumachen)
+open {app} in a new tab = (öffne/mach/mache) (den/die/das/) {app} in (einem/einem neuen/nem neuen/neuem) tab (auf/); (den/die/das/) {app} in (einem neuen/neuem) tab (öffnen/aufmachen); (öffne/mach/mache) in einem neuen tab {app} (auf/)
+close {prog} = (schließ/schließe/beende) (den/die/das/meinen/meine/mein/) {prog}; (mach/mache) (den/die/das/meinen/meine/mein/) {prog} zu; (den/die/das/meinen/meine/mein/) {prog} (schließen/beenden/zumachen/zu)
+close {app} = (schließ/schließe/beende) (den/die/das/das programm/die app/) {app}; (mach/mache) (den/die/das/das programm/die app/) {app} zu; (den/die/das/das programm/die app/) {app} (schließen/beenden/zumachen)
+go to {app} = geh (auf/zu/zur/zum/in/nach) (die seite/die website/die webseite/die seite von/der seite/der seite von/) {app}; (auf/zur seite) {app} gehen
+switch to {app} = (zeig/zeige) (mir/) {app}
+switch to {app} = (wechsle/wechsel/wechsele/spring/springe/schalt/schalte) (zu/zum/zur/auf/ins/in den/in die) (fenster/) {app} (um/); hol (den/die/das/) {app} (nach vorn/nach vorne/in den vordergrund/her); bring (den/die/das/) {app} (nach vorn/nach vorne/in den vordergrund); (zu/zum/zur) {app} (wechseln/springen/umschalten); (geh/geh wieder/wechsle/wechsel/) zurück (zu/zum/zur) {app}; (den/die/das/) {app} (nach vorn/nach vorne/in den vordergrund) (holen/bringen/)
+switch to {x} tab = (wechsle/wechsel/geh/spring) (zum/auf den/in den) (tab/reiter) {x}; zum (tab/reiter) {x} (wechseln/gehen); (tab/reiter) {x} öffnen
+minimize {app} = (minimier/minimiere/verklein/verkleiner/verkleinere) (den/die/das/) {app}; (mach/mache) (den/die/das/) {app} klein; (den/die/das/) {app} (minimieren/kleinmachen/klein machen)
+maximize {app} = (maximier/maximiere/vergrößer/vergrößere) (den/die/das/) {app}; (mach/mache) (den/die/das/) {app} (groß/größer); (den/die/das/) {app} (maximieren/großmachen/groß machen)
+restore {app} = stell (den/die/das/) {app} wieder her; (den/die/das/) {app} wiederherstellen
+
+# Das Fenster vorn und alle Fenster.
+@win: the window = es; das; ihn; sie; das hier
+minimize window = (mach/mache) (es/ihn/sie) (ganz/) klein
+maximize window = (mach/mache) (es/ihn/sie) (ganz/) groß
+close window = (schließ/schließe/schließen) (das/dieses/das aktuelle/das offene/) fenster; (mach/mache) (das/dieses/das aktuelle/) fenster zu; (das/dieses/das aktuelle/) fenster (schließen/zumachen/zu); schließ (dieses/das) programm; schließ diese app; (dieses/das) programm (schließen/beenden); beende (dieses/das) programm; diese app (schließen/beenden)
+minimize window = (minimier/minimiere) {win}; (minimier/minimiere) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app); (verklein/verkleiner/verkleinere) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app); (mach/mache) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) klein; {win} minimieren; (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) minimieren; (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (kleinmachen/klein machen/verkleinern); minimieren
+maximize window = (maximier/maximiere) {win}; (maximier/maximiere) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app); (vergrößer/vergrößere) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app); (mach/mache) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (groß/größer); {win} maximieren; (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) maximieren; (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (großmachen/groß machen/vergrößern); maximieren; (bildschirm/den bildschirm) ausfüllen; (mach/mache) (es/das/das fenster) bildschirmfüllend
+restore window = stell (das/dieses) fenster wieder her; (das/dieses/) fenster (wiederherstellen/normal groß/in normaler größe); (mach/mache) (das/dieses) fenster (wieder normal/normal groß/wieder normal groß)
+show the desktop = (zeig/zeige/) (den/meinen/) desktop (zeigen/anzeigen/); geh (zum/auf den) desktop; (zum/auf den) desktop; alle fenster (minimieren/verkleinern/kleinmachen/runter/weg); (minimier/minimiere/verkleinere) alle fenster; alles (minimieren/verkleinern); minimier alles; (mach/mache) alle fenster (klein/runter/weg)
+restore all windows = (hol/bring) alle fenster (zurück/wieder/wieder her); alle fenster (wiederherstellen/zurückholen/wieder zeigen/wieder her/wieder öffnen); (zeig/zeige) alle fenster (wieder/); stell alle fenster wieder her; (hol/bring) (die/meine) fenster (zurück/wieder her)
+put the window to the other screen = (schieb/verschieb/verschiebe/schieb mal/setz/stell/hol/pack/bring/leg) {win} (auf den anderen/auf den nächsten/auf den zweiten/auf meinen anderen/rüber auf den anderen) (bildschirm/monitor); (schieb/verschieb/verschiebe/schieb mal/setz/stell/hol/pack/bring/leg) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (auf den anderen/auf den nächsten/auf den zweiten/auf meinen anderen/rüber auf den anderen) (bildschirm/monitor); {win} auf den (anderen/nächsten/zweiten) (bildschirm/monitor) (schieben/verschieben/); (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) auf den (anderen/nächsten/zweiten) (bildschirm/monitor) (schieben/verschieben/)
+move {app} to the other screen = (schieb/schiebe/verschieb/verschiebe/setz/setze/stell/hol/pack/bring/leg) (den/die/das/) {app} (auf den anderen/auf den nächsten/auf den zweiten/auf meinen anderen/rüber auf den anderen) (bildschirm/monitor); (den/die/das/) {app} auf den (anderen/nächsten/zweiten) (bildschirm/monitor) (schieben/verschieben/)
+snap the window to the left = (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) {win} (nach links/links/ganz links/auf die linke seite/in die linke hälfte/auf die linke hälfte/an den linken rand/links hin); (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (nach links/links/ganz links/auf die linke seite/in die linke hälfte/auf die linke hälfte/an den linken rand/links hin); {win} (nach links/links/ganz links/auf die linke seite/in die linke hälfte/auf die linke hälfte/an den linken rand/links hin) (schieben/setzen/stellen/legen/andocken/anordnen/); (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (nach links/links/ganz links/auf die linke seite/in die linke hälfte/auf die linke hälfte/an den linken rand/links hin) (schieben/setzen/stellen/legen/andocken/anordnen/)
+snap {app} to the left = (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) (den/die/das/) {app} (nach links/links/ganz links/auf die linke seite/in die linke hälfte/auf die linke hälfte/an den linken rand/links hin); (den/die/das/) {app} (nach links/links/ganz links/auf die linke seite/in die linke hälfte/auf die linke hälfte/an den linken rand/links hin) (schieben/setzen/stellen/legen/andocken/anordnen/)
+snap the window to the right = (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) {win} (nach rechts/rechts/ganz rechts/auf die rechte seite/in die rechte hälfte/auf die rechte hälfte/an den rechten rand/rechts hin); (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (nach rechts/rechts/ganz rechts/auf die rechte seite/in die rechte hälfte/auf die rechte hälfte/an den rechten rand/rechts hin); {win} (nach rechts/rechts/ganz rechts/auf die rechte seite/in die rechte hälfte/auf die rechte hälfte/an den rechten rand/rechts hin) (schieben/setzen/stellen/legen/andocken/anordnen/); (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (nach rechts/rechts/ganz rechts/auf die rechte seite/in die rechte hälfte/auf die rechte hälfte/an den rechten rand/rechts hin) (schieben/setzen/stellen/legen/andocken/anordnen/)
+snap {app} to the right = (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) (den/die/das/) {app} (nach rechts/rechts/ganz rechts/auf die rechte seite/in die rechte hälfte/auf die rechte hälfte/an den rechten rand/rechts hin); (den/die/das/) {app} (nach rechts/rechts/ganz rechts/auf die rechte seite/in die rechte hälfte/auf die rechte hälfte/an den rechten rand/rechts hin) (schieben/setzen/stellen/legen/andocken/anordnen/)
+snap the window to the top = (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) {win} (in die obere hälfte/auf die obere hälfte/an den oberen rand/oben hin); (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (in die obere hälfte/auf die obere hälfte/an den oberen rand/oben hin); {win} (in die obere hälfte/auf die obere hälfte/an den oberen rand/oben hin) (schieben/setzen/stellen/legen/andocken/anordnen/); (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (in die obere hälfte/auf die obere hälfte/an den oberen rand/oben hin) (schieben/setzen/stellen/legen/andocken/anordnen/)
+snap {app} to the top = (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) (den/die/das/) {app} (in die obere hälfte/auf die obere hälfte/an den oberen rand/oben hin); (den/die/das/) {app} (in die obere hälfte/auf die obere hälfte/an den oberen rand/oben hin) (schieben/setzen/stellen/legen/andocken/anordnen/)
+snap the window to the bottom = (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) {win} (in die untere hälfte/auf die untere hälfte/an den unteren rand/unten hin); (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (in die untere hälfte/auf die untere hälfte/an den unteren rand/unten hin); {win} (in die untere hälfte/auf die untere hälfte/an den unteren rand/unten hin) (schieben/setzen/stellen/legen/andocken/anordnen/); (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (in die untere hälfte/auf die untere hälfte/an den unteren rand/unten hin) (schieben/setzen/stellen/legen/andocken/anordnen/)
+snap {app} to the bottom = (schieb/schiebe/setz/setze/stell/stelle/pack/packe/leg/lege/mach/mache/dock/docke) (den/die/das/) {app} (in die untere hälfte/auf die untere hälfte/an den unteren rand/unten hin); (den/die/das/) {app} (in die untere hälfte/auf die untere hälfte/an den unteren rand/unten hin) (schieben/setzen/stellen/legen/andocken/anordnen/)
+put {app} side by side = (stell/stelle/setz/setze/leg/lege/zeig/zeige/pack/ordne/mach/mache/schieb/öffne) {app} nebeneinander (an/auf/); {app} nebeneinander (stellen/anordnen/legen/zeigen/anzeigen/setzen/öffnen/)
+keep the window on top = (halt/halte/lass/behalt/behalte) {win} (immer/) (oben/im vordergrund/ganz oben/vorn/vorne); (halt/halte/lass/behalt/behalte) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (immer/) (oben/im vordergrund/ganz oben/vorn/vorne); {win} (immer/) (oben/im vordergrund/vorn) (halten/lassen/behalten/anheften); (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (immer/) (oben/im vordergrund/vorn) (halten/lassen/behalten/anheften); {win} immer im vordergrund; (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) immer im vordergrund; (heft/hefte) {win} oben an; (heft/hefte) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) oben an; {win} oben anheften; (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) oben anheften; immer im vordergrund
+keep {app} on top = (halt/halte/lass/behalt/behalte) (den/die/das/) {app} (immer/) (oben/im vordergrund/ganz oben/vorn/vorne); (den/die/das/) {app} (immer/) (oben/im vordergrund/vorn) (halten/lassen/behalten/anheften); (heft/hefte) (den/die/das/) {app} oben an
+stop keeping the window on top = {win} nicht mehr (immer/) (oben/im vordergrund/vorn) (halten/lassen/); (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) nicht mehr (immer/) (oben/im vordergrund/vorn) (halten/lassen/); (halt/halte/lass) {win} nicht mehr (immer/) (oben/im vordergrund/vorn); (halt/halte/lass) (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) nicht mehr (immer/) (oben/im vordergrund/vorn); nicht mehr (immer/) im vordergrund; {win} oben lösen; (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) oben lösen; lös {win} (oben/wieder); lös (das fenster/dieses fenster/fenster/das programm/dieses programm/die app/diese app) (oben/wieder)
+
+# Tabs und Seiten im Browser.
+new tab = (öffne/mach/mache/) (einen/nen/noch einen/) (neuen/weiteren) tab (auf/öffnen/aufmachen/); neuer tab; (öffne/mach/mache) (einen/nen/noch einen) tab (auf/); noch ein tab
+close tab = (schließ/schließe/) (den/diesen/den aktuellen/den offenen/) tab (schließen/zumachen/zu/); (mach/mache) (den/diesen/den aktuellen/) tab zu
+reopen closed tab = (öffne/hol/mach/mache) (den/) (letzten/geschlossenen/zuletzt geschlossenen/letzten geschlossenen) tab (wieder/zurück/wieder auf/nochmal/noch mal/noch einmal); (den/) (letzten/geschlossenen/zuletzt geschlossenen) tab (wieder öffnen/wiederherstellen/zurückholen/wieder aufmachen); (hol/öffne) den tab (wieder/zurück); tab (wiederherstellen/wieder öffnen/zurückholen)
+next tab = (geh/wechsle/spring/) (zum/) nächsten tab (wechseln/gehen/); nächster tab; einen tab weiter; tab wechseln; wechsle den tab
+previous tab = (geh/wechsle/spring/) (zum/) (vorigen/vorherigen) tab (wechseln/gehen/); (voriger/vorheriger) tab; einen tab zurück; zurück zum (vorigen/vorherigen/letzten) tab
+new window = (öffne/mach/mache/) (ein/) neues fenster (auf/öffnen/aufmachen/)
+refresh = (die/diese/) seite (aktualisieren/neu laden/neuladen); (aktualisier/aktualisiere) (die/diese/) seite; (lad/lade) (die/diese/) seite neu; aktualisieren; neu laden; neuladen; aktualisier das; lad (das/es) neu; refresh
+go back = zurück; geh zurück; (eine/) seite zurück; geh eine seite zurück; (geh/) (zur/auf die) (vorigen/vorherigen/vorige/vorherige) seite (zurück/); zurückgehen
+go forward = vorwärts; geh vorwärts; (eine/) seite vor; geh eine seite vor; (geh/) zur nächsten seite; vorwärts gehen; wieder vor
+full screen = (ganzer bildschirm/vollbild/vollbildmodus); (vollbild/vollbildmodus) (an/ein/aus/umschalten/einschalten/ausschalten); (mach/mache/geh/wechsle) (in den vollbildmodus/ins vollbild/vollbild); im vollbild (zeigen/anzeigen)
+zoom in = (zoom/zoome) (rein/näher ran/heran/hinein); (reinzoomen/hineinzoomen/heranzoomen/näher ran/ranzoomen/hereinzoomen); (die/) (seite/schrift/ansicht) (vergrößern/größer machen/größer); (mach/mache) (die/) (seite/schrift/ansicht) größer; vergrößern; vergrößer die (seite/ansicht/schrift)
+zoom out = (zoom/zoome) (raus/weg/heraus/hinaus); (rauszoomen/herauszoomen/hinauszoomen/wegzoomen); (die/) (seite/schrift/ansicht) (verkleinern/kleiner machen/kleiner); (mach/mache) (die/) (seite/schrift/ansicht) kleiner; verkleinern; verkleiner die (seite/ansicht/schrift)
+reset zoom = zoom zurücksetzen; setz den zoom zurück; (zoom/ansicht) (normal/auf hundert prozent/auf 100 prozent/auf 100%); normale (größe/ansicht); (seite/ansicht) wieder normal; normaler zoom
+
+# ---- Ton, Musik, Helligkeit -----------------------------------------------------------------------------------------------
+
+volume up = lauter; noch (ein bisschen/etwas/) lauter; (machs/mach's/dreh's) lauter; lauter (machen/stellen/drehen); (mach/mache/dreh/stell) (es/das/die musik/den ton/den sound/die lautstärke/das video/) lauter; (die/) lautstärke (rauf/hoch/höher/erhöhen/lauter/hochdrehen/raufdrehen/aufdrehen); (dreh/mach/mache/stell/schraub) (die/) lautstärke (rauf/hoch/höher/auf); erhöh (die/) lautstärke; (die musik/den ton/musik/ton) lauter (machen/stellen/); (dreh/dreh mal) (die musik/den ton/) auf; (viel/mir/etwas/ein bisschen/) zu leise; (es/das) ist (viel/mir/mir viel/etwas/) zu leise; ich höre nichts; ich hör nichts
+volume up a bit = (ein bisschen/ein wenig/etwas/bisschen/ein kleines bisschen/minimal/nen tick/einen tick) lauter (machen/); (mach/mache/dreh/stell) (es/das/die musik/den ton/) (ein bisschen/ein wenig/etwas/bisschen/ein kleines bisschen/einen tick) lauter; (die/) lautstärke (ein bisschen/ein wenig/etwas) (hoch/rauf/höher)
+turn the volume up a lot = (viel/deutlich/sehr viel/wesentlich) lauter (machen/); (mach/mache/dreh/stell) (es/das/die musik/den ton/) (viel/deutlich) lauter
+max volume = (volle/maximale/höchste) lautstärke; volle pulle; (mach/mache/dreh/stell) (es/das/die musik/den ton/) (ganz laut/voll auf/auf voll/auf maximum/so laut wie möglich/so laut es geht); (die/) lautstärke (auf/) (maximum/voll/ganz/hundert prozent); (dreh/stell/mach/mache) (die/) lautstärke (auf maximum/auf volle pulle/ganz hoch/ganz rauf/voll auf/ganz auf); ganz laut; so laut wie möglich
+volume down = leiser; noch (ein bisschen/etwas/) leiser; (machs/mach's/dreh's) leiser; leiser (machen/stellen/drehen); (mach/mache/dreh/stell) (es/das/die musik/den ton/den sound/die lautstärke/das video/) leiser; (die/) lautstärke (runter/niedriger/verringern/leiser/senken/runterdrehen/herunterdrehen/reduzieren); (dreh/mach/mache/stell/schraub) (die/) lautstärke (runter/niedriger/herunter); (senk/verringer/reduzier) (die/) lautstärke; (die musik/den ton/musik/ton) leiser (machen/stellen/); (viel/mir/etwas/ein bisschen/) zu laut; (es/das) ist (viel/mir/mir viel/etwas/) zu laut; nicht so laut
+volume down a bit = (ein bisschen/ein wenig/etwas/bisschen/ein kleines bisschen/minimal/nen tick/einen tick) leiser (machen/); (mach/mache/dreh/stell) (es/das/die musik/den ton/) (ein bisschen/ein wenig/etwas/bisschen/ein kleines bisschen/einen tick) leiser; (die/) lautstärke (ein bisschen/ein wenig/etwas) (runter/herunter/niedriger)
+turn the volume down a lot = (viel/deutlich/sehr viel/wesentlich) leiser (machen/); (mach/mache/dreh/stell) (es/das/die musik/den ton/) (viel/deutlich) leiser; ganz leise; (mach/mache) (es/das/die musik/) ganz leise
+set the volume to {n} percent = (stell/stelle/setz/setze/dreh/mach/mache/bring/) (die/) lautstärke auf {n} (prozent/) (stellen/setzen/einstellen/drehen/bringen/); (die/) lautstärke {n} (prozent/); (mach/mache/stell/stelle/dreh/setz) (den/) (ton/sound) auf {n} (prozent/); ton auf {n} (prozent/); (mach/mache/stell) (es/das/die musik) auf {n} prozent; (die/) (lautstärke/musik/den ton) auf {n} prozent; (mach/mache/dreh/stell) (es/die musik/die lautstärke) (lauter/leiser) auf {n} (prozent/); (lauter/leiser) auf {n} (prozent/)
+volume up by {n} percent = (um/) {n} prozent lauter (machen/); (mach/mache/dreh/stell) (es/das/die musik/) (um/) {n} prozent lauter; lauter um {n} (prozent/); erhöh (die/) lautstärke um {n} (prozent/); (die/) lautstärke um {n} (prozent/) (erhöhen/rauf/hoch)
+volume down by {n} percent = (um/) {n} prozent leiser (machen/); (mach/mache/dreh/stell) (es/das/die musik/) (um/) {n} prozent leiser; leiser um {n} (prozent/); (senk/verringer/reduzier) (die/) lautstärke um {n} (prozent/); (die/) lautstärke um {n} (prozent/) (senken/runter/verringern/reduzieren)
+half volume = (halbe/mittlere) lautstärke; (stell/mach/mache/) (die/) lautstärke auf (die hälfte/halb/mittel)
+halve the volume = halb so laut; (mach/mache/stell) (es/das/) halb so laut; (halbier/halbiere) (die/) lautstärke; (die/) lautstärke halbieren
+mute = ton aus; (mach/mache/schalt/schalte/stell/dreh) (den/) ton (aus/ab/weg); (den/) ton (ausschalten/ausmachen/abschalten/abstellen/weg); stumm; (stummschalten/stumm schalten/stumm stellen/lautlos); (schalt/schalte/stell/mach/mache) (es/das/den computer/den pc/den rechner/den ton/) stumm; (computer/pc/rechner) stummschalten; lautlos (stellen/machen); stell (auf lautlos/lautlos); (den/) sound aus; (mach/mache) den sound aus
+unmute = ton (an/ein/wieder an/wieder ein); (mach/mache/schalt/schalte/stell) (den/) ton (wieder/) (an/ein); (den/) ton (wieder/) (einschalten/anmachen/anschalten); stumm aus; stummschaltung (aufheben/aus/beenden); (heb/hebe) die stummschaltung auf; nicht mehr stumm; laut stellen; (den/) sound (an/wieder an)
+
+pause = pause; pausieren; pausier; pausiere; (mach/mache) (kurz/mal/mal kurz/) (eine/) pause; pausier (kurz/mal/mal kurz); (musik/die musik/lied/das lied/song/den song/video/das video/film/den film/serie/die serie/wiedergabe/die wiedergabe) (pausieren/stoppen/stopp/aus/ausmachen/pause); (musik/die musik/lied/das lied/song/den song/das video/film/den film/serie/die serie/wiedergabe) anhalten; (pausier/pausiere/stopp/stoppe) (die musik/das lied/den song/das video/den film/die serie/die wiedergabe/musik); (halt/halte) (die musik/das lied/den song/das video/den film/die serie/die wiedergabe) an; (mach/mache) (die musik/das lied/den song/das video/den film/die serie) aus; (drück/drücke) (auf/) pause
+resume = (spiel/spiele) (die musik/das lied/den film) ab; weiterspielen; weiter spielen; weiter abspielen; (spiel/spiele) (die musik/das lied/den song/den film/) weiter; (musik/die musik/das lied/den song/film/den film/wiedergabe/die wiedergabe) (weiter/fortsetzen/weiterspielen/weiterlaufen lassen/starten/an/anmachen); (setz/setze) die wiedergabe fort; lass (die musik/den film) weiterlaufen; (start/starte) (die musik/die wiedergabe); (mach/mache) (die musik/den film) (weiter/an/wieder an); (schalt/schalte) die musik (an/ein/wieder an/wieder ein); play; (drück/drücke) (auf/) play; (musik/die musik) abspielen
+play the video = (spiel/spiele) (das/dieses) video (ab/weiter); (das/dieses/) video (abspielen/weiter/weiterspielen/fortsetzen/starten/an); (start/starte) (das/dieses) video; (mach/mache) das video (an/weiter/wieder an); lass das video (laufen/weiterlaufen)
+put on some music = (mach/mache/spiel/spiele/schalt/schalte) (etwas/ein bisschen/ein wenig/irgendeine/irgendwelche/) musik (an/ab/ein/); (mach/mache/spiel/spiele) (irgendein/ein) (lied/song) (an/ab/); spiel (irgendwas/etwas/was); ich möchte musik hören; ich will musik hören; musik bitte
+next song = (weiter/) zum nächsten (lied/song/titel); (nächstes/das nächste) lied; (nächster/den nächsten/nächsten) (song/titel/track); (spiel/spiele/geh zum/) (das nächste lied/den nächsten song/den nächsten titel) (spielen/abspielen/); (überspring/überspringe) (das/dieses) lied; (überspring/überspringe) (den/diesen) (song/titel); (dieses lied/das lied/den song/den titel/lied/song/titel) überspringen; ein lied (weiter/vor); einen (song/titel) weiter; anderes lied
+next video = nächstes video; (spiel/spiele/zeig/) das nächste video (spielen/abspielen/); ein video weiter; (überspring/überspringe) (das/dieses) video
+previous song = lied zurück; (zurück/) zum (vorigen/vorherigen/letzten) (lied/song/titel); (voriges/vorheriges/letztes) lied; (voriger/vorheriger/letzter/vorigen/vorherigen) (song/titel/track); (spiel/spiele/geh zum/) (das vorige/das vorherige/das letzte) lied (spielen/abspielen/); (spiel/spiele/) den (vorigen/vorherigen/letzten) (song/titel) (spielen/abspielen/); ein lied zurück; einen (song/titel) zurück; das lied davor
+previous video = (voriges/vorheriges/letztes) video; (spiel/spiele/zeig/) das (vorige/vorherige/letzte) video (spielen/abspielen/); ein video zurück
+
+brightness up = (mach/mache/stell) (den/) (bildschirm/monitor/display) heller; (den/) (bildschirm/monitor/display) heller (machen/stellen/); heller; noch heller; heller machen; (die/) helligkeit (rauf/hoch/höher/erhöhen); (mach/mache/dreh/stell) (die/) helligkeit (rauf/hoch/höher); (erhöh/erhöhe) (die/) helligkeit; (der bildschirm/es) ist (viel/mir/mir viel/etwas/) zu dunkel; bildschirm zu dunkel
+brightness down = (mach/mache/stell) (den/) (bildschirm/monitor/display) (dunkler/weniger hell); (den/) (bildschirm/monitor/display) (dunkler/dimmen/abdunkeln) (machen/stellen/); dunkler; noch dunkler; dunkler machen; (dimm/dimme) (den/) (bildschirm/monitor); (die/) helligkeit (runter/niedriger/verringern/senken/reduzieren); (mach/mache/dreh/stell) (die/) helligkeit (runter/niedriger); (senk/verringer/reduzier) (die/) helligkeit; (der bildschirm/es) ist (viel/mir/mir viel/etwas/) zu hell; bildschirm zu hell
+turn the brightness up a bit = (ein bisschen/bisschen/ein wenig/etwas) heller (machen/); (mach/mache/stell) (den bildschirm/es/) (ein bisschen/ein wenig/etwas) heller
+turn the brightness down a bit = (ein bisschen/bisschen/ein wenig/etwas) dunkler (machen/); (mach/mache/stell) (den bildschirm/es/) (ein bisschen/ein wenig/etwas) dunkler
+set the brightness to {n} percent = (stell/stelle/setz/setze/dreh/mach/mache/) (die/) (helligkeit/bildschirmhelligkeit) (vom bildschirm/des bildschirms/) auf {n} (prozent/) (stellen/setzen/einstellen/); (helligkeit/bildschirmhelligkeit) {n} (prozent/); (mach/mache/stell) den bildschirm auf {n} prozent
+max brightness = (volle/maximale) helligkeit; (stell/mach/mache/) (die/) helligkeit auf (maximum/voll); (mach/mache/stell) den bildschirm (ganz hell/so hell wie möglich)
+
+# ---- Blättern, Bearbeiten, Tasten -------------------------------------------------------------------------------------------
+
+scroll down = (scroll/scrolle) (nach unten/runter/weiter/weiter runter/weiter nach unten/herunter); (runterscrollen/nach unten scrollen/weiterscrollen/herunterscrollen); (nach unten/runter/weiter runter/weiter nach unten); (geh/blätter) (nach unten/runter/weiter); seite (runter/nach unten); (eine/) bildschirmseite (runter/weiter); weiter (runter/nach unten) scrollen
+scroll down a bit = (scroll/scrolle) (ein bisschen/ein wenig/etwas/ein stück) (nach unten/runter/weiter/weiter runter); (ein bisschen/ein wenig/etwas/ein stück) (nach unten/runter/weiter runter/weiter nach unten) (scrollen/)
+scroll down a lot = (scroll/scrolle) (weit/viel/ein ganzes stück) (nach unten/runter); (weit/viel) (runter/nach unten/weiter runter) (scrollen/)
+scroll up = (scroll/scrolle) (nach oben/hoch/rauf/weiter hoch/weiter nach oben/hinauf); (hochscrollen/nach oben scrollen/raufscrollen); (nach oben/hoch/rauf/weiter hoch/weiter nach oben); (geh/blätter) (nach oben/hoch/rauf); seite (hoch/nach oben/rauf); (eine/) bildschirmseite hoch; weiter (hoch/nach oben) scrollen
+scroll up a bit = (scroll/scrolle) (ein bisschen/ein wenig/etwas/ein stück) (nach oben/hoch/rauf); (ein bisschen/ein wenig/etwas/ein stück) (nach oben/hoch/rauf/weiter hoch/weiter nach oben) (scrollen/)
+scroll up a lot = (scroll/scrolle) (weit/viel/ein ganzes stück) (nach oben/hoch/rauf); (weit/viel) (hoch/nach oben/rauf) (scrollen/)
+scroll right = (scroll/scrolle) nach rechts; nach rechts scrollen
+scroll left = (scroll/scrolle) nach links; nach links scrollen
+scroll to the bottom = (scroll/scrolle/geh/spring/) (ganz nach unten/ganz runter/bis ganz unten/zum ende/ans ende/zum ende der seite/ans ende der seite/zum seitenende/an das ende/bis zum ende) (scrollen/gehen/); ganz unten
+scroll to the top = (scroll/scrolle/geh/spring/) (ganz nach oben/ganz hoch/ganz rauf/bis ganz oben/zum anfang/an den anfang/zum anfang der seite/an den anfang der seite/zum seitenanfang/bis zum anfang) (scrollen/gehen/); ganz oben
+
+copy = kopieren; (kopier/kopiere) (das/es/das hier/die auswahl/den text/den markierten text/das markierte/markiertes/); (das/es/die auswahl/den text/den markierten text/das markierte/markiertes) kopieren
+copy all = alles kopieren; (kopier/kopiere) alles; alles markieren und kopieren
+paste = einfügen; text einfügen; (füg/füge) (es/das/das hier/das kopierte/den text/) (hier/) ein; (es/das/hier/hier/den text/das kopierte) (hier/) einfügen
+cut = ausschneiden; (schneid/schneide) (das/es/die auswahl/den text/den markierten text/das markierte) aus; (das/es/die auswahl/den text/den markierten text/das markierte) ausschneiden
+undo = rückgängig; rückgängig machen; (mach/mache) (das/es/den letzten schritt/die letzte änderung/die änderung/meine letzte änderung/) (wieder/) rückgängig; (das/es/letzten schritt/letzte änderung) rückgängig (machen/); (nimm/nehm) (das/es) (wieder/) zurück; das zurücknehmen; einen schritt zurück
+redo = wiederherstellen; (stell/stelle) (das/es) wieder her; (das/es) wiederherstellen; redo; einen schritt vor; rückgängig aufheben
+select all = alles (markieren/auswählen/anwählen); (markier/markiere) alles; (wähl/wähle) alles (aus/an); (den ganzen text/gesamten text/den gesamten text) (markieren/auswählen); (markier/markiere) den ganzen text
+save = speichern; (speicher/speichere) (das/es/die datei/das dokument/diese datei/dieses dokument/die änderungen/das projekt/) (ab/); (das/es/die datei/das dokument/datei/dokument/änderungen/die änderungen) (speichern/abspeichern/sichern); abspeichern; sichern; (sicher/sichere) (das/es/die datei/das dokument)
+save as = speichern unter; (speicher/speichere) (das/es/die datei/das dokument/) (unter anderem namen/unter einem anderen namen/unter neuem namen/unter einem neuen namen/als neue datei); (unter anderem namen/unter einem anderen namen/als neue datei/unter neuem namen) speichern; (das/die datei/das dokument) speichern unter
+find in page = suchen; (such/suche) (hier/) (auf der seite/auf dieser seite/in der seite/im dokument/in diesem dokument/im text); (auf der seite/auf dieser seite/im dokument/im text/hier) suchen; (öffne die/) suche öffnen; suchfeld (öffnen/zeigen); öffne (das suchfeld/die suche)
+print = drucken; ausdrucken; (druck/drucke) (das/es/die seite/diese seite/das dokument/dieses dokument) (aus/); (das/es/die seite/diese seite/das dokument/dieses dokument/seite/dokument) (drucken/ausdrucken)
+take a screenshot = screenshot; (mach/mache/nimm/schieß/erstell/erstelle) (einen/nen/ein/) (screenshot/bildschirmfoto) (auf/); (screenshot/bildschirmfoto) (machen/aufnehmen/erstellen); (mach/mache) (ein/) foto (vom/von meinem) bildschirm; (mach/mache) (einen/ein/nen) (screenshot/bildschirmfoto) (vom/von meinem) bildschirm
+save a screenshot = (speicher/speichere) (einen/den/) screenshot (ab/); screenshot speichern; (mach/mache) (einen/nen/ein) (screenshot/bildschirmfoto) (vom ganzen/des ganzen/vom gesamten/des gesamten) (bildschirm/bildschirms); (ganzen/gesamten) bildschirm (fotografieren/aufnehmen/abfotografieren)
+
+@k: enter = enter; enter taste; entertaste; die enter taste; return; eingabetaste; die eingabetaste; eingabe
+@k: escape = escape; esc; escape taste; esc taste; die escape taste; die esc taste; escapetaste
+@k: tab = tab; tab taste; die tab taste; tabulator; tabulatortaste; tabtaste
+@k: space = leertaste; die leertaste; leerzeichen
+@k: backspace = rücktaste; die rücktaste; backspace; löschtaste; die löschtaste
+@k: delete = entf; entf taste; die entf taste; entfernen taste; entfernentaste; entfernen
+@k: home = pos1; pos 1; pos 1 taste; pos eins
+@k: end = ende taste; die ende taste
+@k: page down = bild ab; bild runter; bild nach unten; bild ab taste
+@k: page up = bild auf; bild hoch; bild nach oben; bild auf taste
+@k: down arrow = (pfeil/pfeiltaste) (nach unten/runter/unten/ab); pfeiltaste nach unten; die pfeiltaste nach unten
+@k: up arrow = (pfeil/pfeiltaste) (nach oben/hoch/oben/auf); die pfeiltaste nach oben
+@k: left arrow = (pfeil/pfeiltaste) (nach links/links); die pfeiltaste nach links
+@k: right arrow = (pfeil/pfeiltaste) (nach rechts/rechts); die pfeiltaste nach rechts
+@k: f{n} = f {n}; f {n} taste; die f {n} taste
+@k: ctrl+{x} = (strg/steuerung/control/ctrl/steuerungstaste) (plus/und/+/) {x}
+@k: ctrl+shift+{x} = (strg/steuerung/control/ctrl) (plus/und/+/) (shift/umschalt/umschalttaste/hochstell) (plus/und/+/) {x}
+@k: ctrl+alt+{x} = (strg/steuerung/control/ctrl) (plus/und/+/) alt (plus/und/+/) {x}
+@k: alt+{x} = alt (plus/und/+/) {x}
+@k: alt+f{n} = alt (plus/und/+/) f {n}
+@k: ctrl+f{n} = (strg/steuerung/control/ctrl) (plus/und/+/) f {n}
+@k: alt+tab = alt tab; alt tabulator; alt plus tab
+@k: ctrl+tab = (strg/steuerung/control/ctrl) tab
+@k: shift+tab = (shift/umschalt) tab
+@k: shift+f{n} = (shift/umschalt) f {n}
+@k: ctrl+enter = (strg/steuerung/control/ctrl) (plus/+/) (enter/return/eingabe)
+@k: shift+enter = (shift/umschalt) (plus/+/) (enter/return/eingabe)
+press {k} = (drück/drücke/tipp/betätige) (auf/) {k}; {k} drücken
+@mal: {n} times = {n} mal
+@mal: 2 times = zweimal; doppelt
+@mal: 3 times = dreimal
+@mal: 4 times = viermal
+@mal: 5 times = fünfmal
+@mal: 6 times = sechsmal
+@mal: 10 times = zehnmal
+press {k} {mal} = (drück/drücke) {mal} (auf/) {k}; {mal} {k} (drücken/); (drück/drücke) (auf/) {k} {mal}; {k} {mal} (drücken/)
+press right arrow {mal} = (drück/drücke) {mal} (auf/) (pfeil/pfeiltaste/die pfeiltaste) (nach/) rechts; (drück/drücke) (pfeil/pfeiltaste) (nach/) rechts {mal}
+press left arrow {mal} = (drück/drücke) {mal} (auf/) (pfeil/pfeiltaste/die pfeiltaste) (nach/) links; (drück/drücke) (pfeil/pfeiltaste) (nach/) links {mal}
+undo {mal} = {mal} rückgängig (machen/); (mach/mache) {mal} rückgängig; {mal} zurück
+press enter = enter; eingabetaste
+press escape = escape; esc
+ctrl+{x} = (strg/steuerung) (plus/und/+/) {x}
+ctrl+shift+{x} = (strg/steuerung) (plus/und/+/) (shift/umschalt) (plus/und/+/) {x}
+
+# ---- Klicken, Zeigen, Schreiben, Suchen --------------------------------------------------------------------------------------
+
+@bitte: please = bitte; mal; bitte mal; mal bitte; doch bitte; doch mal; doch bitte mal; mal eben; mal schnell
+click {x} = (klick/klicke/tipp/drück/drücke) ({bitte}/) auf (den/die/das/den knopf/den button/die schaltfläche/den link/den tab/den reiter/das symbol/das feld/) {x}; (klick/klicke) (den/die/das/den knopf/den button/die schaltfläche/den link/) {x} (an/); (drück/drücke) (den knopf/den button/die schaltfläche) {x}; auf (den/die/das/den knopf/den button/die schaltfläche/den link/) {x} klicken; (den/die/das/den knopf/den button/die schaltfläche/den link/) {x} anklicken; (wähl/wähle) {x} aus
+double click {x} = (klick/klicke) {bitte} (doppelt/zweimal) auf (den/die/das/) {x}; doppelklick auf (den/die/das/) {x}; (mach/mache) (einen/nen/) doppelklick auf (den/die/das/) {x}; (doppelklick/doppelklicke) (auf/) (den/die/das/) {x}; auf (den/die/das/) {x} doppelklicken; (klick/klicke) (doppelt/zweimal/zwei mal) auf (den/die/das/) {x}
+right click {x} = (klick/klicke) {bitte} (rechts/mit rechts/mit der rechten maustaste) auf (den/die/das/) {x}; rechtsklick auf (den/die/das/) {x}; (mach/mache) (einen/nen/) rechtsklick auf (den/die/das/) {x}; (klick/klicke) (rechts/mit rechts/mit der rechten maustaste) auf (den/die/das/) {x}; auf (den/die/das/) {x} rechtsklicken; mit (rechts/der rechten maustaste) auf (den/die/das/) {x} klicken
+click {x} = (klick/klicke/drück/drücke) ({bitte}/) auf (den/die/das/) {x} (knopf/button/schaltfläche/symbol/icon); (den/die/das/) {x} (knopf/button/schaltfläche) (drücken/anklicken)
+click {n} = (nummer/die nummer/zahl) {n}; (klick/klicke/tipp/drück/drücke) (auf/) (die nummer/nummer/die/) {n}; (nimm/wähl/wähle) (die/) (nummer/) {n} (aus/)
+double click {n} = doppelklick auf (die nummer/nummer/die/) {n}; (mach/mache) (einen/nen/) doppelklick auf (die nummer/nummer/die/) {n}
+right click {n} = rechtsklick auf (die nummer/nummer/die/) {n}; (klick/klicke) (rechts/mit rechts) auf (die nummer/nummer/die/) {n}
+where is {x} = wo ist (der/die/das/) (knopf/button/schaltfläche/) {x}; wo ist (der/die/das/) {x} (knopf/button/schaltfläche/symbol/icon); wo (finde ich/find ich) (den/die/das/) (knopf/button/schaltfläche/) {x}; (zeig/zeige) (mir/) wo (der/die/das/) {x} ist; wo steht (der/die/das/) {x}
+show the numbers = (zeig/zeige) (mir/) (die/) nummern (an/); nummern (zeigen/anzeigen/einblenden/an); (blend/blende) (die/) nummern ein; (nummerier/nummeriere) (alles/die knöpfe/die schaltflächen/alle knöpfe); (alles/knöpfe/schaltflächen) nummerieren; nummern
+hide the numbers = (blend/blende) (die/) nummern aus; nummern (ausblenden/weg/entfernen/aus/verstecken); (mach/mache/nimm) (die/) nummern (weg/aus); (versteck/verstecke) (die/) nummern; keine nummern mehr
+clear the screen = (entfern/entferne/lösch/lösche) (die/alle/meine/) (zeichnungen/markierungen/pfeile/anmerkungen/notizen) (vom bildschirm/auf dem bildschirm/); (zeichnungen/markierungen/pfeile/anmerkungen) (entfernen/löschen/weg/wegmachen); (räum/räume) den bildschirm (auf/leer); (mach/mache) die (zeichnungen/markierungen/pfeile) weg; bildschirm (freiräumen/leer machen)
+
+type "{x}" = (schreib/schreibe/tipp/tippe) {bitte} {x}; (tipp/tippe) {bitte} {x} ein; (gib/gebe) {bitte} {x} ein
+type "{x}" = (tipp/tippe) (ein/hier/) {x}; (tipp/tippe) {x} ein; (schreib/schreibe) (hier/hierhin/hier rein/hier hin/das wort/den satz/den text/wörtlich/in das feld/ins feld/) {x}; (gib/gebe) (hier/) {x} ein; {x} eintippen
+type "{x}" in the {y} field = (schreib/schreibe/tipp/tippe) {x} (in das feld/ins feld) {y}; (gib/gebe) {x} (im feld/in das feld/ins feld) {y} ein
+type "{x}" on the screen = (schreib/schreibe) {x} (auf den/auf meinen) bildschirm
+# "?" heißt: Das ist nichts für Süzül allein. "Schreib Peter, dass ich später komme" ist ein Auftrag und kein Text zum Tippen.
+? = (schreib/schreibe) ({bitte}/) (mir/uns/ihm/ihr/ihnen/dir/euch/meinem/meiner/meinen/meine/mein/unserem/unserer/deinem/einen/eine/ein/einem/einer/den/die/dem/der/diesen/diese/dieses/an/über/auf/für/zu/zum/zur/von/mit/nach/als/noch/weiter/was/etwas/alles/es/mehr/kurz/kürzer/länger/besser/anders/neu/höflicher/freundlicher/förmlicher/um/in/im/auf englisch/auf deutsch/bitte ein/bitte eine/bitte einen/bitte mir/bitte den/bitte die/bitte meinem/bitte meiner/bitte an/mal ein/mal eine/mal einen/mal mir/ins/in das/in den/in die/in der/beim/unter/unten/oben/dahinter/davor/danach/darunter/darüber/nichts mehr/nicht) {x}; (schreib/schreibe) ({bitte}/) (das/es/das auf/das um/das neu/bitte/ihm/ihr/weiter/um/an/auf/etwas/was/mir/ab/das ab); (schreib/schreibe) ({bitte}/) {x} (dass/das ich/ob/eine/einen/ein/zurück/an/per) {y}; (schreib/schreibe) {x} (um/neu/zurück/auf englisch/auf deutsch/zu ende/fertig/ab); (schreib/schreibe) das {x} (um/neu/ab/auf); (schreib/schreibe) ({bitte}/) (den text/den satz/das wort/die adresse/die nummer) (ab/auf/um/neu/noch mal/nochmal/noch einmal/heraus/raus)
+? = (gib/gebe/tipp/tippe) ({bitte}/) (mir/mein/meine/meinen/das/den/die/es/ihn/sie/einen/eine/ein/dein/dort/da/im/in/bei) {x} ein; (gib/gebe/tipp/tippe) ({bitte}/) (passwort/passwörter/benutzername/pin) ein; (mein/meine/meinen/das/den/die/ein/eine/einen/passwort/benutzername/pin) {x} (eintippen/eingeben); (passwort/benutzername/pin) (eintippen/eingeben); (gib/gebe) (es/das/ihn/sie/etwas/was) ein; (tipp/tippe) (weiter/das/es/etwas/was)
+search google for "{x}" = (such/suche) (auf/bei/in/mit/über) google nach (dem/der/den/einem/einer/) {x}; (such/suche) (im internet/im netz/im web/online) nach (dem/der/den/einem/einer/) {x}; (google/googel/googele) ({bitte}/) (nach/) {x}; (such/suche) (nach/) {x} (auf/bei/in/mit) google; (such/suche) (nach/) {x} (im internet/im netz/im web/online); (im internet/im netz/im web/online/bei google/auf google) nach {x} suchen; nach {x} googeln; {x} googeln
+search for "{x}" = (such/suche) nach (dem/der/den/einem/einer/) {x}; nach {x} suchen
+open google {app} = google {app} (öffnen/starten/aufmachen)
+open google maps = google (maps/karten)
+open google drive = google drive
+open google calendar = google kalender (öffnen/starten/aufmachen/)
+open google photos = google fotos (öffnen/starten/aufmachen/)
+open google translate = google (übersetzer/translate)
+open chrome = google (chrome/chrom)
+close google {app} = google {app} (schließen/beenden/zumachen)
+? = (such/suche) nach {x} (in/auf/im/unter) (diesem/dieser/dem/der/meinem/meiner/meinen/diesen/den) {y}; (such/suche) nach {x} (im/in) (text/dokument/ordner/downloads/outlook/postfach/mails); (such/suche) nach (der/einer/meiner/dieser/den/meinen/einem/dem/ihm/ihr) (datei/dateien/ordner/mail/mails/dokument/dokumenten/fotos/bildern); (such/suche) nach (der/einer/meiner/dieser/den/meinen/dem) (datei/dateien/ordner/mail/mails/dokument/dokumenten/fotos/bildern) {x}; google (ist/geht/funktioniert/hat/lädt/zeigt/kann/will) {x}; (such/suche) (hier/in dieser datei/in diesem ordner/in diesem dokument/in der datei/in meinen dateien/in meinen mails) nach {x}
+search youtube for "{x}" = (such/suche) (auf/bei/in) youtube nach {x}; (such/suche) (nach/) {x} (auf/bei/in) youtube; (auf/bei) youtube nach {x} suchen; (nach/) {x} auf youtube suchen; such auf youtube {x}; youtube nach {x} durchsuchen
+search wikipedia for "{x}" = (such/suche) (auf/bei/in) wikipedia nach {x}; (such/suche) (nach/) {x} (auf/bei/in) wikipedia; (schlag/schlage) {x} (auf/bei/in) wikipedia nach; (auf/bei/in) wikipedia nach {x} suchen; {x} (auf/bei/in) wikipedia (nachschlagen/suchen)
+
+# ---- Befehle der Programme -----------------------------------------------------------------------------------------------------------------
+
+# In de.txt steht je ein Satz, wie ihn die Karte zeigt ("Lücke schließen"). Hier stehen die anderen Arten, dasselbe zu sagen ("schließ die Lücke"). Sie wirken nur im Programm.
+@erstell: make = mach; mache; mach mir; erstell; erstelle; erstell mir; leg; lege; füg; füge; setz; setze; ich brauche; ich möchte; ich will
+@hin: here = hin; hier hin; ein; hier ein; hinzu; hier hinzu; an; rein; hier rein; hier; dahin
+@nimm: take = nimm; nimm das; nimm den; nimm die; nimm mal das; nimm mal den; nimm mal die; wähl; wähl das; wähl den; wähl die; wähle das; wähle den; wähle die; wechsle zum; wechsel zum; wechsle zur; wechsel zur; geh zum; geh zur; gib mir das; gib mir den; gib mir die; ich brauche das; ich brauche den; ich brauche die
+
+# Premiere, CapCut
+cut here = (schneid/schneide) (hier/das hier/den clip hier/den clip/das video hier/hier durch/hier den clip/hier das video); (schnitt/schnitt hier/schnitt setzen/hier schnitt); (setz/setze/mach/mache) (hier/) (einen/nen) schnitt (hier/); hier (durchschneiden/einen schnitt/trennen); (den/) clip (hier/) schneiden
+split here = (teil/teile) (hier/das hier/den clip hier/den clip/das video hier/hier den clip); (den/) clip (hier/) teilen
+cut all tracks = (schneid/schneide) (alle spuren/alle spuren hier/hier alle spuren/alles hier/hier alles/überall hier); auf allen spuren (schneiden/hier schneiden)
+split all tracks = (teil/teile) (alle spuren/alle spuren hier/hier alle spuren)
+ripple delete = (lösch/lösche) (das/es/den clip/diesen clip) und (schließ/schließe/mach) die lücke (zu/); (das/den clip) löschen und (die/) lücke schließen; (lösch/lösche) (das/es/den clip/diesen clip) ohne lücke; ohne lücke löschen; ripple (delete/löschen)
+delete the clip = (lösch/lösche/entfern/entferne) (den/diesen/den markierten/den ausgewählten) clip; (den/diesen) clip (löschen/entfernen/weg); (mach/mache) den clip weg
+close the gap = (schließ/schließe/lösch/lösche/entfern/entferne/füll/fülle) (die/diese) lücke; (mach/mache) (die/diese) lücke (zu/weg); (die/diese/) lücke (schließen/löschen/entfernen/zumachen/weg); (schließ/schließe) die lücken
+trim the start to here = (kürz/kürze/schneid/schneide) den anfang (bis hier/bis hierhin/bis hierher/hier/) (ab/weg/); (schneid/schneide/lösch/lösche) (alles/) (davor/vor dieser stelle) (weg/ab/); alles davor (löschen/wegschneiden/abschneiden/weg); (den/) anfang (abschneiden/wegschneiden/kürzen)
+trim the end to here = (kürz/kürze/schneid/schneide) das ende (ab hier/bis hier/hier/) (ab/weg/); (schneid/schneide/lösch/lösche) (alles/) (danach/dahinter/nach dieser stelle/ab hier) (weg/ab/); alles (danach/dahinter/ab hier) (löschen/wegschneiden/abschneiden/weg); (das/) ende (abschneiden/wegschneiden/kürzen)
+rewind = (spul/spule) (zurück/das video zurück); video zurückspulen; rückwärts (abspielen/spielen)
+fast forward = (spul/spule) (vor/das video vor); video vorspulen; schnell vorspulen
+go to the start = (geh/spring/springe/) (zurück/) (zum/an den) anfang (vom video/des videos/der sequenz/der timeline/der komposition); zurück zum anfang
+go to the end = (geh/spring/springe/) (zum/ans) ende (vom video/des videos/der sequenz/der timeline/der komposition)
+next cut = (geh/spring/springe) zum nächsten (schnitt/clip); nächster (schnitt/clip); zum nächsten clip
+previous cut = (geh/spring/springe) (zurück/) zum (vorigen/vorherigen/letzten) (schnitt/clip); (voriger/vorheriger) (schnitt/clip); zum (vorigen/letzten/vorherigen) (schnitt/clip)
+{n} frames forward = (geh/spring/springe/) {n} (frame/frames/einzelbild/einzelbilder) (vor/weiter/nach vorn/nach vorne/vorwärts)
+{n} frames back = (geh/spring/springe/) {n} (frame/frames/einzelbild/einzelbilder) (zurück/rückwärts/nach hinten)
+set the in point = (setz/setze/mach/mache) (hier/) (den/einen) (in punkt/inpoint/anfangspunkt/startpunkt) (hier/); (in punkt/inpoint) (hier/setzen/); in punkt hier setzen
+set the out point = (setz/setze/mach/mache) (hier/) (den/einen) (out punkt/outpoint/endpunkt) (hier/); (out punkt/outpoint) (hier/setzen/); out punkt hier setzen
+clear in and out = (lösch/lösche/entfern/entferne) (die/) in und out (punkte/); in und out (entfernen/weg/punkte löschen)
+mark the clip = (markier/markiere) (den/diesen) clip
+add a marker = (setz/setze/mach/mache/füg/füge) (hier/) (eine/einen/ne/nen) (marke/marker) ({hin}/); (marke/marker) (hier/setzen/hinzufügen/einfügen); hier (eine marke/einen marker/marke setzen/marker setzen)
+next marker = (geh/spring/springe/) (zur nächsten marke/zum nächsten marker); (nächste marke/nächster marker)
+previous marker = (geh/spring/springe/) (zurück/) (zur vorigen marke/zur vorherigen marke/zur letzten marke/zum vorigen marker/zum vorherigen marker/zum letzten marker); (vorige marke/vorherige marke/voriger marker/vorheriger marker)
+add a transition = {erstell} (hier/) (einen/nen) (übergang/videoübergang) ({hin}/); (übergang/videoübergang) (einfügen/hier/hier einfügen/rein); hier (ein/) übergang
+add an audio transition = {erstell} (hier/) (einen/nen) (audioübergang/tonübergang) ({hin}/); (audioübergang/tonübergang) (einfügen/hier/hinzufügen)
+add text = {erstell} (hier/) (einen/) (text/titel) {hin}; (text/titel) (hinzufügen/rein)
+change the speed = (änder/ändere) (die geschwindigkeit/das tempo) (vom clip/des clips/); (geschwindigkeit/clipgeschwindigkeit) (vom clip ändern/ändern/einstellen); (öffne/) geschwindigkeit und dauer
+set the audio gain = (stell/stelle/änder/ändere) die (audioverstärkung/verstärkung) (ein/); (öffne die/) audioverstärkung (öffnen/ändern/)
+unlink audio and video = (trenn/trenne) (den ton/ton/das audio/audio) (vom video/vom bild/vom clip/ab/); (ton/audio) (abtrennen/vom bild trennen/trennen); (lös/löse) den ton vom (video/bild)
+extract the audio = (hol/zieh/extrahier/extrahiere) den ton (aus dem video/aus dem clip/heraus/raus/); ton (herausziehen/rausziehen/rausholen)
+duplicate the clip = (duplizier/dupliziere/verdoppel/verdopple) (den/diesen) clip; clip verdoppeln
+fit the picture = (pass/passe) das bild (ein/an/an den rahmen an); bild (anpassen/an den rahmen anpassen)
+export = (exportier/exportiere) (das/es/das video/den film/die sequenz/das projekt/den schnitt/die komposition/); (das/) (video/film/projekt/sequenz) exportieren
+export this frame = (exportier/exportiere/speicher/speichere) (diesen/den aktuellen/das aktuelle) (frame/bild/einzelbild); (diesen/den aktuellen/) (frame/einzelbild) (exportieren/speichern); (dieses/das aktuelle) bild exportieren; standbild (exportieren/speichern)
+import a file = (importier/importiere) (eine/) (datei/dateien); (etwas/dateien/video) importieren; importieren
+
+# Werkzeuge
+selection tool = ({nimm}/) (auswahlwerkzeug/auswahlpfeil/pfeilwerkzeug) (aus/)
+razor tool = ({nimm}/) (rasierklinge/rasierklingen werkzeug/rasierklingenwerkzeug/schnittwerkzeug) (aus/)
+split tool = ({nimm}/) (teilen werkzeug/teilwerkzeug) (aus/)
+ripple edit tool = ({nimm}/) (ripple werkzeug/ripple edit werkzeug) (aus/)
+rolling edit tool = ({nimm}/) (rollen werkzeug/rolling edit werkzeug/werkzeug rollen) (aus/)
+rate stretch tool = ({nimm}/) (rate ausdehnen werkzeug/werkzeug rate ausdehnen) (aus/)
+pen tool = ({nimm}/) (zeichenstift/zeichenstiftwerkzeug/stiftwerkzeug/pfadwerkzeug) (aus/)
+hand tool = ({nimm}/) (handwerkzeug/hand werkzeug) (aus/)
+zoom tool = ({nimm}/) (zoomwerkzeug/zoom werkzeug/lupe) (aus/)
+type tool = ({nimm}/) (textwerkzeug/text werkzeug) (aus/)
+rotate tool = ({nimm}/) (drehwerkzeug/dreh werkzeug/drehen werkzeug) (aus/)
+shape tool = ({nimm}/) (formwerkzeug/form werkzeug) (aus/)
+anchor point tool = ({nimm}/) (ankerpunktwerkzeug/ankerpunkt werkzeug) (aus/)
+brush tool = ({nimm}/) (pinsel/pinselwerkzeug) (aus/)
+move tool = ({nimm}/) (verschiebewerkzeug/verschieben werkzeug) (aus/)
+eraser tool = ({nimm}/) (radiergummi/radierer) (aus/)
+crop tool = ({nimm}/) (freistellungswerkzeug/zuschneidewerkzeug) (aus/)
+lasso tool = ({nimm}/) (lasso/lassowerkzeug) (aus/)
+rectangular marquee tool = ({nimm}/) (auswahlrechteck/rechteckauswahl/auswahlrechteck werkzeug) (aus/)
+clone stamp tool = ({nimm}/) (kopierstempel/stempel) (aus/)
+eyedropper tool = ({nimm}/) (pipette/farbpipette) (aus/)
+gradient tool = ({nimm}/) (verlaufswerkzeug/verlauf) (aus/)
+
+# After Effects
+preview = (zeig/zeige) (mir/) (die/eine) vorschau (an/); vorschau (starten/zeigen/an/ab/); (start/starte) die vorschau; (spiel/spiele) die vorschau ab
+stop the preview = (stopp/stoppe/beende) die vorschau; (halt/halte) die vorschau an; vorschau (stoppen/stopp/aus/beenden)
+new solid = {erstell} (eine/) neue farbfläche ({hin}/); farbfläche (erstellen/anlegen)
+new adjustment layer = {erstell} (eine/) neue einstellungsebene ({hin}/); {erstell} eine einstellungsebene ({hin}/); einstellungsebene (erstellen/anlegen)
+new null object = {erstell} (ein/) (neues/) (null objekt/nullobjekt) ({hin}/); (null objekt/nullobjekt) (erstellen/anlegen)
+new text layer = {erstell} (eine/) (neue/) textebene ({hin}/); textebene (erstellen/anlegen)
+new camera = {erstell} (eine/) neue kamera ({hin}/); {erstell} eine kamera {hin}; kamera (erstellen/hinzufügen)
+new composition = {erstell} (eine/) (neue/) komposition ({hin}/); komposition (erstellen/anlegen)
+duplicate the layer = (duplizier/dupliziere/verdoppel/verdopple) (die/diese) ebene; ebene verdoppeln
+split the layer = (teil/teile/schneid/schneide) (die/diese) ebene (hier/); ebene (teilen/schneiden/hier schneiden)
+pre-compose = {erstell} eine unterkomposition (daraus/); unterkomposition
+fit to the composition = (pass/passe) (die ebene/das/es) an die komposition an; an die komposition anpassen
+center the layer = (zentrier/zentriere) (die/diese) ebene; (setz/setze) die ebene in die mitte
+center the anchor point = (zentrier/zentriere) den ankerpunkt; (setz/setze) den ankerpunkt in die mitte
+show position = (zeig/zeige) (mir/) (die/) position (an/)
+show scale = (zeig/zeige) (mir/) (die/) skalierung (an/)
+show rotation = (zeig/zeige) (mir/) (die/) (drehung/rotation) (an/)
+show opacity = (zeig/zeige) (mir/) (die/) (deckkraft/transparenz) (an/)
+show anchor point = (zeig/zeige) (mir/) den ankerpunkt (an/)
+@kf: keyframe = einen keyframe; ein keyframe; nen keyframe; keyframe
+add a position keyframe = (setz/setze/mach/mache) (hier/) {kf} (für die/für/auf) position; positions keyframe (setzen/)
+add a scale keyframe = (setz/setze/mach/mache) (hier/) {kf} (für die/für/auf) skalierung; skalierungs keyframe (setzen/)
+add a rotation keyframe = (setz/setze/mach/mache) (hier/) {kf} (für die/für/auf) (drehung/rotation)
+add an opacity keyframe = (setz/setze/mach/mache) (hier/) {kf} (für die/für/auf) deckkraft
+show the keyframes = (zeig/zeige) (mir/) (die/alle) keyframes (an/); alle keyframes zeigen
+show the effects = (zeig/zeige) (mir/) (die/alle) effekte (an/); alle effekte zeigen
+add a keyframe = (setz/setze/mach/mache/füg/füge) (hier/) {kf} ({hin}/); keyframe (hier/hier setzen/hinzufügen/einfügen); hier (einen/ein) keyframe
+next keyframe = (geh/spring/springe) zum nächsten keyframe; nächster keyframe
+previous keyframe = (geh/spring/springe) (zurück/) zum (vorigen/vorherigen/letzten) keyframe; (voriger/vorheriger) keyframe
+easy ease = (mach/mache) die keyframes (weich/weicher/sanft/sanfter); (glätt/glätte) die keyframes; keyframes glätten; easy ease
+composition settings = (öffne/zeig/zeige) (mir/) die kompositionseinstellungen; kompositionseinstellungen öffnen
+add to the render queue = (schick/schicke/pack/packe/füg/füge) (das/es/die komposition) (in die/zur) renderliste (hinzu/); in die renderliste
+add to the media encoder queue = (schick/schicke/gib) (das/es/die komposition/die sequenz) (an den/an/zum/in den) media encoder (weiter/)
+
+# Photoshop
+remove the background = (entfern/entferne/lösch/lösche) (mir/) den hintergrund; (mach/mache) den hintergrund (weg/durchsichtig/transparent); (den/) hintergrund (weg/löschen/wegmachen); (nimm) den hintergrund (weg/raus)
+select the subject = (wähl/wähle) (das motiv/die person) aus; (markier/markiere) (das motiv/die person); motiv markieren
+deselect = (heb/hebe) die auswahl (wieder/) auf; auswahl (weg/entfernen); nichts auswählen
+invert the selection = (kehr/kehre) die auswahl um; (dreh/drehe) die auswahl um; auswahl (invertieren/umdrehen)
+new layer = {erstell} (eine/) neue ebene ({hin}/); ebene (erstellen/hinzufügen); (neue ebene) (erstellen/anlegen)
+delete the layer = (lösch/lösche/entfern/entferne) (die/diese) ebene; (die/diese) ebene (löschen/entfernen/weg)
+merge the layers = (füg/füge) die ebenen zusammen; (verschmelz/verschmelze/verbind/verbinde) die ebenen (miteinander/); ebenen (verbinden/verschmelzen)
+group the layers = (gruppier/gruppiere) die ebenen; (die/) ebenen in eine gruppe
+make a clipping mask = {erstell} (eine/) schnittmaske ({hin}/); schnittmaske
+free transform = (transformier/transformiere) (das/es/die ebene/frei); transformieren
+bigger brush = (mach/mache) den pinsel größer; pinsel größer (machen/)
+slightly bigger brush = (mach/mache) den pinsel (etwas/ein bisschen/ein wenig) größer; pinsel (etwas/ein bisschen) größer
+smaller brush = (mach/mache) den pinsel kleiner; pinsel kleiner (machen/)
+slightly smaller brush = (mach/mache) den pinsel (etwas/ein bisschen/ein wenig) kleiner; pinsel (etwas/ein bisschen) kleiner
+open levels = (öffne/zeig/zeige) (mir/) (die/) tonwertkorrektur; tonwertkorrektur
+open curves = (öffne/zeig/zeige) (mir/) (die/) (gradationskurven/gradationskurve/kurven); gradationskurven
+open hue and saturation = (öffne/zeig/zeige) (mir/) (den/) farbton und (die/) sättigung; farbton und sättigung (ändern/)
+invert the colors = (kehr/kehre) die farben um; (invertier/invertiere) (die farben/das bild); farben invertieren
+open image size = (änder/ändere/öffne) die bildgröße; bildgröße (ändern/)
+open canvas size = (änder/ändere/öffne) die (arbeitsfläche/größe der arbeitsfläche); arbeitsfläche ändern
+fit on screen = (pass/passe) (es/das bild) an den bildschirm an; (zeig/zeige) (mir/) das ganze bild; ganzes bild zeigen
+show actual size = (zeig/zeige) (mir/) die (tatsächliche größe/originalgröße); (originalgröße/tatsächliche größe)
+save for web = (speicher/speichere/exportier/exportiere) (das/es/das bild) (fürs/für das/für) web; fürs web (speichern/exportieren)
+
+# Media Encoder
+start the queue = (start/starte) (die/) warteschlange
+stop the queue = (stopp/stoppe) (die/) warteschlange; (halt/halte) die warteschlange an; warteschlange stoppen
+add a file = (füg/füge) (eine/noch eine) datei hinzu; (nimm) (eine/noch eine) datei dazu
+
+# YouTube
+{n} seconds forward = (spul/spule/spring/springe/geh/) {n} (sekunde/sekunden) (vor/weiter/nach vorn/nach vorne/vorwärts/vorspulen); (spul/spule) (das video/) (um/) {n} (sekunde/sekunden) vor
+{n} seconds back = (spul/spule/spring/springe/geh/) {n} (sekunde/sekunden) (zurück/nach hinten/rückwärts/zurückspulen); (spul/spule) (das video/) (um/) {n} (sekunde/sekunden) zurück
+skip forward = (spul/spule/spring/springe) (ein stück/ein bisschen/etwas/ein wenig) (vor/weiter)
+skip back = (spul/spule/spring/springe) (ein stück/ein bisschen/etwas/ein wenig) zurück
+restart the video = (start/starte) das video (neu/von vorn/von vorne/noch mal/nochmal/noch einmal); (das/) video (neu starten/von vorn/von vorne/noch mal von vorn); (noch mal/nochmal/noch einmal/) von (vorn/vorne)
+speed up = (spiel/spiele/mach/mache) (das/das video/es) schneller (ab/); (das/) video schneller; schneller
+slow down = (spiel/spiele/mach/mache) (das/das video/es) langsamer (ab/); (das/) video langsamer; langsamer
+turn on the subtitles = (schalt/schalte/mach/mache) (die/) untertitel (an/ein); untertitel (an/ein/anmachen/anschalten); (zeig/zeige) (mir/) (die/) untertitel; ich möchte untertitel
+full screen video = (mach/mache/zeig/zeige) (mir/) (das/dieses) video (groß/größer/ganz groß/im vollbild/bildschirmfüllend); (das/) video (groß/größer/vollbild/auf vollbild)
+exit full screen = (beende/verlass/verlasse) (das/den/) (vollbild/vollbildmodus); (vollbild/vollbildmodus) (verlassen/schließen); raus aus dem (vollbild/vollbildmodus)
+theater mode = (wechsle in den/wechsel in den/) (kinomodus/kino modus/theatermodus) (an/)
+go to the middle of the video = (geh/spring/springe) (in die/zur) mitte (vom video/des videos/)
+
+# Datei-Explorer
+new folder = {erstell} (hier/) (einen/nen) (neuen/) ordner ({hin}/); (neuen/) ordner (erstellen/anlegen)
+rename it = (benenn/benenne/nenn/nenne) (das/es/die datei/diese datei/den ordner/diesen ordner) um; (die/) (datei/ordner) umbenennen
+go up a folder = (geh/) (einen/ein) ordner (hoch/höher/nach oben/rauf); (geh/) eine ebene (hoch/höher/nach oben); übergeordneter ordner
+open the preview pane = (öffne/zeig/zeige) (mir/) (das/) vorschaufenster; vorschaufenster (an/zeigen/einblenden)
+large icons = (zeig/zeige) (mir/) (große symbole/große icons/große bilder); große icons
+details view = (zeig/zeige) (mir/) (die/) (details/detailansicht); details (zeigen/anzeigen)
+
+# Word
+make it bold = (mach/mache) (das/es/ihn/den text/diesen text/die überschrift/das wort) fett; (den text/text/das/) (fett drucken/fett schreiben/fetten); fett; fettdruck
+remove the bold = (mach/mache) (das/es/den text) nicht (mehr/) fett; (das/) nicht (mehr/) fett; fett (weg/aus)
+make it italic = (mach/mache) (das/es/ihn/den text/diesen text/die überschrift/das wort) kursiv; kursiv (schreiben/)
+center the text = (zentrier/zentriere) (das/es/den text/diesen text/die überschrift); zentrieren; (setz/setze) (das/den text/die überschrift) in die mitte; text in die mitte
+align left = (mach/mache/richt/richte) (das/es/den text) (linksbündig/links aus/linksbündig aus)
+align right = (mach/mache/richt/richte) (das/es/den text) (rechtsbündig/rechts aus/rechtsbündig aus)
+justify = (mach/mache/setz/setze/stell/stelle) (das/es/den text) (in/im/auf/als) blocksatz
+check the spelling = (prüf/prüfe) (die/) rechtschreibung; (start/starte) die rechtschreibprüfung; rechtschreibprüfung (starten/)
+
+# Excel
+edit the cell = (bearbeit/bearbeite) (die/diese) zelle
+add a filter = (füg/füge/setz/setze) (hier/) (einen/nen) filter (hinzu/ein/); filter (setzen/einfügen/einschalten)
+select the row = (markier/markiere) (die/diese) (zeile/ganze zeile); (wähl/wähle) (die/diese) (zeile/ganze zeile) aus; (ganze/) zeile markieren
+select the column = (markier/markiere) (die/diese) (spalte/ganze spalte); (wähl/wähle) (die/diese) (spalte/ganze spalte) aus; (ganze/) spalte markieren
+format the cells = (formatier/formatiere) (die/diese) (zelle/zellen); zelle formatieren
+next sheet = (geh/spring/springe/wechsle/wechsel/) zum nächsten (blatt/tabellenblatt); nächstes tabellenblatt
+previous sheet = (geh/spring/springe/wechsle/wechsel/) (zurück/) zum (vorigen/vorherigen/letzten) (blatt/tabellenblatt); (voriges/vorheriges) (blatt/tabellenblatt)
+add a sheet = {erstell} (ein/) neues (blatt/tabellenblatt/arbeitsblatt) ({hin}/); neues (tabellenblatt/arbeitsblatt); (blatt/tabellenblatt) hinzufügen
+
+# VS Code
+open the command palette = (öffne/zeig/zeige) (mir/) die befehlspalette; befehlspalette
+go to file = (geh/spring/springe) zu (einer/der) datei; (geh/spring/springe) zur datei
+search in all files = (such/suche) in (allen/sämtlichen) dateien
+toggle the sidebar = (blend/blende/schalt/schalte) die seitenleiste (ein/aus/um); seitenleiste (ein/aus/an/einblenden/ausblenden)
+show the explorer = (zeig/zeige) (mir/) die dateiliste; dateiliste
+format the code = (formatier/formatiere) (den code/die datei/das dokument/das); datei formatieren
+comment this line = (kommentier/kommentiere) (die zeile/diese zeile/das) aus; (diese/die) zeile auskommentieren; auskommentieren
+uncomment = (entfern/entferne) (den/die) (kommentar/auskommentierung); (hol/hole) die zeile zurück
+go to line {n} = (geh/spring/springe) (zu/in/auf) zeile {n}; zeile {n}; (zu/) zeile {n} springen
+move the line down = (schieb/schiebe/verschieb/verschiebe) (die/diese) zeile (nach unten/runter); zeile (runter/nach unten)
+move the line up = (schieb/schiebe/verschieb/verschiebe) (die/diese) zeile (nach oben/hoch); zeile (hoch/nach oben)
+duplicate the line = (duplizier/dupliziere/verdoppel/verdopple) (die/diese) zeile; zeile verdoppeln
+go to definition = (geh/spring/springe) zur definition; (zeig/zeige) (mir/) die definition
+rename the symbol = (benenn/benenne) das symbol um
+toggle word wrap = (schalt/schalte) den zeilenumbruch (an/ein/aus/um); zeilenumbruch (an/ein/aus)
+
+# ---- Computer -------------------------------------------------------------------------------------------------------------
+
+lock the computer = (sperr/sperre) (den/meinen/) (computer/pc/rechner/laptop/bildschirm/windows); (den/) (computer/pc/rechner/laptop/bildschirm/windows) sperren; bildschirmsperre; sperrbildschirm; (geh/) (zum/in den) sperrbildschirm
+@pc: computer = computer; pc; rechner; laptop; den computer; den pc; den rechner; den laptop; meinen computer; meinen pc; meinen rechner; meinen laptop; das notebook; mein notebook
+@ruhe: sleep = ruhezustand; standby; standby modus; energiesparmodus; schlafmodus; ruhemodus; sleep modus
+put the computer to sleep = {pc} (in den/in) {ruhe} (versetzen/schicken/); (in den/in) {ruhe} (gehen/versetzen/); {ruhe}; (schick/schicke/versetz/versetze/bring/leg/setz/fahr) {pc} (in den/in) {ruhe}; (geh/) (in den/in) {ruhe}; (schick/leg) {pc} schlafen; {pc} schlafen legen; energie sparen
+turn off the screen = (mach/mache/schalt/schalte) (den/meinen/die/) (bildschirm/monitor/display/bildschirme/monitore) aus; (den/) (bildschirm/monitor/display) (ausschalten/ausmachen/abschalten/aus); (bildschirme/monitore) (ausschalten/ausmachen/aus)
+empty the recycle bin = (leer/leere) (den/meinen/) papierkorb (aus/); (den/) papierkorb (leeren/ausleeren/leer machen); (mach/mache) den papierkorb leer
+battery level = (akku/akkustand/batterie/ladestand); (wie voll ist/wie viel hat/wie steht es um/wie stehts um) (der/mein/) akku (noch/); wie (ist/hoch ist) (der/mein) (akkustand/ladestand); wie viel (akku/prozent akku/strom/ladung) (habe ich/hab ich/ist/) (noch/noch übrig/noch da/); wie lange (hält/reicht) (der/mein) akku (noch/); (wie viel/wie viele) prozent hat (der/mein) akku (noch/); (zeig/sag) (mir/) (den/) (akkustand/ladestand); wie viel akku ist noch da
+is the computer charging = lädt (der/mein) (computer/laptop/akku/pc/rechner) (gerade/); wird (der/mein) (akku/laptop) (gerade/) geladen; hängt der laptop am strom
+how much disk space is left = habe ich (noch/noch genug/genug/) (speicherplatz/speicher/platz auf der festplatte) (frei/übrig/); wie viel (speicherplatz/speicher/platz/festplattenspeicher) (ist/habe ich/hab ich/gibt es/) (noch/) (frei/übrig/da/) (auf der festplatte/auf dem computer/auf der platte/); wie voll ist (die/meine) (festplatte/platte); (freier/) speicherplatz; ist (die/meine) (festplatte/platte) voll
+how much space is left on {x} = wie viel (speicherplatz/platz/speicher) (ist/habe ich) (noch/) (auf/auf dem) (laufwerk/) {x} (frei/übrig/noch frei/noch übrig/); wie viel (speicherplatz/platz) ist auf (laufwerk/) {x} (noch/) frei; wie voll ist (laufwerk/das laufwerk) {x}
+is the internet working = (geht/funktioniert/läuft) (das/mein) (internet/wlan/netz) (gerade/noch/); (habe ich/hab ich/haben wir/gibt es) (gerade/noch/) (internet/netz/eine internetverbindung); bin ich (gerade/noch/) (online/mit dem internet verbunden/im internet/verbunden); ist das internet (da/weg/an/ausgefallen); internet da; steht die internetverbindung
+what is my ip = (wie ist/was ist/wie lautet) (meine/die) (ip/ip adresse); meine ip (adresse/); ip adresse; (zeig/sag/zeige) (mir/) (meine/die) ip (adresse/)
+computer uptime = (wie lange/seit wann) (läuft/ist) (der/mein/dieser) (computer/pc/rechner/laptop) (schon/schon an/an/); wann (habe ich/hab ich/wurde) (den/der) (computer/pc/rechner) (gestartet/angemacht/eingeschaltet)
+
+what time is it = (sag/sag mir/weißt du/kannst du mir sagen/sagen/) wie (spät/viel uhr) es ist; wie spät ist es (jetzt/gerade/); wie viel uhr (ist es/haben wir) (jetzt/gerade/); wieviel uhr ist es; (wie/was) (ist/sagt) die (uhrzeit/uhr); uhrzeit; (sag/zeig) (mir/) (die/) uhrzeit; wie spät; (wie spät haben wir/wie spät haben wir es); aktuelle uhrzeit
+what date is it = was ist heute für ein datum; (welches/was für ein) datum (haben wir/ist) (heute/); (der/den) wievielte (ist heute/haben wir heute/haben wir); den wievielten haben wir (heute/); der wievielte ist heute; welcher ist heute; (heutiges/) datum (heute/); (wie ist/was ist) (das/das heutige) datum; (sag/zeig) (mir/) das (datum/heutige datum)
+what day is it = was ist heute für ein (tag/wochentag); was für einen tag haben wir (heute/); (welcher/was für ein) (tag/wochentag) (ist/haben wir) (heute/); welchen (tag/wochentag) haben wir (heute/)
+what day is it tomorrow = was ist morgen für ein (tag/wochentag); was für einen tag haben wir morgen; (welcher/was für ein) (tag/wochentag) ist morgen; welchen tag haben wir morgen; der wievielte ist morgen; welches datum (ist/haben wir) morgen
+what year is it = (welches/in welchem) jahr (haben wir/ist es/ist/leben wir); in welchem jahr sind wir
+search google for "Wetter" = wetter; das wetter; wetterbericht; wettervorhersage; (wie ist/wie wird/wie wirds) (das/) wetter (heute/gerade/draußen/jetzt/); wie wird das wetter; (zeig/sag) (mir/) (das wetter/den wetterbericht/die wettervorhersage); wetter heute; regnet es (gerade/draußen/heute/); wie warm ist es (heute/draußen/gerade/); wie kalt ist es (heute/draußen/gerade/); brauche ich (heute/) einen (schirm/regenschirm); was macht das wetter
+search google for "Wetter morgen" = (wie ist/wie wird) (morgen das wetter/das wetter morgen); wetter (für/) morgen; wetterbericht für morgen; regnet es morgen; wird es morgen regnen
+search google for "Wetter am Wochenende" = (wie ist/wie wird) (am wochenende das wetter/das wetter am wochenende); wetter am wochenende; regnet es am wochenende
+search google for "Wetter diese Woche" = (wie ist/wie wird) das wetter (diese woche/in den nächsten tagen/die nächsten tage); wetter (diese woche/der nächsten tage)
+search google for "Wetter morgen in {x}" = (wie ist/wie wird) (morgen das wetter/das wetter morgen) in {x}; wetter morgen in {x}; (wie ist/wie wird) das wetter in {x} morgen; wetter in {x} morgen
+weather in {x} = wetter in {x}; (wie ist/wie wird) das wetter (heute/gerade/) in {x} (heute/gerade/); (wetterbericht/wettervorhersage) (für/in) {x}; regnet es (gerade/) in {x}; wie (warm/kalt) ist es (gerade/) in {x}
+
+# Seiten der Windows-Einstellungen: "WLAN-Einstellungen", "öffne die Bluetooth-Einstellungen", "Einstellungen für den Drucker".
+open display settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (anzeige/bildschirm/display/monitor/auflösung/bildschirmauflösung) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (anzeige/bildschirm/display/monitor/auflösung/bildschirmauflösung) (öffnen/)
+open night light settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (nachtmodus/nachtlicht) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (nachtmodus/nachtlicht) (öffnen/)
+open bluetooth settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (bluetooth/bluetooth geräte) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (bluetooth/bluetooth geräte) (öffnen/)
+open wifi settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (wlan/wifi/wi fi/w lan/drahtlos) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (wlan/wifi/wi fi/w lan/drahtlos) (öffnen/)
+open network settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (netzwerk/internet/netzwerk und internet) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (netzwerk/internet/netzwerk und internet) (öffnen/)
+open vpn settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (vpn) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (vpn) (öffnen/)
+open airplane mode settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (flugmodus/flugzeugmodus) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (flugmodus/flugzeugmodus) (öffnen/)
+open proxy settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (proxy) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (proxy) (öffnen/)
+open hotspot settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (hotspot/mobiler hotspot) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (hotspot/mobiler hotspot) (öffnen/)
+open sound settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (ton/sound/audio/lautstärke/lautsprecher/klang) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (ton/sound/audio/lautstärke/lautsprecher/klang) (öffnen/)
+open update settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (update/updates/windows update/aktualisierung/aktualisierungs) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (update/updates/windows update/aktualisierung/aktualisierungs) (öffnen/)
+open background settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (hintergrund/hintergrundbild/desktophintergrund) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (hintergrund/hintergrundbild/desktophintergrund) (öffnen/)
+open personalization settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (anpassung/personalisierung/personalisierungs) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (anpassung/personalisierung/personalisierungs) (öffnen/)
+open themes settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (design/designs/themen) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (design/designs/themen) (öffnen/)
+open colors settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (farb/farben/dunkelmodus) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (farb/farben/dunkelmodus) (öffnen/)
+open lock screen settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (sperrbildschirm) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (sperrbildschirm) (öffnen/)
+open taskbar settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (taskleisten/taskleiste) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (taskleisten/taskleiste) (öffnen/)
+open fonts settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (schrift/schriftart/schriftarten) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (schrift/schriftart/schriftarten) (öffnen/)
+open battery settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (akku/energie/strom/energiespar/standby) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (akku/energie/strom/energiespar/standby) (öffnen/)
+open apps settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (app/apps/programm/programme) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (app/apps/programm/programme) (öffnen/)
+open default apps settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (standard app/standard apps/standardprogramm/standardprogramme/standardbrowser) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (standard app/standard apps/standardprogramm/standardprogramme/standardbrowser) (öffnen/)
+open startup apps settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (autostart/startprogramme) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (autostart/startprogramme) (öffnen/)
+open printers settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (drucker/scanner/drucker und scanner) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (drucker/scanner/drucker und scanner) (öffnen/)
+open language settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (sprach/sprache/sprachen/region/sprache und region) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (sprach/sprache/sprachen/region/sprache und region) (öffnen/)
+open date and time settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (datums/uhrzeit/datum und uhrzeit/zeit) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (datums/uhrzeit/datum und uhrzeit/zeit) (öffnen/)
+open microphone privacy settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (mikrofon) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (mikrofon) (öffnen/)
+open camera privacy settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (kamera) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (kamera) (öffnen/)
+open privacy settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (datenschutz/datenschutz und sicherheit) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (datenschutz/datenschutz und sicherheit) (öffnen/)
+open mouse settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (maus) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (maus) (öffnen/)
+open touchpad settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (touchpad) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (touchpad) (öffnen/)
+open keyboard settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (tastatur) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (tastatur) (öffnen/)
+open notifications settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (benachrichtigungs/benachrichtigung/benachrichtigungen/mitteilungs/mitteilungen) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (benachrichtigungs/benachrichtigung/benachrichtigungen/mitteilungs/mitteilungen) (öffnen/)
+open storage settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (speicher/speicherplatz) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (speicher/speicherplatz) (öffnen/)
+open sign in settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (anmelde/anmeldung/anmeldeoptionen/fingerabdruck) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (anmelde/anmeldung/anmeldeoptionen/fingerabdruck) (öffnen/)
+open account settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (konto/konten/benutzerkonto/account) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (konto/konten/benutzerkonto/account) (öffnen/)
+open accessibility settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (barrierefreiheits/barrierefreiheit/erleichterte bedienung) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (barrierefreiheits/barrierefreiheit/erleichterte bedienung) (öffnen/)
+open game mode settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (spielmodus/spielemodus) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (spielmodus/spielemodus) (öffnen/)
+open multitasking settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (multitasking) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (multitasking) (öffnen/)
+open clipboard settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (zwischenablage) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (zwischenablage) (öffnen/)
+open projection settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (projektion/projektions) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (projektion/projektions) (öffnen/)
+open troubleshoot settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (problembehandlung/problembehandlungs) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (problembehandlung/problembehandlungs) (öffnen/)
+open recovery settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (wiederherstellung/wiederherstellungs) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (wiederherstellung/wiederherstellungs) (öffnen/)
+open speech settings = (öffne/öffnen/zeig/zeige/geh zu/geh in/) (den/die/) (spracherkennung/spracherkennungs) einstellungen (öffnen/zeigen/anzeigen/); (öffne/zeig/) (die/) einstellungen (für/von/zu) (den/die/das/) (spracherkennung/spracherkennungs) (öffnen/)
+open about settings = (öffne/zeig/) (die/) (systeminformationen/systeminfo/computerinfo/pc info/geräteinformationen) (öffnen/zeigen/anzeigen/)
+open installed apps = (öffne/zeig/zeige/) (mir/) (die/meine/) (installierte/installierten) (apps/programme) (öffnen/zeigen/anzeigen/)
+open windows update = (öffne/such nach/suche nach/) (windows updates/windows update/updates für windows) (öffnen/suchen/); (such/suche) nach (updates/neuen updates)
+
+
+# ---- Kleine Gespräche --------------------------------------------------------------------------------------------------------
+
+hello = hallo; hi; hey; guten tag; schönen guten tag; einen schönen guten tag; hallihallo; hallöchen; servus; moin; moin moin; grüß dich; grüß gott; grüezi; na; na du; hallo zusammen; sei gegrüßt; tach
+good morning = guten morgen; morgen; schönen guten morgen; einen schönen guten morgen
+good evening = guten abend; schönen guten abend; n'abend; abend
+good night = gute nacht; schlaf gut; schlaf schön; nacht
+? = na gut; na schön; alles klar; na klar doch; ist gut; so ein mist; na super; na toll; na bitte; ach so; gut so; also gut
+have a nice day = schönen tag; schönen tag noch; einen schönen tag; einen schönen tag noch; dir einen schönen tag; hab einen schönen tag
+how are you = wie geht es dir (heute/so/); wie geht's (dir/so/dir heute/); wie gehts (dir/so/dir heute/); wie läuft's; wie läufts; was geht; na wie geht's; alles gut bei dir; geht es dir gut; und wie geht es dir; und dir
+i'm fine = mir geht es gut; mir geht's gut; mir gehts gut; gut danke; danke gut; ganz gut; sehr gut; alles gut; alles bestens; mir geht es super
+thanks = danke; danke schön; dankeschön; vielen dank; danke dir; danke sehr; besten dank; herzlichen dank; tausend dank; ich danke dir; gut gemacht; gute arbeit; super gemacht; toll gemacht; du bist (toll/super/großartig/klasse/der beste/die beste); bravo; danke für die hilfe; danke für deine hilfe
+who are you = wer bist du (eigentlich/); was bist du (eigentlich/); wie heißt du; wie ist dein name; stell dich (vor/bitte vor/mal vor); dein name
+what can you do = was kannst du (alles/so/so alles/noch/noch alles/für mich tun/); was kann ich (sagen/dir sagen/dich fragen/alles sagen/tun); hilfe; hilf mir; ich brauche hilfe; (welche/was für) befehle (gibt es/kennst du/verstehst du); befehle; zeig (mir/) was du kannst; wobei kannst du (mir/) helfen; kannst du mir helfen; was machst du so; gib mir ein beispiel; beispiele
+what can i say here = was kann ich (hier/in diesem programm/in dieser app) (alles/) (sagen/machen/tun); was kannst du (hier/in diesem programm/in dieser app) (alles/) (tun/machen/); welche befehle (gibt es hier/kennst du hier/gibt es in diesem programm); (zeig/zeige) (mir/) die befehle (für dieses programm/hier)
+are you there = bist du (da/noch da/wach/bereit); hörst du mich (noch/); kannst du mich hören; hörst du mir zu; hallo bist du da; jemand da
+sorry = entschuldigung; entschuldige (bitte/); tut mir leid; es tut mir leid; sorry; verzeihung; pardon; mein fehler
+great = super; toll; klasse; perfekt; prima; großartig; wunderbar; spitze; genial; cool; sehr schön; genau so; genau richtig; ausgezeichnet; hervorragend; (das ist/das war) (super/toll/perfekt/klasse); gefällt mir; so ist es (gut/perfekt)
+bye = tschüss; tschüs; tschau; ciao; auf wiedersehen; bis (bald/später/dann/morgen/gleich/nachher); mach's gut; machs gut; ade; auf wiederhören; bis zum nächsten mal
+your settings = (öffne/zeig/zeige/) (mir/) deine einstellungen (öffnen/zeigen/); süzül einstellungen; (öffne/zeig/zeige) (die/) süzül einstellungen; einstellungen von süzül; wo sind deine einstellungen; (setz/setze/nimm) (deine/die) (mütze/weihnachtsmütze) (auf/ab); (setz/setze/nimm) (deinen/den) hut (auf/ab); (mütze/weihnachtsmütze/hut) (auf/ab/weg)
+
+which brain are you using = welches gehirn (benutzt du/verwendest du/hast du/nutzt du/hast du gerade); (mit welchem gehirn/mit welcher ki/mit welchem modell) (denkst du/arbeitest du/läufst du); (welche ki/welches modell/welches ki modell) (bist du/benutzt du/verwendest du/nutzt du); wer ist dein gehirn; was ist dein gehirn; womit denkst du; bist du (claude/chatgpt/gemini)
+change your brain = (wechsle/wechsel/wechsele/ändere/tausch/tausche) (dein/das) gehirn (aus/); (dein/das/) gehirn (wechseln/ändern/wählen/austauschen); (nimm/benutz/benutze/verwende/wähl/wähle) ein anderes (gehirn/modell); (andere/eine andere) ki (benutzen/nehmen/wählen/verwenden); (öffne/zeig) die gehirn einstellungen
+switch to claude = (wechsle/wechsel/wechsele/geh/schalt/schalte) (zu/zurück zu/wieder zu/auf) claude (um/); (nimm/benutz/benutze/verwende/nutz/nutze) (wieder/) claude (als gehirn/); denk mit claude; (wieder/) claude (benutzen/verwenden/nehmen/nutzen); claude als gehirn; dein gehirn soll claude sein
+switch to chatgpt = (wechsle/wechsel/wechsele/geh/schalt/schalte) (zu/auf) (chatgpt/chat gpt) (um/); (nimm/benutz/benutze/verwende/nutz/nutze) (chatgpt/chat gpt) (als gehirn/); denk mit (chatgpt/chat gpt); (chatgpt/chat gpt) (benutzen/verwenden/nehmen/nutzen); (chatgpt/chat gpt) als gehirn; dein gehirn soll (chatgpt/chat gpt) sein
+switch to openai = (wechsle/wechsel/geh) zu openai; (nimm/benutz/benutze/verwende/nutze) openai; denk mit openai; openai als gehirn
+switch to anthropic = (wechsle/wechsel/geh) zu anthropic; (nimm/benutz/benutze/verwende/nutze) anthropic; denk mit anthropic; anthropic als gehirn
+switch to gemini = (wechsle/wechsel/geh) zu gemini; (nimm/benutz/benutze/verwende/nutze) gemini (als gehirn/); denk mit gemini; gemini (benutzen/verwenden/nehmen); gemini als gehirn
+switch to openrouter = (wechsle/wechsel/geh) zu (openrouter/open router); (nimm/benutz/benutze/verwende/nutze) (openrouter/open router); denk mit openrouter; openrouter als gehirn
+switch to the local model = (wechsle/wechsel/geh) (zum/zu dem/auf das) (lokalen modell/modell auf meinem pc/eigenen modell/lokale modell); (nimm/benutz/benutze/verwende/nutze) (das/mein) (lokale modell/modell auf meinem pc/eigenes modell/lokales modell); (nimm/benutze/verwende) (ollama/lm studio); lokales modell (benutzen/verwenden/nehmen)
+
+# ---- Das Letzte noch einmal, mehr, weniger, falsch ------------------------------------------------------------------------------
+
+do it again = noch mal; nochmal; noch einmal; (mach/mache) (das/es) (noch mal/nochmal/noch einmal/wieder); (wiederhol/wiederhole) (das/es); wiederholen; das gleiche noch mal; das gleiche nochmal; dasselbe noch mal; dasselbe nochmal; nochmals; und noch mal; und nochmal
+a little more = (noch/) (ein bisschen/ein wenig/etwas/bisschen/ein stück/ein klein wenig) (mehr/weiter); noch (ein bisschen/ein wenig/etwas); mehr; noch mehr; ein tick mehr; einen tick mehr; noch einen tick
+a little less = (noch/) (ein bisschen/ein wenig/etwas/bisschen/ein klein wenig) weniger; weniger; nicht so viel; einen tick weniger; noch weniger
+too much = zu viel; (das ist/das war/das war etwas/das war ein bisschen/das ist etwas/etwas/ein bisschen) zu viel; zu weit; das war zu weit
+do the opposite = (mach/mache) das gegenteil; das gegenteil; andersherum; andersrum; anders herum; umgekehrt; genau andersrum; (mach/mache) es (andersherum/andersrum)
+open it again = (mach/mache) (es/das/ihn/sie) wieder auf; (öffne/öffnen) (es/das/ihn/sie) (wieder/noch mal/nochmal/noch einmal/erneut); wieder (öffnen/aufmachen)
+that was wrong = das war falsch; das ist falsch; das stimmt (nicht/so nicht); falsch; falsch gemacht; das war (nicht richtig/verkehrt); so nicht; das wollte ich nicht; das war nicht was ich wollte; das hast du falsch gemacht
+cancel = abbrechen; abbruch; brich ab; (brich/breche) (das/es) ab
+never mind = schon gut; egal; ist egal; lass (es/gut sein/es gut sein/es sein/mal/gut sein); doch nicht; hat sich erledigt; nicht (nötig/mehr nötig); brauche ich nicht (mehr/); nicht so wichtig; passt schon
+
+# ---- Timer, Wecker, Erinnerungen --------------------------------------------------------------------------------------------
+
+# "Erinnere mich morgen um 9 an den Müll", "... daran, den Müll rauszubringen", "... dass ich Oma anrufe". Die Zeit darf vorn, in der Mitte und hinten stehen.
+remind me {when} to "dass ich {x}" = (erinner/erinnere/erinnern) (mich/uns) {when} (daran/dran/) (dass/das) ich {x}; (erinner/erinnere/erinnern) (mich/uns) (daran/dran/) {when} (dass/das) ich {x}; {when} (erinner/erinnere/erinnern) (mich/) (daran/dran/) (dass/das) ich {x}; vergiss nicht mich {when} (daran zu erinnern/zu erinnern) (dass/das) ich {x}
+remind me {zeit} to "dass ich {x}" = (erinner/erinnere/erinnern) (mich/uns) (daran/dran/) (dass/das) ich {zeit} {x}; (erinner/erinnere/erinnern) (mich/uns) (daran/dran/) (dass/das) ich {x} {zeit}
+remind me {when} to "dass wir {x}" = (erinner/erinnere/erinnern) (mich/uns) {when} (daran/dran/) (dass/das) wir {x}
+remind me {zeit} to "dass wir {x}" = (erinner/erinnere/erinnern) (mich/uns) (daran/dran/) (dass/das) wir {zeit} {x}
+remind me the day after tomorrow at {hour} to "{x}" = (erinner/erinnere/erinnern) (mich/uns) in (zwei/2) tagen (um/gegen) {hour} (an den/an die/an das/ans/an/daran) {x}
+? = (erinner/erinnere/erinnern) (mich/uns) in {n} (tag/tagen/woche/wochen/monat/monaten/jahr/jahren) (um/gegen) {hour} {x}; (erinner/erinnere/erinnern) (mich/uns) in {n} (monat/monaten/jahr/jahren) {x}; (weck/wecke) mich in {n} (tag/tagen/woche/wochen) um {hour}
+remind me {when} to "{x}" = (erinner/erinnere/erinnern) (mich/uns) {when} (daran/dran) {x}; {when} (erinner/erinnere/erinnern) (mich/uns) (daran/dran) {x}; (erinner/erinnere/erinnern) (mich/uns) {when} (an/an den/an die/an das/ans/an der/zum/an dem/für) {x}; {when} (erinner/erinnere/erinnern) (mich/uns) (an/an den/an die/an das/ans) {x}; {when} (mich/) (an/an den/an die/an das/ans) {x} erinnern; (mich/) {when} (an/an den/an die/an das/ans) {x} erinnern; vergiss nicht mich {when} (an/an den/an die/an das/ans) {x} zu erinnern
+remind me {zeit} to "{x}" = (erinner/erinnere/erinnern) (mich/uns) (daran/dran) {zeit} {x}; (erinner/erinnere/erinnern) (mich/uns) (daran/dran) {x} {zeit}; (erinner/erinnere/erinnern) (mich/uns) (an den/an die/an das/an/ans) {x} {zeit}; (mich/) (an/an den/an die/an das/ans) {x} {zeit} erinnern; {zeit} erinnerung (an/an den/an die/an das/ans/) {x}; erinnerung {zeit} {x}; {stell} (eine/ne/mir eine/mir ne) erinnerung (für/) {zeit} (an/an den/an die/an das/ans/für/zum/) {x}; (erinner/erinnere/erinnern) (mich/uns) {zeit} {x}; (sag/sage) mir {zeit} {x}
+remind me {when} = (erinner/erinnere/erinnern) (mich/uns) {when} (daran/noch mal/nochmal/noch einmal/wieder/); {when} (erinner/erinnere) mich (daran/noch mal/nochmal/); (erinner/erinnere/erinnern) (mich/uns) (daran/dran) {when}; (erinner/erinnere/erinnern) (mich/uns) (noch mal/nochmal/noch einmal/wieder) {when}
+remind me to "dass ich {x}" = (erinner/erinnere/erinnern) (mich/uns) (daran/dran/) (dass/das) ich {x}
+remind me to "{x}" = (erinner/erinnere/erinnern) (mich/uns) (daran/dran) {x}; (erinner/erinnere/erinnern) (mich/uns) (an/an den/an die/an das/ans) {x}; (mich/) (an/an den/an die/an das/ans) {x} erinnern
+remind me = (erinner/erinnere/erinnern) (mich/uns); eine erinnerung; (stell/stelle/mach/mache/erstell/erstelle/setz) (mir/) (eine/ne) erinnerung; erinnerung (stellen/erstellen); neue erinnerung
+remind me {when} = (sag/gib/sage) (mir/) {when} bescheid; {when} (sag/gib/sage) (mir/) bescheid; (sag/gib/sage) (mir/) bescheid {when}
+
+@tim: timer = timer; kurzzeitwecker; countdown; zeitmesser; eieruhr
+@stell: set = stell; stelle; mach; mache; setz; setze; start; starte; erstell; erstelle; stell mir; (mach/mache) mir; setz mir; stelle mir; starte mir
+@ein: a = einen; nen; den; ein; einen neuen; einen kurzen; mir einen
+@auf: for = auf; für; von; über; mit
+set a timer for {long} = (mir/) {ein} {tim} ({auf}/) {long} (stellen/starten/setzen/machen); (start/starte/stell/stelle/setz/setze) (einen/den/mir einen/nen) (timer/countdown) (auf/von/für/über/mit) {long}; {stell} {ein} {tim} ({auf}/) {long} (an/); {stell} {ein} {tim} an {auf} {long}; {stell} {tim} {auf} {long}; {tim} ({auf}/) {long} (stellen/starten/setzen/an/); {stell} {ein} {long} {tim}; {long} {tim} (stellen/starten/setzen/); {long} (auf die uhr/timen/runterzählen/herunterzählen); (zähl/zähle) {long} (runter/herunter)
+set a timer for {long} called "{x}" = {stell} {ein} {tim} {auf} {long} (für/namens/mit dem namen) (den/die/das/) {x}; {stell} {ein} {tim} für (den/die/das/) {x} {auf} {long}; {stell} {ein} {x} {tim} {auf} {long}; {tim} {auf} {long} für (den/die/das/) {x}; {tim} für (den/die/das/) {x} {auf} {long}; {long} {tim} für (den/die/das/) {x}; {stell} {ein} {long} {tim} für (den/die/das/) {x}
+# Die Antwort auf "Wie lange?".
+{long} = (etwa/ungefähr/circa/so/für/auf/) {long}
+set a timer = (start/starte) (einen/den/) (timer/countdown); {stell} {ein} {tim} (an/); {stell} {tim}; {tim} (stellen/starten); {tim}
+@wecker: alarm = wecker; alarm; weckruf
+set an alarm for {when} = (mir/) {ein} {wecker} (auf/für/) {when} (stellen/machen); {stell} {ein} {wecker} (auf/für/) {when}; {stell} {wecker} (auf/für/) {when}; {stell} meinen {wecker} auf {when}; {wecker} (auf/für/) {when} (stellen/); {when} {wecker} (stellen/); {stell} {ein} {wecker} {when} an; {stell} {when} {ein} {wecker}
+set an alarm = {stell} {ein} {wecker}; {stell} {wecker}; {wecker} stellen; {wecker}
+wake me up {when} = (weck/wecke) mich {when} (auf/); {when} (weck/wecke) mich; {when} wecken; (mich/) {when} (aufwecken/wecken)
+wake me up = (weck/wecke) mich (auf/)
+
+how much time is left = wie (viel zeit/lange) (ist/) (noch/) (übrig/); wie lange noch; wieviel zeit noch; wie lange dauert es noch; restzeit
+how much time is left on the timer = wie (viel zeit/lange) (ist/läuft/bleibt) (noch/) (auf/) (dem/der/) timer (noch/); wie lange (läuft/geht) der timer noch; wie viel zeit ist noch auf dem timer; wann (ist/klingelt/läutet) der (timer/wecker) (um/zu ende/fertig/); wie steht der timer
+what timers do i have = (welche/was für) (timer/wecker/erinnerungen) (habe ich/hab ich/sind gestellt/laufen/laufen gerade/gibt es/sind aktiv) (gerade/gestellt/noch/); (zeig/zeige) (mir/) (meine/die/alle/alle meine/) (timer/wecker/erinnerungen); (meine/) (timer/wecker/erinnerungen) (anzeigen/zeigen); meine (timer/wecker/erinnerungen); woran (erinnerst du mich/wirst du mich erinnern/sollst du mich erinnern); (läuft/gibt es) (gerade/noch/) (ein/einen) timer; was ist gestellt
+show my scheduled commands = (zeig/zeige) (mir/) (meine/die) geplanten befehle; (meine/) geplante befehle; was hast du (noch/) vor; was machst du später
+snooze = (noch/) fünf minuten; noch 5 minuten; schlummern; schlummer; später (noch mal/nochmal/noch einmal/erinnern/noch mal erinnern/nochmal erinnern/wieder); (verschieb/verschiebe) (das/es/den wecker/die erinnerung); (erinner/erinnere) mich (später/gleich) (noch mal/nochmal/noch einmal/wieder/); wecker (schlummern/verschieben); snooze
+cancel the timer = (lösch/lösche/stopp/stoppe/beende/entfern/entferne/storniere) (den/meinen/diesen/) {tim}; (brich/stell/mach/mache/schalt/schalte) (den/meinen/) {tim} (ab/aus); (den/meinen/) {tim} (löschen/stoppen/abbrechen/beenden/ausschalten/aus/abstellen/ausmachen/entfernen/weg)
+cancel the alarm = (lösch/lösche/stopp/stoppe/beende/entfern/entferne) (den/meinen/diesen/) (wecker/alarm); (brich/stell/mach/mache/schalt/schalte) (den/meinen/) (wecker/alarm) (ab/aus); (den/meinen/) (wecker/alarm) (löschen/stoppen/abbrechen/beenden/ausschalten/aus/abstellen/ausmachen/entfernen/weg)
+cancel the reminder = (lösch/lösche/stopp/stoppe/beende/entfern/entferne/vergiss) (die/meine/diese/) erinnerung; (brich/schalt/schalte) (die/meine/) erinnerung (ab/aus); (die/meine/) erinnerung (löschen/stoppen/abbrechen/beenden/entfernen/weg)
+cancel the scheduled command = (lösch/lösche/stopp/stoppe) (den/meinen/) geplanten befehl; (den/meinen/) geplanten befehl (löschen/abbrechen)
+cancel all timers = (lösch/lösche/stopp/stoppe/beende/entfern/entferne) (alle/alle meine/meine/sämtliche) timer; (alle/alle meine/meine) timer (löschen/stoppen/abbrechen/beenden/aus/ausschalten); (brich/schalt/stell) alle timer (ab/aus)
+cancel all alarms = (lösch/lösche/stopp/stoppe/beende/entfern/entferne) (alle/alle meine/meine) wecker; (alle/alle meine) wecker (löschen/aus/ausschalten/abstellen); (schalt/stell) alle wecker (ab/aus)
+cancel all reminders = (lösch/lösche/stopp/stoppe/entfern/entferne/vergiss) (alle/alle meine/meine/sämtliche) erinnerungen; (alle/alle meine/meine) erinnerungen (löschen/entfernen/weg)
+cancel all scheduled commands = (lösch/lösche/stopp/stoppe) (alle/alle meine/meine) geplanten befehle; alle geplanten befehle löschen
+cancel all of them = (lösch/lösche/stopp/stoppe/entfern/entferne) (alle/alles/sie alle/alle davon); (alle/alles) (löschen/stoppen/abbrechen/weg); (brich/stell) alle ab
+cancel the {nth} one = (lösch/lösche/stopp/stoppe/entfern/entferne) (den/die/das) {nth}; (den/die/das) {nth} (löschen/stoppen/abbrechen/weg)
+cancel the {x} timer = (lösch/lösche/stopp/stoppe) den (timer/wecker) für (den/die/das/) {x}; (lösch/lösche/stopp/stoppe) den {x} timer
+cancel the {x} reminder = (lösch/lösche/stopp/stoppe/vergiss) die erinnerung (an/an den/an die/an das/ans) {x}; (die/) erinnerung (an/an den/an die/an das/ans) {x} löschen
+
+# ---- Bescheid sagen, wenn etwas fertig ist ----------------------------------------------------------------------------------------
+
+@tell: tell me = (sag/sage/gib/geb) (mir/uns/) (bitte/) (bescheid/bitte bescheid/kurz bescheid); (sag/sage) (es/) mir; (sag/sage) es mir; (meld/melde) dich; benachrichtige mich; informier mich; informiere mich; ruf mich; (warn/warne) mich; (lass/lasse) (es/) mich wissen; (lass/lasse) mich es wissen; (erinner/erinnere) mich; (piep/piepe) (mal/)
+@job: the download is done = der download (fertig/durch/abgeschlossen/zu ende/beendet/komplett) ist; der download durch ist; der download fertig heruntergeladen ist; das herunterladen (fertig/abgeschlossen) ist; die downloads (fertig/durch/abgeschlossen) sind; alles (heruntergeladen/runtergeladen) ist; die datei (heruntergeladen/runtergeladen/fertig heruntergeladen) ist; (das spiel/der film/das programm/das video) (heruntergeladen/runtergeladen/fertig heruntergeladen) ist; der download endet
+@job: the render is done = das rendern (fertig/durch/abgeschlossen/zu ende/beendet) ist; der render (fertig/durch/abgeschlossen) ist; (der export/das exportieren/der videoexport) (fertig/durch/abgeschlossen/zu ende) ist; (das video/der film/alles) (gerendert/exportiert/fertig gerendert/fertig exportiert) ist; fertig gerendert ist
+@job: the copy is done = das kopieren (fertig/durch/abgeschlossen/zu ende) ist; (die dateien/alles/die datei) (kopiert/fertig kopiert/verschoben) (ist/sind); der kopiervorgang (fertig/abgeschlossen) ist
+@job: the transfer is done = die übertragung (fertig/abgeschlossen/durch) ist; alles übertragen ist
+@job: the installation is done = die installation (fertig/abgeschlossen/durch) ist; (alles/das programm/das spiel) (installiert/fertig installiert) ist
+@job: the upload is done = der upload (fertig/durch/abgeschlossen) ist; das hochladen (fertig/abgeschlossen) ist; (alles/das video/die datei) (hochgeladen/fertig hochgeladen) ist
+@job: the update is done = das update (fertig/durch/abgeschlossen) ist; die aktualisierung (fertig/abgeschlossen) ist
+@job: this is done = (das/es/das hier/dies/dieser vorgang/der vorgang) (fertig/durch/abgeschlossen/zu ende/vorbei) ist; du fertig bist; er fertig ist; sie fertig ist
+@job: this window closes = (das/dieses) fenster (zugeht/geschlossen wird/geschlossen ist/zu ist/sich schließt)
+@job: it reaches {n} percent = (es/das/er) (bei/auf) {n} prozent (ist/steht/angekommen ist); (es/das/er) {n} prozent (erreicht/hat); {n} prozent (erreicht sind/erreicht/da sind/fertig sind)
+@job: {app} is done = {app} fertig ist; {app} durch ist
+@job: {app} closes = {app} (zugeht/zu ist/fertig und zu ist/geschlossen wird/geschlossen ist/beendet wird/beendet ist/sich schließt/sich beendet)
+@job: it says "{x}" = (da/dort/hier/auf dem bildschirm/im fenster) {x} (steht/erscheint/auftaucht); {x} (auf dem bildschirm/im fenster) (steht/erscheint/auftaucht)
+tell me when {job} = {tell} (wenn/sobald) {job}; (wenn/sobald) {job} {tell}; (wenn/sobald) {job} (sag/sage/gib) (mir/) (dann/) bescheid; (wenn/sobald) {job} dann {tell}
+when {job}, {does} = (wenn/sobald) {job} (dann/) {does}
+what are you watching = was beobachtest du (gerade/); worauf wartest du (gerade/); was überwachst du (gerade/); worauf passt du auf; was behältst du im auge
+stop watching = hör auf (zu beobachten/zu warten/zu überwachen/mit dem beobachten); (nicht mehr/nicht weiter) (beobachten/überwachen/warten); beobachten (beenden/stoppen); (beobachte/überwach/überwache) (das/es/) nicht mehr; (stopp/stoppe) (das beobachten/die beobachtung/die überwachung); du brauchst nicht mehr (zu warten/aufzupassen/zu beobachten)
+is the render done = (ist/wie weit ist) (das rendern/der render/der export) (schon/) (fertig/durch/)
+is the download done = (ist/wie weit ist) (der download/das herunterladen) (schon/) (fertig/durch/)
+
+# ---- Routinen: eigene Befehle ------------------------------------------------------------------------------------------------------
+
+when i say "{name}", {does} = wenn ich {name} sage (dann/dann bitte/bitte/) {does}; (immer/jedes mal) wenn ich {name} sage (dann/) {does}; sobald ich {name} sage (dann/) {does}; wenn ich sage {name} dann {does}; bei {name} soll {does}; ab jetzt wenn ich {name} sage (dann/) {does}
+my routines = (zeig/zeige) (mir/) (meine/die/alle/alle meine) routinen; (meine/) routinen (zeigen/anzeigen/); (welche/was für) routinen (habe ich/hab ich/gibt es/kennst du); was hast du (alles/) gelernt; was habe ich dir (alles/) beigebracht
+delete the routine {name} = (lösch/lösche/entfern/entferne/vergiss) (die/meine) routine {name}; (die/meine/) routine {name} (löschen/entfernen/vergessen)
+delete {name} = (lösch/lösche/vergiss) {name}
+change the routine {name} = (änder/ändere) (die/meine) routine {name}; (die/meine) routine {name} ändern
+
+# ---- Zuschauen und lernen ----------------------------------------------------------------------------------------------------------
+
+watch me and learn = (schau/schaue/guck/gucke/sieh) (mir/) (jetzt/) (genau/) zu (und/) (lern/lerne/lerne davon/lern davon/lern es/merk es dir/merk dir das); (schau/guck/sieh) (mir/) (jetzt/) (genau/) zu; (lern/lerne) (von mir/das/das hier/diesen ablauf/etwas neues/diese aufgabe); ich zeig (dir/es dir) (jetzt/) (etwas/was/wie das geht/wie es geht/mal was/); ich zeige (dir/es dir) (jetzt/) (etwas/was/wie das geht/wie es geht/); ich bringe dir (jetzt/) (etwas/was) bei; ich bring dir (jetzt/) (etwas/was) bei; pass auf und lern; merk dir (was ich mache/was ich tue/was ich jetzt mache); (beobachte/beobachte mich) und lern
+learn this as {name} = (lern/lerne/merk dir) (das/das hier/diesen ablauf/diese aufgabe) (als/unter dem namen/unter) {name}; (schau/guck/sieh) (mir/) zu und (lern/lerne) {name}; ich zeig dir {name}
+done = fertig; ich bin fertig; bin fertig; das war's; das wars; das war es; das ist alles; das war alles; alles fertig; geschafft; hast du es (verstanden/kapiert/gelernt/dir gemerkt); hast du das (verstanden/kapiert/gelernt/dir gemerkt); (hör/höre) auf zuzuschauen; (hör/höre) auf zu lernen; zuschauen beenden; aufnahme (beenden/stoppen); ende
+delete the last step = (lösch/lösche/streich/streiche/entfern/entferne/vergiss) den letzten schritt; (den/) letzten schritt (löschen/streichen/entfernen/weg)
+delete step {n} = (lösch/lösche/streich/streiche/entfern/entferne) (den/) schritt (nummer/) {n}; schritt {n} (löschen/streichen/entfernen/weg)
+delete the {nth} step = (lösch/lösche/streich/streiche/entfern/entferne) den {nth} schritt; den {nth} schritt (löschen/streichen/entfernen)
+yes = ja; jep; jo; jup; jawohl; ja bitte; ja gern; ja gerne; ja mach (das/); klar; na klar; ja klar; sicher; gern; gerne; natürlich; genau; richtig; einverstanden; in ordnung; okay ja; (mach/mache) das; (mach/mache) es; (mach/mache) ruhig; unbedingt; auf jeden fall
+no = nein; nee; nö; nein danke; jetzt nicht; nicht jetzt; lieber nicht; später; auf keinen fall
+try it = (probier/probiere) (es/das) (aus/mal aus/einmal aus/gleich aus/); ausprobieren; (test/teste) (es/das); (lass/lasse) es laufen; versuch es (mal/einmal/); versuche es
+ask me every time = (frag/frage) mich (jedes mal/immer/jedesmal/dann jedes mal/vorher); jedes mal (fragen/nachfragen/mich fragen); immer (fragen/nachfragen); (frag/frage) (jedes mal/immer) (nach/)
+ask me at step {n} = (frag/frage) mich (bei/in/bei dem) schritt {n} (jedes mal/immer/); bei schritt {n} (jedes mal/immer/) fragen
+don't ask = (frag/frage) (nicht/nicht mehr/nicht mehr nach); nicht (fragen/mehr fragen/nachfragen); immer (dasselbe/das gleiche/den gleichen text) (schreiben/nehmen)
+call it {name} = (nenn/nenne) (es/das/sie) {name}; es soll {name} heißen; (es/das/sie) heißt {name}; der name ist {name}; name {name}; soll {name} heißen
+show the steps = (zeig/zeige) (mir/) (die/alle) schritte; schritte (zeigen/anzeigen); welche schritte (sind das/hat es/sind es); (die/) schritte
+the same = (das gleiche/dasselbe/das selbe/der gleiche/denselben) (wie letztes mal/wie immer/); wie letztes mal; wie beim letzten mal
+leave it empty = (schreib/schreibe) nichts; (lass/lasse) (es/das/das feld) (leer/frei); leer (lassen/); nichts (schreiben/eintragen/)
+forget it = vergiss (das/es) (wieder/)
+what does {name} do = was macht (die routine/) {name}; (zeig/zeige) (mir/) die schritte von {name}; welche schritte hat {name}
+
+# ---- Namen und Wörter ----------------------------------------------------------------------------------------------------------------
+
+learn the name {name} = (lern/lerne/merk dir/merke dir) (den/diesen/diesen neuen/) namen {name}; (lern/lerne/merk dir/merke dir) (das/dieses/ein neues/) wort {name}
+when you hear {x}, write {y} = wenn du {x} (hörst/verstehst) (dann/) (schreib/schreibe/meine ich/verstehe/versteh/nimm) {y}; wenn ich {x} sage (dann/) meine ich {y}; mit {x} meine ich {y}; (schreib/schreibe) {y} wenn du {x} hörst; ab jetzt wenn ich {x} sage meine ich {y}
+not {x}, {y} = nicht {x} sondern {y}
+you misheard, i said {x} = du hast (dich/mich/das/) (verhört/falsch verstanden/falsch gehört/missverstanden) (ich sagte/ich habe gesagt/ich hab gesagt/ich meinte) {x}; (ich sagte/ich habe gesagt/ich hab gesagt) {x}; (falsch verstanden/verhört/falsch gehört) (ich sagte/ich habe gesagt/ich hab gesagt/ich meinte) {x}; das habe ich nicht gesagt ich sagte {x}
+you misheard = du hast (dich/mich/das/) (verhört/falsch verstanden/falsch gehört/missverstanden); (falsch verstanden/verhört/falsch gehört); das habe ich nicht gesagt; das hab ich nicht gesagt; das war nicht was ich gesagt habe
+what words have you learned = (welche/was für) (wörter/namen) (hast du gelernt/kennst du/habe ich dir beigebracht); (zeig/zeige) (mir/) (die/deine/meine) (gelernten wörter/gelernten namen/wörterliste/wörter); (mein/dein) wörterbuch; (zeig/zeige) (mir/) (mein/das/dein) wörterbuch
+forget the word {x} = (vergiss/lösch/lösche) (das/dieses) wort {x}; (vergiss/lösch/lösche) (den/diesen) namen {x}; (das/) wort {x} (vergessen/löschen); (den/) namen {x} (vergessen/löschen)
+forget all words = (vergiss/lösch/lösche) alle (wörter/gelernten wörter/namen/gelernten namen); (vergiss/lösch/lösche) (das/mein/dein) wörterbuch; alle (wörter/gelernten wörter) (vergessen/löschen)
+
+# ---- Kopiertes -------------------------------------------------------------------------------------------------------------------------
+
+@was: what = was ich; was ich gerade; was ich eben; was ich vorhin; was ich zuletzt; das was ich; das was ich gerade; das was ich eben; das was ich zuletzt; den text den ich; den text den ich gerade; den text den ich zuletzt
+paste what i copied = (füg/füge) das ein was ich (gerade/eben/zuletzt/vorhin/) kopiert habe; (füg/füge) {was} kopiert habe ein; (füg/füge) ein {was} kopiert habe; (füg/füge) (das zuletzt kopierte/das gerade kopierte/meine letzte kopie/die letzte kopie) ein; {was} kopiert habe einfügen; (das zuletzt kopierte/das gerade kopierte/die letzte kopie) einfügen
+paste what i copied before = (füg/füge) ein was ich (davor/vorher/früher/zuvor/vorhin davor/vor diesem) kopiert habe; (füg/füge) (das was ich/was ich/den text den ich/das) (davor/vorher/früher/zuvor) (kopiert habe/kopierte/kopierte hatte) (ein/); (füg/füge) (das vorige/das vorherige/die vorige kopie/die vorherige kopie/das vorletzte/die vorletzte kopie/das davor/den davor/den text davor) ein; (die vorige kopie/die vorherige kopie/das vorletzte/das davor/was ich davor kopiert habe) einfügen
+paste number {n} = (füg/füge) (die/den/das/) (nummer/nummero) {n} ein; (nummer/) {n} einfügen; (füg/füge) {n} ein
+paste the {nth} one = (füg/füge) (den/die/das) {nth} (kopie/text/) ein; (den/die/das) {nth} (kopie/text/) einfügen
+@was2: link = link; den link; die internetadresse; die webadresse; die url; url
+@was2: mail = mailadresse; die mailadresse; die e mail adresse; e mail adresse; die mail adresse; die e mail; die mail
+@was2: phone number = telefonnummer; die telefonnummer; die handynummer; handynummer; die nummer von
+@was2: number = nummer; die nummer; die zahl; den code; code
+@was2: address = adresse; die adresse; die anschrift; anschrift
+paste the {was2} i copied = (füg/füge) {was2} (den/die/das) ich (gerade/eben/vorhin/zuletzt/davor/vorher/) kopiert habe (ein/); (füg/füge) {was2} ein (den/die/das) ich (gerade/eben/vorhin/zuletzt/davor/vorher/) kopiert habe; (füg/füge) (den/die/das) (kopierten/kopierte/zuletzt kopierten/zuletzt kopierte) {was2} ein; (kopierten/kopierte/den kopierten/die kopierte) {was2} einfügen; {was2} (den/die) ich kopiert habe einfügen
+show what i copied = (zeig/zeige) (mir/) (alles/) was ich (alles/) kopiert habe; was habe ich (alles/zuletzt/heute/) kopiert; was hab ich (alles/zuletzt/heute/) kopiert; (zeig/zeige/öffne) (mir/) (den/die/meine/) (zwischenablageverlauf/zwischenablage verlauf/kopierte texte/kopien/kopierten texte/zwischenablage); (zwischenablageverlauf/verlauf der zwischenablage/kopierverlauf) (zeigen/anzeigen/öffnen/)
+clear the clipboard history = (lösch/lösche/leer/leere/vergiss) (den/die/meine/) (zwischenablageverlauf/zwischenablage/verlauf der zwischenablage/kopierverlauf/kopierten texte); vergiss (alles/) was ich kopiert habe; (den/) (zwischenablageverlauf/verlauf der zwischenablage) (löschen/leeren); zwischenablage (leeren/löschen)
+
+# ---- Text in Bildern --------------------------------------------------------------------------------------------------------------------
+
+@txt: text = text; den text; die schrift; das geschriebene; die wörter
+@txt: phone number = telefonnummer; die telefonnummer; die handynummer
+@txt: number = nummer; die nummer; die zahl; die zahlen
+@txt: link = link; den link; die internetadresse; die webadresse
+@txt: address = adresse; die adresse; die anschrift
+@txt: email = mailadresse; die mailadresse; die e mail adresse; die mail adresse
+@txt: code = code; den code
+@bild: picture = (im/aus dem/auf dem/vom/in dem/von dem) (bild/foto/poster/plakat); (in/aus/von/auf) (diesem/dem) (bild/foto/poster/plakat)
+@bild: screenshot = (im/aus dem/auf dem/vom) (screenshot/bildschirmfoto)
+@bild: slide = (auf der/von der/aus der/in der) folie
+@bild: video = (im/aus dem/in dem/vom/auf dem) (video/film/clip); (in/aus) diesem (video/film)
+@bild: screen = (auf dem/vom/aus dem/am) bildschirm
+copy the {txt} in the {bild} = (kopier/kopiere/hol/hole) (mir/) {txt} {bild} (heraus/raus/); {txt} {bild} (kopieren/herauskopieren/rauskopieren/abschreiben); (schreib/schreibe) (mir/) {txt} {bild} ab; (kopier/kopiere) (mir/) {txt} (der/die/das) {bild} (steht/ist)
+copy the text in the {bild} = (kopier/kopiere/schreib/schreibe) (mir/) (alles/) was {bild} steht (ab/)
+read the {txt} in the {bild} = (lies/lese) (mir/) {txt} {bild} (vor/); {txt} {bild} (vorlesen/lesen)
+read the text in the {bild} = (lies/lese) (mir/) (vor/) was {bild} steht (vor/); was steht (da/dort/) {bild}
+let me select the text = (lass/lasse) mich (auswählen/es auswählen/den text auswählen/die stelle auswählen/zeichnen/markieren); ich (wähle/wähl) (den text/die stelle/den bereich/es) (selbst/selber/) aus; ich (markiere/markier) (den text/die stelle/den bereich) (selbst/selber/); (den/einen) bereich zum kopieren (auswählen/wählen); (text/bereich) (selbst/selber) auswählen; ich zeig dir (wo/den text/die stelle)
+
+# ---- Diktat -------------------------------------------------------------------------------------------------------------------------------
+
+start dictation = diktat; diktat (starten/start/an/beginnen/anfangen/ein/einschalten); (start/starte/beginn/beginne) (das/mit dem/ein/) diktat; (diktiermodus/diktatmodus) (an/starten/); diktieren; diktier; diktiere; (fang/fange) an zu (schreiben/tippen); ich (möchte/will) (dir/) (etwas/was/) diktieren; ich diktiere (jetzt/dir/dir was/dir etwas/); (schreib/schreibe) mit (was ich sage/); (schreib/schreibe) (auf/) was ich sage; mitschreiben; nimm ein diktat auf
+stop dictation = diktat (beenden/ende/stopp/stoppen/aus/fertig/schluss/beendet/ausschalten/schließen); (beende/stopp/stoppe) (das/) diktat; ende (des diktats/vom diktat/diktat); (diktieren/diktiermodus/diktatmodus) (beenden/aus/stoppen); (hör/höre) auf (zu schreiben/zu tippen/mitzuschreiben/zu diktieren/mit schreiben/mit dem diktat); (nicht mehr/nicht weiter) (schreiben/mitschreiben/tippen); schluss mit dem diktat
+delete that = (lösch/lösche/streich/streiche/entfern/entferne) (das/es/das wieder/das letzte/das gerade/das eben) (wieder/); das (löschen/streichen); nein (lösch/lösche) das; das wieder (löschen/weg); weg damit
+delete the last sentence = (lösch/lösche/streich/streiche) (den/) letzten satz; (den/) (letzten/letzter) satz (löschen/streichen/weg)
+delete the last word = (lösch/lösche/streich/streiche) (das/) letzte wort; (das/) (letzte/letztes) wort (löschen/streichen/weg)

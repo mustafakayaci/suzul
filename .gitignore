@@ -1,0 +1,20 @@
+# What the scripts make or fetch
+/dist/
+/build/
+/release/
+/voice/
+*.old
+*.rsp
+
+# Things of the person who works here
+/hiz-denemesi/
+/docs/taslak/
+/data/
+.vs/
+.vscode/
+.idea/
+*.user
+*.log
+Thumbs.db
+desktop.ini
+.claude/settings.local.json

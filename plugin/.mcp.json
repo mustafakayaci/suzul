@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "suzul": {
+      "command": "${LOCALAPPDATA}/Programs/Suzul/suzul-cli.exe",
+      "args": ["mcp"]
+    }
+  }
+}

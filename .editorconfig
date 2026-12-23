@@ -1,0 +1,19 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{ps1,yml,yaml,json,xaml,svg}]
+indent_size = 2
+
+# Windows PowerShell 5.1 reads a script as UTF-8 only with this mark.
+[*.ps1]
+charset = utf-8-bom
+
+# Spaces at the end of a line can be part of a translated text, and two of them are a line break in Markdown.
+[{lang/*.txt,*.md}]
+trim_trailing_whitespace = false

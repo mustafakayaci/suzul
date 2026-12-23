@@ -1,0 +1,62 @@
+<!-- The bar. The card grows out of a small resting line; the line itself is added in BarView.cs. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Width="720" Height="360" UseLayoutRounding="True" TextOptions.TextRenderingMode="Grayscale" FocusVisualStyle="{x:Null}">
+  <Grid x:Name="Holder" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,24,0,24">
+    <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+    <Grid x:Name="ShadowHost" IsHitTestVisible="False"/>
+    <Border x:Name="Card" CornerRadius="18" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" ClipToBounds="True" SnapsToDevicePixels="True">
+      <Grid>
+        <Grid x:Name="Content" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,26">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+          <Grid x:Name="Strip" Margin="20,12,16,0">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock x:Name="StripText" Style="{DynamicResource Note}" MaxHeight="154" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+            <Button x:Name="StripButton" Grid.Column="1" Style="{DynamicResource LinkButton}" Margin="12,0,4,0" VerticalAlignment="Center"/>
+          </Grid>
+
+          <StackPanel x:Name="AskPanel" Grid.Row="1" Margin="20,20,20,2">
+            <TextBlock x:Name="AskText" Style="{DynamicResource Body}" FontSize="17" LineHeight="24" FontWeight="SemiBold" MaxHeight="168" TextTrimming="CharacterEllipsis" Margin="0,0,4,0"/>
+            <TextBlock x:Name="AskNote" Style="{DynamicResource Note}" Margin="0,4,4,0"/>
+            <DockPanel Margin="0,16,0,0">
+              <Button x:Name="No" DockPanel.Dock="Right" Style="{DynamicResource MainButton}" MinWidth="104" Margin="8,0,0,0"/>
+              <Button x:Name="Yes" DockPanel.Dock="Right" Style="{DynamicResource PlainButton}" MinWidth="104"/>
+              <TextBlock x:Name="AskTime" Style="{DynamicResource Note}" VerticalAlignment="Center"/>
+            </DockPanel>
+          </StackPanel>
+
+          <Grid x:Name="Main" Grid.Row="2" Margin="0,7,8,0">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel x:Name="WordsHost" VerticalAlignment="Center">
+              <TextBlock x:Name="Words" Style="{DynamicResource Body}" FontSize="16" LineHeight="23" MaxHeight="207" TextTrimming="CharacterEllipsis" Margin="20,7,12,6"/>
+              <Button x:Name="WordsButton" Style="{DynamicResource LinkButton}" HorizontalAlignment="Left" Margin="18,0,12,4"/>
+            </StackPanel>
+            <Grid x:Name="InputHost" Margin="20,0,12,0" Height="36">
+              <TextBlock x:Name="Hint" Style="{DynamicResource Body}" FontSize="16" LineHeight="23" Foreground="{DynamicResource Soft}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              <TextBox x:Name="Input" FontFamily="{DynamicResource TextFont}" FontSize="16" Foreground="{DynamicResource Ink}" CaretBrush="{DynamicResource Ink}" SelectionBrush="{DynamicResource Fill}" Background="Transparent" BorderThickness="0" Padding="0" Margin="-2,0,0,0" VerticalContentAlignment="Center" MaxLength="4000" FocusVisualStyle="{x:Null}">
+                <TextBox.Template><ControlTemplate TargetType="TextBox"><Border Background="Transparent"><ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"/></Border></ControlTemplate></TextBox.Template>
+              </TextBox>
+              <TextBlock x:Name="KeyHint" Style="{DynamicResource Keys}" Foreground="{DynamicResource Soft}" FontWeight="Normal" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            </Grid>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+              <Button x:Name="Mic" Style="{DynamicResource IconButton}"/>
+              <Button x:Name="Stop" Style="{DynamicResource IconButton}" Foreground="{DynamicResource Ink}" Margin="4,0,0,0"/>
+              <Button x:Name="Gear" Style="{DynamicResource IconButton}" Margin="4,0,0,0"/>
+              <Button x:Name="Brain" Width="28" Height="36" Cursor="Hand" FocusVisualStyle="{DynamicResource RingInside}">
+                <Button.Template><ControlTemplate TargetType="Button"><Border Background="Transparent"><Ellipse x:Name="Dot" Width="9" Height="9" StrokeThickness="1.6" Stroke="{DynamicResource Soft}"/></Border>
+                  <ControlTemplate.Triggers>
+                    <Trigger Property="Tag" Value="on"><Setter TargetName="Dot" Property="Fill" Value="{DynamicResource Air}"/><Setter TargetName="Dot" Property="Stroke" Value="{DynamicResource Air}"/></Trigger>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Dot" Property="Width" Value="12"/><Setter TargetName="Dot" Property="Height" Value="12"/></Trigger>
+                  </ControlTemplate.Triggers></ControlTemplate></Button.Template>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Grid>
+        <Path x:Name="RestMic" Data="{DynamicResource IconMic}" Stroke="{DynamicResource Ink}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" Stretch="None" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,0,0">
+          <Path.LayoutTransform><ScaleTransform ScaleX="0.8" ScaleY="0.8"/></Path.LayoutTransform>
+        </Path>
+        <Grid x:Name="LineHost" VerticalAlignment="Bottom" Height="30" Margin="18,0,18,2"/>
+      </Grid>
+    </Border>
+  </Grid>
+</Grid>

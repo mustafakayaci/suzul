@@ -1,0 +1,24 @@
+name: A language
+description: Add a new language, or repair a translation.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: A language is three text files, and needs no programming. [lang/README.md](https://github.com/mustafakayaci/suzul/blob/main/lang/README.md) explains them.
+  - type: input
+    id: language
+    attributes:
+      label: Which language?
+      placeholder: Español
+    validations: { required: true }
+  - type: dropdown
+    id: what
+    attributes:
+      label: What is it about?
+      options: [I want to add this language, A text is wrong or sounds strange, It does not understand a sentence]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: For a wrong text, the text as you see it and how you would say it. For a sentence, how people really say it, in several ways.
