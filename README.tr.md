@@ -76,6 +76,8 @@ Güncelleme, kaldırma ve penceresiz kurulum: [docs/SETUP.md](docs/SETUP.md) (İ
 | “Her sabah 9'da Chrome'u aç”, “10 dakika sonra sesi kıs” | Vakti gelince yapar. Beş saniye önce haber verir, <kbd>Esc</kbd> ile vazgeçersin |
 | “Chrome ve Word'ü yan yana koy”, “bunu diğer ekrana taşı” | Pencereleri yerleştirir; “geri al” eski haline getirir |
 | “Dün indirdiğim pdf'i aç” | Dosyayı bulur ve açar, birden çoksa sorar |
+| “Masaüstündeki pdf'leri Faturalar klasörüne topla”, “masaüstünü düzenle” | Neyi taşıyacağını gösterir, önce sorar. “Dosyaları geri al” eski haline getirir |
+| “İmzamı yapıştır”, “adresimi yaz” | Bir kez sakladığın metni yazar |
 | “İş modu dediğimde Chrome ve Spotify'ı aç” | Öğrenir; sonra “iş modu” demen yeter |
 
 <details>
@@ -89,6 +91,7 @@ Güncelleme, kaldırma ve penceresiz kurulum: [docs/SETUP.md](docs/SETUP.md) (İ
 | Bir yazıyı seç, “bunu İngilizceye çevir” | Çevirisini seçtiğin yazının yerine koyar |
 | “Şu resimdeki yazıyı kopyala” | Resimdeki, videodaki ya da ekrandaki yazıyı metne çevirir |
 | “Ondan önceki kopyaladığımı yapıştır” | Kopyaladığın son 50 yazıyı Süzül kapanana kadar aklında tutar |
+| “Rapor hazırla işini paylaş” | Öğrettiğin işi dosya yapar. Arkadaşın eklemeden önce bütün adımlarını görür |
 | Premiere'de “buradan kes”, Photoshop'ta “arka planı sil”, YouTube'da “10 saniye ileri” | Açık programın kendi komutunu verir. “Bu programda neler yapabilirsin” dersen listesini gösterir |
 | “Dikte başlat” | Konuştuğunu imlecin olduğu yere yazar |
 | “Yanlış yaptın” | Öğrendiği yanlış işi unutur |
@@ -143,12 +146,13 @@ Hesabın bir şirketin ya da okulunsa, planın burada kullanılıp kullanılamay
 
 </details>
 
-## Beş satırda gizlilik
+## Altı satırda gizlilik
 
 - **Sesin bilgisayarında kalır.** Orada yazıya çevrilir, kaydı tutulmaz.
 - **Süzül'ün bildiği işler hiçbir yere gitmez.** Yalnızca öbür komutlar seçtiğin beyne gider: sözlerin, pencerenin başlığı ve görünen adlar. E-posta adresleri çıkarılır.
 - **Pencerenin resmi** yalnızca beyin, komutunu bitirmek için isterse gider.
 - **Sunucu, hesap ve telemetri yok.** Yeni bir hizmete ilk sözün gitmeden önce Süzül şirketin adını söyler ve onayını bekler.
+- **Günde bir kez yeni sürüm var mı diye** GitHub sayfasına bakar. Seninle ilgili bir şey gitmez, kendiliğinden bir şey kurulmaz, istersen kapatırsın.
 - **Bakmadığı yerler var:** şifre kutuları, işi öğretirken açık olan gizli tarayıcı pencereleri ve engellediğin programlar.
 
 Tablonun tamamı [SECURITY.md](SECURITY.md) dosyasında (İngilizce).

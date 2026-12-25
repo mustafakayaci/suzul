@@ -1102,3 +1102,59 @@ stop dictation = diktat (beenden/ende/stopp/stoppen/aus/fertig/schluss/beendet/a
 delete that = (lösch/lösche/streich/streiche/entfern/entferne) (das/es/das wieder/das letzte/das gerade/das eben) (wieder/); das (löschen/streichen); nein (lösch/lösche) das; das wieder (löschen/weg); weg damit
 delete the last sentence = (lösch/lösche/streich/streiche) (den/) letzten satz; (den/) (letzten/letzter) satz (löschen/streichen/weg)
 delete the last word = (lösch/lösche/streich/streiche) (das/) letzte wort; (das/) (letzte/letztes) wort (löschen/streichen/weg)
+
+# ---- Texte unter einem Namen: "füge meine Unterschrift ein" (SavedTexts.cs). {eigen} ist, was Leute so aufbewahren; bei anderen Namen muss "gespeicherten Text" dabeistehen.
+@eigen: Unterschrift = unterschrift
+@eigen: Signatur = signatur
+@eigen: Adresse = adresse; anschrift
+@eigen: IBAN = iban
+@eigen: Kontonummer = kontonummer
+@eigen: Telefonnummer = telefonnummer; handynummer; nummer
+@eigen: E-Mail-Adresse = e-mail-adresse; mailadresse; e-mail
+@eigen: Webseite = webseite; website; homepage; internetseite
+save this as text {x} = (speicher/speichere/merk dir/merke dir/behalte/sichere) (das/dies/das hier/diesen text/den text/den markierten text/die auswahl/das markierte) als (mein/meine/meinen/text/gespeicherten text) {x}
+save what i copied as text {x} = (speicher/speichere/merk dir/merke dir/behalte) (das kopierte/den kopierten text/was ich kopiert habe) als (mein/meine/meinen/text) {x}
+save text {eigen}: {x} = (mein/meine) {eigen} (lautet/soll sein/soll lauten) {x}
+paste the saved text {x} = (füg/füge/setz/setze) (hier/) (mein/meine/meinen/den gespeicherten text/den text) {x} (hier/) ein; (mein/meine/meinen/den gespeicherten text) {x} (hier/) (einfügen/einsetzen); schreib (hier/) (mein/meine) {eigen} (hier/) (hin/)
+what is my {eigen} = (was ist/wie ist/wie lautet/wie war) (mein/meine) {eigen}
+show my {eigen} = (zeig/zeige) (mir/) (mein/meine) {eigen}
+delete the saved text {x} = (lösch/lösche/entfern/entferne/vergiss) (den gespeicherten text/meine gespeicherte/meinen gespeicherten) {x}
+my saved texts = (zeig/zeige) (mir/) (meine/die/alle/alle meine) gespeicherten texte; (meine/) gespeicherten texte (zeigen/anzeigen/); welche texte (hast du/habe ich/hab ich) gespeichert
+
+# ---- Dateien verschieben, sortieren, umbenennen (FileJobs.cs)
+@art: pdfs = pdfs; pdf-dateien; pdf dateien
+@art: word files = word-dateien; word dateien; word-dokumente
+@art: excel files = excel-dateien; excel dateien; excel-tabellen; tabellen
+@art: presentations = präsentationen; powerpoint-dateien
+@art: pictures = bilder; fotos; bilddateien
+@art: screenshots = screenshots; bildschirmfotos
+@art: videos = videos; filme
+@art: songs = lieder; songs; musikdateien
+@art: archives = archive; zip-dateien
+@art: documents = dokumente
+@art: files = dateien
+@wo: on my desktop = (auf/von) (meinem/dem) (desktop/schreibtisch); vom (desktop/schreibtisch)
+@wo: in my downloads = (in/aus/von) (meinen/den) downloads; (im/aus dem) (download-ordner/downloads-ordner)
+@wo: in my documents = (in/aus) (meinen/den) dokumenten; (im/aus dem) dokumente-ordner
+@wo: in my pictures = (in/aus) (meinen/den) bildern; (im/aus dem) bilder-ordner
+@ziel: desktop = (desktop/schreibtisch)
+@ziel: documents = dokumente
+@ziel: pictures = bilder
+@ziel: downloads = downloads
+move the {art} {wo} to {x} = (verschieb/verschiebe/räum/räume/pack/packe/leg/lege/beweg/bewege/schieb/schiebe/sammel/sammle) (alle/die/alle meine/meine/) {art} {wo} in (den ordner/einen ordner/einen neuen ordner/den neuen ordner/) {x}; (alle/die/) {art} {wo} in (den ordner/einen ordner/einen neuen ordner/) {x} (verschieben/legen/packen)
+move the {art} {wo} to my {ziel} = (verschieb/verschiebe/pack/packe/leg/lege/beweg/bewege/schieb/schiebe) (alle/die/alle meine/meine/) {art} {wo} (in meine/in die/in den ordner/auf den/auf meinen) {ziel}
+copy the {art} {wo} to {x} = (kopier/kopiere) (alle/die/alle meine/meine/) {art} {wo} in (den ordner/einen ordner/einen neuen ordner/den neuen ordner/) {x}
+rename the {art} {wo} to {x} = (benenn/benenne) (alle/die/alle meine/meine/) {art} {wo} in {x} um; (alle/die/) {art} {wo} in {x} umbenennen
+tidy up my desktop = (räum/räume/sortier/sortiere/ordne) (mir/) (meinen/den) (desktop/schreibtisch) (auf/); (desktop/schreibtisch) (aufräumen/sortieren/ordnen)
+tidy up my downloads = (räum/räume/sortier/sortiere/ordne) (mir/) (meine/die/meinen/den) (downloads/download-ordner/downloads-ordner) (auf/); downloads (aufräumen/sortieren/ordnen)
+tidy up my documents = (räum/räume/sortier/sortiere/ordne) (meine/die) dokumente (auf/); dokumente (aufräumen/sortieren)
+put the files back = (leg/lege/pack/packe/schieb/schiebe/tu) die dateien (wieder/) zurück; (die/) dateien (wieder/) (zurücklegen/zurückschieben); (mach/mache) das (verschieben/sortieren/umbenennen/aufräumen) rückgängig
+
+# ---- gelernte Befehle weitergeben (JobSharing.cs)
+share the job {name} = (teil/teile) (den befehl/die routine/die aufgabe) {name}; (den befehl/die routine) {name} teilen; (exportier/exportiere) (den befehl/die routine/) {name}
+add the shared job = (füg/füge) (den/die) (geteilten befehl/geteilte routine/erhaltenen befehl) hinzu; (geteilten/erhaltenen) befehl hinzufügen; befehl aus (einer/der/) datei (hinzufügen/laden); (füg/füge) (einen/den) befehl aus (einer/der) datei hinzu
+
+# ---- neue Versionen (Updates.cs)
+is there a new version of süzül = gibt es (eine neue version/ein update/eine neuere version) (von süzül/für süzül/von dir/für dich/); bist du (aktuell/auf dem neuesten stand); ist süzül aktuell; (such/suche/schau/prüf/prüfe) nach (updates für süzül/einer neuen version/süzül-updates)
+update süzül = (aktualisier/aktualisiere) (süzül/dich); (lade/lad/öffne/zeig/zeige) (mir/) die neue version (herunter/runter/von süzül/)
+what version are you = welche version (bist du/ist das/habe ich/hab ich/von süzül habe ich); (was ist/wie ist) deine version

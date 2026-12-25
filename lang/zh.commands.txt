@@ -916,3 +916,57 @@ delete the last word = (删除/删掉/去掉)(最后/上/前)(一/)个(词/字/�
 @changing = 这; 那; 它; 他; 她; 今天; 明天; 昨天; 前天; 后天; 今晚; 明晚; 明早; 现在; 刚才; 刚刚; 当前; 目前; 最新; 最后; 最近; 附近; 上一; 上次; 上个; 下一; 下次; 下个; 第; 选中; 所选; 回复; 答复; 回信; 翻译; 总结; 概括; 摘要; 解释; 改写; 润色; 修改
 @toggle = 切换; 反过来; 开关一下; 相反
 @clipboard = 剪贴板; 剪切板; 复制; 粘贴; 拷贝
+
+# ---- 按名称保存的文字："粘贴我的签名"（SavedTexts.cs）。{own} 是人们常存的东西。
+@own: 签名 = 签名; 落款
+@own: 地址 = 地址; 住址; 收货地址
+@own: 电话 = 电话; 电话号码; 手机号; 手机号码
+@own: 邮箱 = 邮箱; 邮箱地址; 邮件地址
+@own: 银行账号 = 银行账号; 账号; 银行账户
+@own: 网站 = 网站; 网址; 主页
+save this as text {x} = (把/将)(这个/这段/这段文字/这段话/选中的/选中的文字/选中的内容)(存为/存成/保存为/保存成/记为/记成/设为)我的{x}; (把/将)(这段文字/这段话/选中的文字)(存为/存成/保存为/保存成)文字{x}
+save what i copied as text {x} = (把/将)(我/)(刚才/刚刚/)复制的(内容/文字/东西/)(存为/存成/保存为/保存成)我的{x}
+save text {own}: {x} = (把/将/)我的{own}(设为/设成/记为)(：/){x}
+paste the saved text {x} = (粘贴/贴上/插入)(一下/)我的{x}; (把/将)我的{x}(粘贴/贴/插入)(上/上去/进来/进去/到这里/在这里/这里/一下/); (输入/写上/写)我的{own}
+what is my {own} = 我的{own}是(什么/多少/哪个)
+show my {own} = (显示/给我看看/给我看/看看)(一下/)我的{own}
+delete the saved text {x} = (删除/删掉/忘掉/忘记)(我/)(保存的/存的)(文字/文本/){x}
+my saved texts = 我(保存的/存的/保存过的/存过的)(文字/文本)(有哪些/有什么/列表/); (显示/列出/看看)(一下/)我(保存的/存的)(文字/文本); 我(保存/存)了(哪些/什么)(文字/文本)
+
+# ---- 移动、整理、重命名文件（FileJobs.cs）
+@files: pdfs = pdf; pdf文件; pdf文档
+@files: word files = word文档; word文件
+@files: excel files = excel文件; excel表格; 表格
+@files: presentations = ppt; ppt文件; 演示文稿
+@files: pictures = 图片; 照片; 相片
+@files: screenshots = 截图; 截屏
+@files: videos = 视频; 影片
+@files: songs = 音乐; 歌曲; 歌
+@files: archives = 压缩包; 压缩文件
+@files: documents = 文档
+@files: files = 文件; 东西
+@from: on my desktop = (我/)桌面(上/上面/里/)
+@from: in my downloads = (我/)下载(文件夹/目录/)(里/中/里面/)
+@from: in my documents = (我/)文档(文件夹/)(里/中/里面)
+@from: in my pictures = (我/)图片(文件夹/)(里/中/里面)
+move the {files} {from} to {x} = (把/将){from}(的/)(所有/全部/所有的/)(的/){files}(都/)(移到/移动到/移进/放到/放进/挪到/整理到)(一个/)(新/)(叫/名为/){x}(文件夹/的文件夹/目录/)(里/中/里面/去/)
+@dest: desktop = 桌面
+@dest: documents = 文档
+@dest: pictures = 图片
+@dest: downloads = 下载
+move the {files} {from} to my {dest} = (把/将){from}(的/)(所有/全部/所有的/)(的/){files}(都/)(移到/移动到/放到/放进/挪到){dest}(上/上面/文件夹/)(里/中/里面/去/)
+copy the {files} {from} to {x} = (把/将){from}(的/)(所有/全部/所有的/)(的/){files}(都/)(复制到/拷贝到){x}(文件夹/的文件夹/目录/)(里/中/里面/)
+rename the {files} {from} to {x} = (把/将){from}(的/)(所有/全部/所有的/)(的/){files}(都/)(重命名为/改名为/命名为/改名叫){x}
+tidy up my desktop = (整理/收拾/清理)(一下/下/)(我的/)桌面(文件/)
+tidy up my downloads = (整理/收拾)(一下/下/)(我的/)下载(文件夹/目录/)
+tidy up my documents = (整理/收拾)(一下/下/)(我的/)文档(文件夹/)
+put the files back = (把/将/)文件(都/)(放回去/放回原处/移回去/放回原位/恢复原位); 撤销(文件移动/文件整理/移动文件/重命名)
+
+# ---- 分享教过的命令（JobSharing.cs）
+share the job {name} = (分享/导出)(一下/)(命令/任务/这个命令){name}; (把/将)(命令/任务){name}(分享出去/导出/导出成文件/存成文件)
+add the shared job = (添加/加上/导入)(别人/)(分享的/发来的/收到的)(命令/任务); 从文件(里/中/)(添加/导入)(命令/任务)
+
+# ---- 新版本（Updates.cs）
+is there a new version of süzül = (süzül/你/)有(没有/)(新版本/新版)(吗/了吗/); süzül有(没有/)更新(吗/); (你/süzül)是(不是/)最新版(本/)(吗/); 检查(一下/)(süzül的/süzül)(更新/新版本); 检查(一下/)新版本
+update süzül = (更新/升级)(一下/)(süzül/你自己); (下载/打开)(süzül的/)新版本
+what version are you = (你/süzül/这)是(什么/哪个)版本; (你/süzül)的版本(是多少/是什么/号是多少)

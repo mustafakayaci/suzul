@@ -84,6 +84,7 @@ namespace Suzul
         public Action<string> Doing = delegate { };          // the kind of step that begins now: open, web, click, type, key, volume, media, scroll, drag, draw, look, ... It must return at once
         public Action<string, Rect?> Said = delegate { };    // a "say" or "answer" of the plan, the moment it is reached; the rectangle is what the plan pointed at last
         public bool FirstRunOfCommand = true;
+        public bool Here;                        // the plan was made on this PC from the user's words, not by the brain
         public string Words = "";                // what the user said
         public string Agreed;                    // a plan the user said yes to when it was put off for later; its questions are not asked again
         public string Shown;                     // the selected text that the brain was given with the command; null: none

@@ -74,6 +74,8 @@ Updating, removing and installing without a window: [docs/SETUP.md](docs/SETUP.m
 | “Every day at 9 open Chrome” | Tells you five seconds before, <kbd>Esc</kbd> stops it |
 | “Put Chrome on the left and Word on the right” | Arranges the windows; “undo” puts them back |
 | “Open the pdf I downloaded yesterday” | Finds the file, or asks which one |
+| “Move the PDFs on my desktop to Invoices”, “tidy up my desktop” | Shows what it would move and asks first. “Put the files back” undoes it |
+| “Paste my signature”, “type my address” | Writes a text you saved once |
 | “When I say work mode, open Chrome and Spotify” | Later “work mode” is enough |
 
 <details>
@@ -87,6 +89,7 @@ Updating, removing and installing without a window: [docs/SETUP.md](docs/SETUP.m
 | Select text, “translate this into Turkish” | Puts the translation in its place |
 | “Copy the text in this picture” | Turns it into real text |
 | “Paste what I copied before” | Remembers your last 50 copies until Süzül closes |
+| “Share the job weekly report” | Makes a file for a friend, who sees every step before adding it |
 | “Skip 10 seconds” on YouTube, “cut here” in Premiere | Uses the shortcuts of the program you are in. “What can you do here” shows the list |
 | “Start dictation” | Types what you say at the cursor |
 | “That was wrong” | Forgets what it learned wrongly |
@@ -138,12 +141,13 @@ If your account belongs to a company or school, its administrator decides whethe
 
 </details>
 
-## Privacy in five lines
+## Privacy in six lines
 
 - **Your voice stays on your PC.** It becomes text there and is not kept.
 - **Commands that Süzül knows go nowhere.** Only the others go to the brain you chose: your words, the window title and the names of what is visible, without email addresses.
 - **A picture of the window** goes along only when the brain asks for one to finish your command.
 - **No server, no account, no telemetry.** Before a new service gets your first word, Süzül names the company and waits for your yes.
+- **Once a day it looks for a new version** on its GitHub page. Nothing about you goes along, nothing is installed, and you can switch it off.
 - **It looks away** from password boxes, private browser windows while you teach it, and every program you block.
 
 The full table is in [SECURITY.md](SECURITY.md).

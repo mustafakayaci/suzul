@@ -2,6 +2,15 @@
 
 What is new for the people who use Süzül. The newest version stands first.
 
+## 1.3.0
+
+- **Files.** "Move the PDFs on my desktop to Invoices", "tidy up my desktop", "rename the photos on my desktop to Holiday". Süzül shows which files it means and asks. It never writes over a file and never deletes one, and "put the files back" undoes the last job.
+- **Texts under a name.** "My signature is: ...", or select a text and say "save this as my signature". Later "paste my signature" writes it, also as a part of a longer command. The texts stay on your PC and never go to the brain. Passwords and card numbers are refused.
+- **Share a job.** "Share the job weekly report" turns a command you taught into a small file. The other person says "add the shared job" and sees every step before it is added. Files with steps that do not belong into a shared job are refused.
+- **News about new versions.** Once a day Süzül looks at its page on GitHub and tells you once when there is a new version. Nothing about you goes along and nothing is installed by itself. "Is there a new version of Süzül?" asks at once, Settings > About switches it off.
+- Long questions can be scrolled instead of being cut off.
+- Fixed: a damaged file of Süzül with a word where a number belongs could keep it from starting.
+
 ## 1.2.0
 
 - **German and Chinese.** Süzül now speaks English, Turkish, German and Chinese: the bar, the cards, the settings, the setup and the commands it knows by itself. A sentence it does not recognize goes to the brain in your own words. Both are new: an AI translated and proofread them, no native speaker has read them yet. The commands pass the automatic tests; tell us what it misunderstands.

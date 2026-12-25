@@ -29,6 +29,7 @@ namespace Suzul
         public string Hat = "auto";               // the New Year hat: auto (15 December to 6 January), always, off
         public bool MoveWhileWaiting = true;      // small movements while the bar waits; false: it lies still until there is something to do
         public bool TimerSound = true;            // a soft system sound when a timer or reminder is due
+        public bool TellUpdates = true;           // once a day Süzül looks on GitHub for a newer Süzül and says so, see Updates.cs
         public bool KeepCopies = true;            // the last texts the user copied stay in memory until Süzül closes, for "ondan önceki kopyaladığımı yapıştır"
         public string Brain = "claude";           // who thinks: claude (the user's own Claude app, which connects by itself), or a service that Süzül asks: chatgpt, openai, anthropic, gemini, openrouter, local
         public Dictionary<string, string> BrainModel = new Dictionary<string, string>();   // the model for each of these services; without one: the best of its list

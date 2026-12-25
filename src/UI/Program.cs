@@ -10,9 +10,9 @@ using System.Windows.Threading;
 [assembly: AssemblyProduct("Süzül")]
 [assembly: AssemblyDescription("Voice and text assistant for the Windows desktop, thinking with your own Claude")]
 [assembly: AssemblyCopyright("(c) 2026 mustafakayaci, PolyForm Noncommercial License 1.0.0")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
-[assembly: AssemblyInformationalVersion("1.2.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyInformationalVersion("1.3.0")]
 
 namespace Suzul
 {
@@ -90,13 +90,17 @@ namespace Suzul
             hands.Dictate = delegate(bool on) { voice.DictateFromPlan(on, eyes.Target); };
             var bridge = new Bridge(assistant, delegate { app.Dispatcher.BeginInvoke((Action)bar.Open); });
 
+            var updates = new UpdateNews(System.IO.Path.Combine(Settings.Home, "updates.json"), Address.Contains("_") ? null : Address) { Tell = assistant.Announce }; helpers.Updates = updates;
             var options = new SettingsOptions
             {
                 MemoryCount = delegate { return memory.Count; }, ClearMemory = memory.Clear,
                 BrainConnected = delegate { return assistant.BrainConnected; }, Voice = delegate { return voice; }, ResetBarPlace = bar.ResetPlace, BarMoved = delegate { return bar.Moved; }, ResetCardPlaces = card.Places.Forget,
                 Routines = helpers.Routines.All, DeleteRoutine = delegate(string name) { helpers.Routines.Delete(name); },
-                ProjectUrl = Address.Contains("_") ? null : Address
+                ProjectUrl = Address.Contains("_") ? null : Address, LookForUpdate = updates.Answer
             };
+            Action<Func<ActContext, string>> aside = delegate(Func<ActContext, string> work) { ThreadPool.QueueUserWorkItem(delegate { string s; try { s = work(new ActContext { Ask = delegate(string q) { return bar.Confirm(q, null, false); } }); } catch (Exception e) { ErrorLog.Write("sharing", e); s = Settings.L("Beklenmedik bir hata oldu, kaydedildi.", "Something unexpected went wrong. It was logged."); } assistant.Announce(s); }); };
+            options.ShareRoutine = delegate(string name) { aside(delegate(ActContext c) { return helpers.Sharing.Share(name, c); }); };
+            options.AddRoutine = delegate(string path) { aside(delegate(ActContext c) { return helpers.Sharing.Add(path, delegate(string x) { return intents.IsCommand(x, new IntentContext { Apps = hands.Apps, WindowNames = eyes.OpenWindowNames }); }, c); }); };
             Action texts = TextParts.Start(helpers, intents, assistant, hands, voice, eyes, sampler, app.Dispatcher, options);
             Action<string> settings = delegate(string page) { SettingsWindow.Show(options, page); };
             BrainWords.OpenPage = delegate(string service) { app.Dispatcher.BeginInvoke((Action)delegate { settings("claude"); SettingsWindow.Offer(service); }); };
@@ -115,7 +119,7 @@ namespace Suzul
                 if (voice.Available) { voice.Prepare(); if (Settings.Current.ListenOnStart) voice.Start(); }
                 if (Settings.Problem != null) problems.Add(Settings.Problem);
                 if (memory.Problem != null) problems.Add(memory.Problem);
-                if (helpers.Problem != null) problems.Add(helpers.Problem); helpers.Timers.Start();
+                if (helpers.Problem != null) problems.Add(helpers.Problem); helpers.Timers.Start(); updates.Start();
                 if (problems.Count > 0) bar.Status(StatusKind.Warning, string.Join(" ", problems));
                 if (!background) bar.Open();
                 app.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, (Action)card.Prepare);

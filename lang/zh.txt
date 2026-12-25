@@ -2998,3 +2998,203 @@ rename the symbol
 = 重命名符号
 toggle word wrap
 = 切换自动换行
+
+# 1.3.0: SavedTexts.cs, FileJobs.cs, JobSharing.cs, Updates.cs
+Paste your saved text “{a}” here?
+= 要在这里粘贴你保存的文字“{a}”吗？
+Desktop
+= 桌面
+Downloads
+= 下载
+Documents
+= 文档
+Pictures
+= 图片
+Videos
+= 视频
+Music
+= 音乐
+one file
+= 1 个文件
+{a} files
+= {a} 个文件
+I could not find this folder.
+= 没有找到这个文件夹。
+“{a}” cannot be the name of a folder or file. Choose another one.
+= “{a}”不能用作文件夹或文件的名字，换一个吧。
+Looking at the files
+= 正在查看文件
+There is no such file in {a}.
+= {a}里没有这样的文件。
+The files already have these names.
+= 文件已经是这个名字了。
+Rename {a} in {b}?
+= 要重命名{b}里的 {a}吗？
+The files are there already.
+= 文件已经在那里了。
+a new folder “{a}”
+= 新文件夹“{a}”
+the folder “{a}” (in {b})
+= 文件夹“{a}”（在 {b} 里）
+Copy {a} from {b} to {c}?
+= 要把{b}里的 {a}复制到{c}吗？
+Move {a} from {b} to {c}?
+= 要把{b}里的 {a}移到{c}吗？
+All right, I did not touch the files.
+= 好的，文件没有动。
+I could not reach the folder, so I did not touch the files.
+= 打不开这个文件夹，所以文件没有动。
+Windows did not let me touch this folder.
+= Windows 不允许我动这个文件夹。
+Archives
+= 压缩包
+Installers
+= 安装程序
+{a} is tidy already, there is nothing to move.
+= {a}已经很整齐了，没有要移动的文件。
+Sort {a} in {b} into folders by kind?
+= 要把{b}里的 {a}按类型分到文件夹里吗？
+\nI leave shortcuts and folders alone.
+= \n快捷方式和文件夹我不会动。
+ {a} of a kind I don't know stays.
+= 另有 {a}类型不明，会留在原处。
+{a} of {b} files
+= {a} / {b} 个文件
+I stopped and did not touch the files.
+= 已停止，文件没有动。
+None of them worked; the files may be open in another program.
+= 一个也没成功，文件可能正在别的程序里打开着。
+I stopped. 
+= 已停止。
+{a} renamed.
+= 已重命名 {a}。
+{a} copied to “{b}”.
+= 已把 {a}复制到“{b}”。
+{a} sorted into folders.
+= 已把 {a}分到文件夹里。
+{a} moved to “{b}”.
+= 已把 {a}移到“{b}”。
+\n{a} stayed, maybe open in another program:
+= \n有 {a}留在原处，可能正在别的程序里打开着：
+\nSay “put the files back” to undo it.
+= \n想撤销就说“把文件放回去”。
+There is no file job to undo.
+= 没有可以撤销的文件操作。
+Undone, {a} back in place.
+= 已撤销，{a}回到了原处。
+ {a} no longer there.
+= 有 {a}已经不在了。
+\nI could not bring these back:
+= \n这些没能放回去：
+Pasting your saved text
+= 正在粘贴你保存的文字
+… ({a} characters in all)
+= ……（共 {a} 个字）
+Type into “{a}”: 
+= 在“{a}”里输入：
+There is no such command.
+= 没有这个命令。
+The steps of this job only work on this PC, so it cannot be shared.
+= 这个任务的步骤只能在这台电脑上用，不能分享。
+I could not find the desktop.
+= 没有找到桌面。
+Put “{a}” on the desktop as a file? It holds this, and whoever gets it can read it:
+= 要把“{a}”做成文件放到桌面上吗？里面有这些内容，拿到文件的人都能看到：
+\nThis only works on this PC and stays out of the file:
+= \n这些只能在这台电脑上用，不会放进文件：
+All right, I made no file.
+= 好的，没有生成文件。
+The file could not be written: 
+= 文件写不进去：
+It is on the desktop: {a}\nSend it. The other person downloads it and says “add the shared job” to Süzül.
+= 已放到桌面：{a}\n把它发给对方。对方下载后，对 Süzül 说“添加分享的命令”就行。
+This file is no job of Süzül, or it is damaged.
+= 这个文件不是 Süzül 的命令，或者已经损坏。
+This job was made with a newer Süzül. Update Süzül first.
+= 这个命令是用更新版的 Süzül 做的，请先更新 Süzül。
+This file has a step that does not belong into a shared job ({a}). I did not add it.
+= 这个文件里有一个分享的命令不该有的步骤（{a}），我没有添加。
+I found no shared job in Downloads or on the desktop. The name of the file has to end with {a}.
+= 在下载和桌面里没有找到分享的命令。文件名要以 {a} 结尾。
+The file could not be read: 
+= 文件读不出来：
+Add the command “{a}”? Say yes only if it comes from somebody you trust. When you say it, this happens:
+= 要添加命令“{a}”吗？只有来自你信任的人才选“是”。说出它时会做这些：
+\nYou already have a command with this name; it will be replaced.
+= \n你已经有同名的命令，会被替换。
+All right, I did not add it.
+= 好的，没有添加。
+Added. Just say “{a}”. Watch it the first time, the windows may look different on your PC.
+= 已添加，说“{a}”就行。第一次请在旁边看着，你电脑上的窗口可能不一样。
+It could not be added. I can keep at most {a} commands, delete some.
+= 没能添加。最多只能保存 {a} 个命令，先删掉几个吧。
+Paste the saved text: 
+= 粘贴保存的文字：
+I can keep at most {a} texts. Delete some first.
+= 最多只能保存 {a} 段文字，先删掉几段吧。
+I do not keep passwords or card numbers. A password manager is safer for them.
+= 密码和卡号我不保存，用密码管理器更安全。
+There is no text to keep.
+= 没有可以保存的文字。
+This text is too long, {a} characters at most.
+= 这段文字太长了，最多 {a} 个字。
+I don't have that text yet. Teach me like this: “my signature is: Best regards, …”. Or select the text and say “save this as my signature”.
+= 我还没有这段文字。先选中它，再说“把这个存为我的签名”。
+I see no copied text.
+= 没有看到复制的文字。
+I see no selected text. Select the text and say it again.
+= 没有看到选中的文字。请先选中再说一遍。
+What shall I call it? With the text selected, say: “save this as my signature”.
+= 叫什么名字？选中文字后说：“把这个存为我的签名”。
+Keep this as “{a}”?
+= 要把这段文字存为“{a}”吗？
+All right, I did not keep it.
+= 好的，没有保存。
+I forgot the text “{a}”.
+= 已忘掉文字“{a}”。
+Saved. I can paste “{a}” wherever you like. It stays on this PC.
+= 已保存。“{a}”可以随时粘贴到你想要的地方，内容不会离开这台电脑。
+That text is already gone.
+= 这段文字已经没有了。
+I deleted the text “{a}”. Say “undo” to get it back.
+= 已删除文字“{a}”。想找回来就说“撤销”。
+You have no saved texts yet. Add one like this: “my signature is: Best regards, …”.
+= 你还没有保存的文字。选中一段，然后说“把这个存为我的签名”。
+Your saved texts:
+= 你保存的文字：
+Süzül {a} is out, you have {b}. Say “update Süzül” and I'll open the download page.
+= Süzül {a} 发布了，你现在是 {b}。说“更新 Süzül”，我就打开下载页面。
+I could not reach GitHub to look for a new version. You have Süzül {a}.
+= 连不上 GitHub，没法查看新版本。你现在是 Süzül {a}。
+You have the newest one: Süzül {a}.
+= 你已经是最新版：Süzül {a}。
+Looking at GitHub
+= 正在查看 GitHub
+Share
+= 分享
+Share: 
+= 分享：
+A command from somebody else
+= 别人发来的命令
+Share turns a command into a file on your desktop. Add a file that was sent to you here; you see all of its steps first.
+= “分享”会把命令做成文件放到桌面。别人发给你的文件在这里添加，添加前会先显示所有步骤。
+Add from a file
+= 从文件添加
+Süzül command
+= Süzül 命令
+New versions
+= 新版本
+Tell me about new versions
+= 有新版本时告诉我
+Looks at its page on GitHub once a day and tells you once when there is a new one. It sends nothing about you or your PC, and downloads nothing by itself.
+= 每天查看一次它在 GitHub 上的页面，有新版本时告诉你一次。不会发送关于你或这台电脑的任何信息，也不会自动下载。
+Look now
+= 现在查看
+The version you have
+= 你现在的版本
+Saved texts
+= 保存的文字
+What you write often: your signature, address or account number. Say “paste my signature” and Süzül writes it. It stays on this PC and does not go to {a}. Keep no passwords here, the file is not encrypted.
+= 你常写的内容：签名、地址或账号。说“粘贴我的签名”，Süzül 就会写上。内容只留在这台电脑上，不会发给 {a}。不要在这里存密码，文件没有加密。
+Name
+= 名称

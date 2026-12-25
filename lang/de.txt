@@ -3012,3 +3012,203 @@ Every 1 Stunde
 = Jede Stunde
 Every 1 Minute
 = Jede Minute
+
+# 1.3.0: SavedTexts.cs, FileJobs.cs, JobSharing.cs, Updates.cs
+Paste your saved text “{a}” here?
+= Deinen gespeicherten Text „{a}“ hier einfügen?
+Desktop
+= Desktop
+Downloads
+= Downloads
+Documents
+= Dokumente
+Pictures
+= Bilder
+Videos
+= Videos
+Music
+= Musik
+one file
+= eine Datei
+{a} files
+= {a} Dateien
+I could not find this folder.
+= Diesen Ordner habe ich nicht gefunden.
+“{a}” cannot be the name of a folder or file. Choose another one.
+= „{a}“ geht nicht als Name für einen Ordner oder eine Datei. Nimm einen anderen.
+Looking at the files
+= Ich sehe mir die Dateien an
+There is no such file in {a}.
+= In „{a}“ gibt es keine solche Datei.
+The files already have these names.
+= Die Dateien heißen schon so.
+Rename {a} in {b}?
+= In „{b}“ umbenennen: {a}?
+The files are there already.
+= Die Dateien liegen schon dort.
+a new folder “{a}”
+= einen neuen Ordner „{a}“
+the folder “{a}” (in {b})
+= den Ordner „{a}“ (in {b})
+Copy {a} from {b} to {c}?
+= Aus „{b}“ in {c} kopieren: {a}?
+Move {a} from {b} to {c}?
+= Aus „{b}“ in {c} verschieben: {a}?
+All right, I did not touch the files.
+= Gut, ich habe die Dateien nicht angerührt.
+I could not reach the folder, so I did not touch the files.
+= Ich kam nicht an den Ordner, die Dateien sind unberührt.
+Windows did not let me touch this folder.
+= Windows lässt mich nicht an diesen Ordner.
+Archives
+= Archive
+Installers
+= Installationen
+{a} is tidy already, there is nothing to move.
+= „{a}“ ist schon aufgeräumt, es gibt nichts zu verschieben.
+Sort {a} in {b} into folders by kind?
+= In „{b}“ nach Art in Ordner sortieren: {a}?
+\nI leave shortcuts and folders alone.
+= \nVerknüpfungen und Ordner lasse ich in Ruhe.
+ {a} of a kind I don't know stays.
+=  Unbekannte Art, bleibt liegen: {a}.
+{a} of {b} files
+= {a} von {b} Dateien
+I stopped and did not touch the files.
+= Ich habe angehalten und die Dateien nicht angerührt.
+None of them worked; the files may be open in another program.
+= Es ging bei keiner. Vielleicht sind die Dateien in einem anderen Programm geöffnet.
+I stopped. 
+= Ich habe angehalten. 
+{a} renamed.
+= Umbenannt: {a}.
+{a} copied to “{b}”.
+= Nach „{b}“ kopiert: {a}.
+{a} sorted into folders.
+= In Ordner sortiert: {a}.
+{a} moved to “{b}”.
+= Nach „{b}“ verschoben: {a}.
+\n{a} stayed, maybe open in another program:
+= \nLiegen geblieben, vielleicht in einem anderen Programm geöffnet: {a}
+\nSay “put the files back” to undo it.
+= \nSag „leg die Dateien zurück“, um es rückgängig zu machen.
+There is no file job to undo.
+= Es gibt nichts an Dateien rückgängig zu machen.
+Undone, {a} back in place.
+= Rückgängig gemacht, wieder am alten Platz: {a}.
+ {a} no longer there.
+=  Nicht mehr da: {a}.
+\nI could not bring these back:
+= \nDiese konnte ich nicht zurücklegen:
+Pasting your saved text
+= Ich füge deinen gespeicherten Text ein
+… ({a} characters in all)
+= … (insgesamt {a} Zeichen)
+Type into “{a}”: 
+= In „{a}“ schreiben: 
+There is no such command.
+= Diesen Befehl gibt es nicht.
+The steps of this job only work on this PC, so it cannot be shared.
+= Die Schritte dieser Aufgabe gehen nur auf diesem PC, sie lässt sich nicht teilen.
+I could not find the desktop.
+= Ich habe den Desktop nicht gefunden.
+Put “{a}” on the desktop as a file? It holds this, and whoever gets it can read it:
+= „{a}“ als Datei auf den Desktop legen? Das steht darin, und jeder, der sie bekommt, kann es lesen:
+\nThis only works on this PC and stays out of the file:
+= \nDas geht nur auf diesem PC und kommt nicht in die Datei:
+All right, I made no file.
+= Gut, ich habe keine Datei angelegt.
+The file could not be written: 
+= Die Datei ließ sich nicht schreiben: 
+It is on the desktop: {a}\nSend it. The other person downloads it and says “add the shared job” to Süzül.
+= Sie liegt auf dem Desktop: {a}\nSchick sie weiter. Wer sie herunterlädt, sagt zu Süzül „geteilten Befehl hinzufügen“.
+This file is no job of Süzül, or it is damaged.
+= Diese Datei ist kein Befehl von Süzül, oder sie ist beschädigt.
+This job was made with a newer Süzül. Update Süzül first.
+= Dieser Befehl stammt von einem neueren Süzül. Aktualisiere Süzül zuerst.
+This file has a step that does not belong into a shared job ({a}). I did not add it.
+= In dieser Datei ist ein Schritt, der in einen geteilten Befehl nicht gehört ({a}). Ich habe sie nicht hinzugefügt.
+I found no shared job in Downloads or on the desktop. The name of the file has to end with {a}.
+= In den Downloads und auf dem Desktop liegt kein geteilter Befehl. Der Dateiname muss auf {a} enden.
+The file could not be read: 
+= Die Datei ließ sich nicht lesen: 
+Add the command “{a}”? Say yes only if it comes from somebody you trust. When you say it, this happens:
+= Den Befehl „{a}“ hinzufügen? Sag nur Ja, wenn er von jemandem kommt, dem du vertraust. Wenn du ihn sagst, passiert das:
+\nYou already have a command with this name; it will be replaced.
+= \nEinen Befehl mit diesem Namen hast du schon, er wird ersetzt.
+All right, I did not add it.
+= Gut, ich habe ihn nicht hinzugefügt.
+Added. Just say “{a}”. Watch it the first time, the windows may look different on your PC.
+= Hinzugefügt. Sag einfach „{a}“. Bleib beim ersten Mal dabei, bei dir können die Fenster anders aussehen.
+It could not be added. I can keep at most {a} commands, delete some.
+= Das ging nicht. Mehr als {a} Befehle kann ich nicht behalten, lösch ein paar.
+Paste the saved text: 
+= Gespeicherten Text einfügen: 
+I can keep at most {a} texts. Delete some first.
+= Mehr als {a} Texte kann ich nicht behalten. Lösch zuerst ein paar.
+I do not keep passwords or card numbers. A password manager is safer for them.
+= Passwörter und Kartennummern hebe ich nicht auf. Dafür ist ein Passwortmanager sicherer.
+There is no text to keep.
+= Es gibt keinen Text zum Speichern.
+This text is too long, {a} characters at most.
+= Dieser Text ist zu lang, höchstens {a} Zeichen.
+I don't have that text yet. Teach me like this: “my signature is: Best regards, …”. Or select the text and say “save this as my signature”.
+= Diesen Text habe ich noch nicht. Markier ihn und sag „speichere das als meine Unterschrift“.
+I see no copied text.
+= Ich sehe keinen kopierten Text.
+I see no selected text. Select the text and say it again.
+= Ich sehe keinen markierten Text. Markier ihn und sag es noch einmal.
+What shall I call it? With the text selected, say: “save this as my signature”.
+= Wie soll er heißen? Markier den Text und sag: „speichere das als meine Unterschrift“.
+Keep this as “{a}”?
+= Das als „{a}“ speichern?
+All right, I did not keep it.
+= Gut, ich habe es nicht gespeichert.
+I forgot the text “{a}”.
+= Den Text „{a}“ habe ich vergessen.
+Saved. I can paste “{a}” wherever you like. It stays on this PC.
+= Gespeichert. „{a}“ kann ich überall einfügen. Er bleibt auf diesem PC.
+That text is already gone.
+= Diesen Text gibt es schon nicht mehr.
+I deleted the text “{a}”. Say “undo” to get it back.
+= Den Text „{a}“ habe ich gelöscht. Sag „rückgängig“, wenn du ihn wiederhaben willst.
+You have no saved texts yet. Add one like this: “my signature is: Best regards, …”.
+= Du hast noch keine gespeicherten Texte. Markier einen und sag „speichere das als meine Unterschrift“.
+Your saved texts:
+= Deine gespeicherten Texte:
+Süzül {a} is out, you have {b}. Say “update Süzül” and I'll open the download page.
+= Süzül {a} ist da, du hast {b}. Sag „aktualisiere Süzül“, dann öffne ich die Download-Seite.
+I could not reach GitHub to look for a new version. You have Süzül {a}.
+= Ich konnte GitHub nicht erreichen und nicht nach einer neuen Version sehen. Du hast Süzül {a}.
+You have the newest one: Süzül {a}.
+= Du hast die neueste Version: Süzül {a}.
+Looking at GitHub
+= Ich sehe bei GitHub nach
+Share
+= Teilen
+Share: 
+= Teilen: 
+A command from somebody else
+= Ein Befehl von jemand anderem
+Share turns a command into a file on your desktop. Add a file that was sent to you here; you see all of its steps first.
+= Teilen legt einen Befehl als Datei auf deinen Desktop. Eine Datei, die du bekommen hast, fügst du hier hinzu. Vorher siehst du alle Schritte.
+Add from a file
+= Aus Datei hinzufügen
+Süzül command
+= Süzül-Befehl
+New versions
+= Neue Versionen
+Tell me about new versions
+= Neue Versionen melden
+Looks at its page on GitHub once a day and tells you once when there is a new one. It sends nothing about you or your PC, and downloads nothing by itself.
+= Sieht einmal am Tag auf seiner GitHub-Seite nach und sagt dir einmal Bescheid, wenn es eine neue gibt. Über dich oder deinen PC wird nichts gesendet, und von selbst wird nichts heruntergeladen.
+Look now
+= Jetzt nachsehen
+The version you have
+= Deine Version
+Saved texts
+= Gespeicherte Texte
+What you write often: your signature, address or account number. Say “paste my signature” and Süzül writes it. It stays on this PC and does not go to {a}. Keep no passwords here, the file is not encrypted.
+= Was du oft schreibst: Unterschrift, Adresse oder Kontonummer. Sag „füge meine Unterschrift ein“, und Süzül schreibt es. Es bleibt auf diesem PC und geht nicht an {a}. Speicher hier keine Passwörter, die Datei ist nicht verschlüsselt.
+Name
+= Name

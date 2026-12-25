@@ -267,12 +267,17 @@ namespace Suzul
     {
         /// <summary>What the user copied; null: nobody keeps it.</summary>
         public CopyHistory Copies;
+        /// <summary>The texts the user keeps under a name; null: there are none.</summary>
+        public SavedTexts Saved;
 
         /// <summary>Pastes an older copy at the cursor. The clipboard is the same afterwards, and the text appears in no message: the brain never gets it. True: into a search box.</summary>
         bool PasteCopied(string what)
         {
-            if (Copies == null || !Copies.On && !Copies.Testing) throw new PlanException("remembering what was copied is switched off in the settings"); string text = Copies.Find(what); if (text == null) throw new PlanException("nothing of that kind was copied");
-            Rest(); if (!OfClipboard.IsMatch(TextTools.Norm(context.Words))) Ask("Daha önce kopyaladığın bir yazıyı buraya yapıştırayım mı?", "Paste a text here that you copied earlier?", "pasting an earlier copy");
+            string text; bool saved = SavedTexts.IsTicket(what);
+            if (saved) { text = Saved == null ? null : Saved.Of(what); if (text == null) throw new PlanException("the user has no saved text of that name"); }
+            else { if (Copies == null || !Copies.On && !Copies.Testing) throw new PlanException("remembering what was copied is switched off in the settings"); text = Copies.Find(what); if (text == null) throw new PlanException("nothing of that kind was copied"); }
+            Rest(); if (saved) { string name = SavedTexts.NameIn(what); if (!context.Here && !Saved.IsNamed(what, context.Words)) Ask("“" + name + "” adlı hazır metnini buraya yapıştırayım mı?", "Paste your saved text “" + name + "” here?", "pasting a saved text"); }
+            else if (!OfClipboard.IsMatch(TextTools.Norm(context.Words))) Ask("Daha önce kopyaladığın bir yazıyı buraya yapıştırayım mı?", "Paste a text here that you copied earlier?", "pasting an earlier copy");
             IntPtr h = Window(); BringToFront(h); GiveCursor(); FocusInfo f = TypingPlace(h, text.TrimEnd('\n')); string process = desk.Process(h); bool sends = Sends(h), search = IsSearch(f);
             if (desk.IsLocked(f, Cancelled)) { Check(); throw new PlanException("nothing can be written there"); }
             if (f.OneLine || search) text = text.Trim().Replace('\n', ' '); CheckAddress(h, process, f.Name, f.Source, text); WaitForModifiers();

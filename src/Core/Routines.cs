@@ -35,6 +35,14 @@ namespace Suzul
         internal Func<Routine, string, IntentResult> Play;                         // the learner starts what it has learned; null: there is none
         /// <summary>null when there is none. Case, accents and Turkish letters do not count.</summary>
         internal Routine Find(string name) { lock (gate) { Routine r = Get(name); return r == null ? null : Copy(r); } }
+        /// <summary>The one that these words name, also with an ending: "iş modunu". null: none.</summary>
+        internal Routine Named(string words) { lock (gate) { Routine r = Said(words); return r == null ? null : Copy(r); } }
+        /// <summary>One that somebody else has made. False when there is no room or it could not be written.</summary>
+        internal bool Take(Routine r)
+        {
+            Routine old; lock (gate) { old = Get(r.Name); if (old != null) old = new Routine { Name = old.Name, Does = old.Does, Steps = old.Steps }; } bool kept = Put(r.Name, r.Steps == null ? r.Does : Lesson.Summary(r.Steps), r.Steps);
+            if (kept && Follow != null) Follow.CanUndo(delegate { if (old == null) { Delete(r.Name); return Settings.L("“" + r.Name + "” rutinini unuttum.", "I forgot the routine “" + r.Name + "”."); } Put(old.Name, old.Does, old.Steps); return Settings.L("“" + old.Name + "” eskisi gibi.", "“" + old.Name + "” is as it was."); }); return kept;
+        }
         /// <summary>A job that was shown. False when it is not in the file: there is no room, or it could not be written.</summary>
         internal bool Teach(string name, List<LessonStep> steps)
         {
@@ -113,7 +121,7 @@ namespace Suzul
                     case "system": t = Instant.Words(a); break;
                     case "later": int cut = a.IndexOf('|'); string time = a.Substring(0, Math.Max(0, cut)).Trim(); long after; t = cut < 0 ? s : (time.EndsWith(" seconds", StringComparison.Ordinal) && long.TryParse(time.Replace("every ", "").Replace(" seconds", ""), out after) ? time.StartsWith("every ", StringComparison.Ordinal) ? Settings.L("Tekrar tekrar, " + Timers.Span(after) + " arayla", "Every " + Timers.Span(after)) : Settings.L(Timers.Span(after) + " sonra", "After " + Timers.Span(after)) : Settings.L("Vakti gelince", "When it is time")) + Settings.Colon + a.Substring(cut + 1).Trim(); break;
                     case "watch": int then = a.IndexOf('|'); t = Settings.L("Bitmesini bekle, sonra: ", "Wait until it is done, then: ") + (then < 0 ? Settings.L("haber ver", "tell you") : a.Substring(then + 1).Trim()); break;
-                    case "paste": t = Settings.L("Önceden kopyaladığını yapıştır", "Paste what you copied earlier"); break;
+                    case "paste": t = SavedTexts.IsTicket(a) ? Settings.L("Hazır metni yapıştır: ", "Paste the saved text: ") + SavedTexts.NameIn(a) : Settings.L("Önceden kopyaladığını yapıştır", "Paste what you copied earlier"); break;
                     case "menu": t = Settings.L("Menüden seç: ", "Choose in the menu: ") + a.Split('|')[0].Trim(); break;
                     case "dictation": t = a == "stop" ? Settings.L("Dikteyi bitir", "Stop dictation") : Settings.L("Dikteyi başlat", "Start dictation"); break;
                     case "numbers": t = a == "hide" ? Settings.L("Numaraları kaldır", "Hide the numbers") : Settings.L("Numaraları göster", "Show the numbers"); break;

@@ -76,6 +76,8 @@ Aktualisieren, entfernen und ohne Fenster installieren: [docs/SETUP.md](docs/SET
 | „Öffne jeden Tag um 9 Chrome“ | Sagt es fünf Sekunden vorher an, <kbd>Esc</kbd> bricht ab |
 | „Stell Chrome und Word nebeneinander“ | Ordnet die Fenster an, „rückgängig“ stellt sie zurück |
 | „Öffne das PDF, das ich gestern heruntergeladen habe“ | Findet die Datei oder fragt, welche du meinst |
+| „Verschieb die PDFs auf dem Desktop in den Ordner Rechnungen“, „Räum meinen Desktop auf“ | Zeigt, was es verschieben würde, und fragt vorher. „Leg die Dateien zurück“ macht es rückgängig |
+| „Füg meine Unterschrift ein“ | Schreibt einen Text, den du einmal gespeichert hast |
 | „Wenn ich Arbeitsmodus sage, öffne Chrome und Spotify“ | Später reicht „Arbeitsmodus“ |
 
 <details>
@@ -88,6 +90,7 @@ Aktualisieren, entfernen und ohne Fenster installieren: [docs/SETUP.md](docs/SET
 | Text markieren, dann „Übersetz das ins Türkische“ | Setzt die Übersetzung an seine Stelle |
 | „Kopier den Text aus diesem Bild“ | Macht richtigen Text daraus |
 | „Füg ein, was ich davor kopiert habe“ | Merkt sich deine letzten 50 Kopien, bis Süzül beendet wird |
+| „Teil den Befehl Wochenbericht“ | Macht eine Datei daraus. Wer sie bekommt, sieht vorher jeden Schritt |
 | „10 Sekunden vor“ bei YouTube, „hier schneiden“ in Premiere | Gibt den Befehl im Programm, in dem du gerade bist. „Was kann ich hier sagen?“ zeigt die Liste |
 | „Diktat starten“ | Schreibt am Cursor mit, was du sagst |
 | „Das war falsch“ | Vergisst, was es falsch gelernt hat |
@@ -139,12 +142,13 @@ Gehört dein Konto einer Firma oder Schule, entscheidet dort der Administrator, 
 
 </details>
 
-## Datenschutz in fünf Zeilen
+## Datenschutz in sechs Zeilen
 
 - **Deine Stimme bleibt auf deinem PC.** Dort wird sie zu Text, aufbewahrt wird sie nicht.
 - **Was Süzül selbst kennt, geht nirgendwohin.** Nur die übrigen Befehle gehen an das Gehirn, das du gewählt hast: deine Worte, der Titel des Fensters und die Namen von allem, was zu sehen ist, ohne E-Mail-Adressen.
 - **Ein Bild des Fensters** geht nur mit, wenn das Gehirn eins braucht, um deinen Befehl auszuführen.
 - **Kein Server, kein Konto, keine Telemetrie.** Bevor ein neuer Dienst dein erstes Wort bekommt, nennt Süzül die Firma und wartet auf dein Ja.
+- **Einmal am Tag sieht es nach einer neuen Version** auf seiner GitHub-Seite. Über dich geht nichts mit, installiert wird nichts, und du kannst es abschalten.
 - **Es schaut weg** bei Passwortfeldern, bei privaten Browserfenstern, während du ihm etwas zeigst, und bei jedem Programm, das du blockierst.
 
 Die ganze Tabelle steht in [SECURITY.md](SECURITY.md) (auf Englisch).

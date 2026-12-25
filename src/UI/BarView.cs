@@ -59,7 +59,7 @@ namespace Suzul
         internal readonly Button Yes, No, Mic, Stop, Gear, Brain, StripButton, WordsButton;
         readonly StackPanel askPanel, wordsHost;
         internal readonly TextBlock Words, StripText;
-        readonly TextBlock hint, keyHint, askText, askNote, askTime;
+        readonly TextBlock hint, keyHint, askText, askNote, askTime; readonly ScrollViewer askScroll;
         readonly Path restMic;
         readonly CommandHistory history = new CommandHistory();
         readonly DispatcherTimer draftTimer;
@@ -76,7 +76,7 @@ namespace Suzul
             Holder = Get<Grid>("Holder"); wordsHost = Get<StackPanel>("WordsHost"); Content = Get<Grid>("Content"); Strip = Get<Grid>("Strip"); Main = Get<Grid>("Main"); InputHost = Get<Grid>("InputHost"); LineHost = Get<Grid>("LineHost"); ShadowHost = Get<Grid>("ShadowHost");
             Card = Get<Border>("Card"); Input = Get<TextBox>("Input"); askPanel = Get<StackPanel>("AskPanel"); restMic = Get<Path>("RestMic");
             Yes = Get<Button>("Yes"); No = Get<Button>("No"); Mic = Get<Button>("Mic"); Stop = Get<Button>("Stop"); Gear = Get<Button>("Gear"); Brain = Get<Button>("Brain"); StripButton = Get<Button>("StripButton"); WordsButton = Get<Button>("WordsButton");
-            Words = Get<TextBlock>("Words"); hint = Get<TextBlock>("Hint"); keyHint = Get<TextBlock>("KeyHint"); StripText = Get<TextBlock>("StripText"); askText = Get<TextBlock>("AskText"); askNote = Get<TextBlock>("AskNote"); askTime = Get<TextBlock>("AskTime");
+            Words = Get<TextBlock>("Words"); hint = Get<TextBlock>("Hint"); keyHint = Get<TextBlock>("KeyHint"); StripText = Get<TextBlock>("StripText"); askText = Get<TextBlock>("AskText"); askScroll = Get<ScrollViewer>("AskScroll"); askNote = Get<TextBlock>("AskNote"); askTime = Get<TextBlock>("AskTime");
             LineHost.Children.Add(Line); ShadowHost.Children.Add(shadow); Mark = new RecorderMark(delegate { WatchedPressed(); }); Grid.SetRow(Mark, 1); Content.Children.Add(Mark);
             Mic.Content = Root.TryFindResource("IconMic"); Stop.Content = Root.TryFindResource("IconStop"); Gear.Content = Root.TryFindResource("IconSettings");
             foreach (TextBlock t in new[] { Words, StripText, hint }) AutomationProperties.SetLiveSetting(t, AutomationLiveSetting.Polite); AutomationProperties.SetLiveSetting(askText, AutomationLiveSetting.Assertive);
@@ -116,6 +116,8 @@ namespace Suzul
         {
             if (e.Key == Key.Escape) { e.Handled = true; EscPressed(); return; }
             if (Model.Asked == null) return;
+            // Up and down move through a long question, such as the steps of a job that somebody else has made.
+            if (e.Key == Key.Down || e.Key == Key.Up || e.Key == Key.PageDown || e.Key == Key.PageUp) { e.Handled = true; if (e.Key == Key.Down) askScroll.LineDown(); else if (e.Key == Key.Up) askScroll.LineUp(); else if (e.Key == Key.PageDown) askScroll.PageDown(); else askScroll.PageUp(); return; }
             // Left and right move between the two answers, as in every Windows dialog.
             if (e.Key == Key.Left || e.Key == Key.Right) { e.Handled = true; if (No.IsKeyboardFocused) Yes.Focus(); else No.Focus(); }
             if ((e.Key == Key.Enter || e.Key == Key.Space) && e.IsRepeat) e.Handled = true;     // a key still held from typing is not an answer
@@ -168,7 +170,7 @@ namespace Suzul
             Text(hint, Model.HintText); hint.Visibility = Input.Text.Length == 0 ? Visibility.Visible : Visibility.Hidden;
             Show(keyHint, !Model.Focused && !Model.HasDraft && Model.Kind == StatusKind.Idle && Model.Text.Length == 0);
             if (!input) Text(Words, Model.StatusText, Model.Detail); Words.FontSize = hears ? 18 : 16; Words.LineHeight = hears ? 26 : 23;
-            if (Model.Asked != null) { Text(askText, Model.Asked.Text); Show(askNote, Model.Asked.Acts); AutomationProperties.SetHelpText(No, Model.Asked.Text); ShowTime(now); }
+            if (Model.Asked != null) { if (askText.Text != Model.Asked.Text) askScroll.ScrollToTop(); Text(askText, Model.Asked.Text); Show(askNote, Model.Asked.Acts); AutomationProperties.SetHelpText(No, Model.Asked.Text); ShowTime(now); }
             Show(Stop, running); Mic.Tag = Model.MicOn ? "on" : null; Brain.Tag = Model.Brain ? "on" : null; Show(restMic, f == BarForm.Rest && Model.MicOn);
             Texts();
 

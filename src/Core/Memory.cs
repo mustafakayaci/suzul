@@ -144,7 +144,7 @@ namespace Suzul
             catch (UnauthorizedAccessException e) { Problem = e.Message; unread = true; }
             catch (Exception e)                                                                                // damaged: keep it for a look, start empty
             {
-                if (!(e is ArgumentException || e is InvalidOperationException || e is FormatException)) throw;
+                if (!(e is ArgumentException || e is InvalidOperationException || e is FormatException || e.GetType() == typeof(Exception))) throw;
                 entries.Clear(); clock = 0; Problem = Settings.L("Hafıza dosyası bozuktu, yenisi başlatıldı.", "The memory file was damaged, so I started a new one.");
                 try { File.Copy(file, file + ".bad", true); } catch (IOException x) { Problem += " " + x.Message; } catch (UnauthorizedAccessException x) { Problem += " " + x.Message; }
             }

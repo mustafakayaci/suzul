@@ -14,7 +14,7 @@ namespace Suzul
         readonly Helpers helpers;                // timers, routines, files; null: only what needs none of them
 
         public Intents() : this(null) { }
-        public Intents(Helpers helpers) { this.helpers = helpers; if (helpers != null) helpers.Timers.Follow = helpers.Routines.Follow = helpers.Follow; if (helpers != null) helpers.Timers.Errands = helpers.Watch.Errands = delegate(string words, IntentContext c) { return Errand.Of(words, this, c); }; }
+        public Intents(Helpers helpers) { this.helpers = helpers; if (helpers != null) helpers.Timers.Follow = helpers.Routines.Follow = helpers.Jobs.Follow = helpers.Follow; if (helpers != null) helpers.Timers.Errands = helpers.Watch.Errands = delegate(string words, IntentContext c) { return Errand.Of(words, this, c); }; }
 
         readonly object gate = new object();
         readonly Dictionary<string, Name> names = new Dictionary<string, Name>();        // normalising 150 program names for every word would be waste
@@ -94,7 +94,7 @@ namespace Suzul
             var c = new IntentContext { Apps = context.Apps, WindowNames = context.WindowNames, Elements = delegate { return new List<UiElement>(); }, Now = context.Now }; if (new Intents().Resolve(words, c).IsLocal || Transcript.IsStop(words) || Dictation.IsStart(words)) return true; c.Source = InputSource.Voice; return new Intents().Resolve(words, c).IsLocal;
         }
         /// <summary>"... ve ondan önceki kopyaladığımı yapıştır" as a part of a longer command.</summary>
-        internal string Earlier(List<Word> words) { return helpers == null || helpers.Copies == null ? null : CopyHistory.Step(Polite.Strip(words)); }
+        internal string Earlier(List<Word> words) { if (helpers == null) return null; var l = Polite.Strip(words); return (helpers.Saved == null ? null : helpers.Saved.Step(l)) ?? (helpers.Copies == null ? null : CopyHistory.Step(l)); }
         internal string Reminder(List<Word> words, string source, IntentContext context) { return helpers == null ? null : helpers.Timers.Step(words, source, context) ?? helpers.Timers.LaterStep(words, source, context); }
         /// <summary>For speech recognition.</summary>
         public List<string> RoutineNames() { return helpers == null ? new List<string>() : helpers.Routines.All().ConvertAll(delegate(Routine r) { return r.Name; }); }

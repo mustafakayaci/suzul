@@ -34,10 +34,16 @@ namespace Suzul
         /// <summary>The commands the user taught.</summary>
         public Func<List<Routine>> Routines;
         public Action<string> DeleteRoutine;
+        /// <summary>A taught command as a file for somebody else, and such a file as a command. They ask in the bar and answer on the card.</summary>
+        public Action<string> ShareRoutine, AddRoutine;
         /// <summary>Words that speech recognition gets wrong.</summary>
         public NameBook Names;
+        /// <summary>Texts the user keeps under a name.</summary>
+        public SavedTexts Saved;
         /// <summary>Address of the source, help and bug reports. Without it the About page has no button for it.</summary>
         public string ProjectUrl;
+        /// <summary>Asks GitHub for a newer version and answers in words. Takes a moment.</summary>
+        public Func<string> LookForUpdate;
         /// <summary>The text the user pastes into Claude.</summary>
         public Func<string> ConnectText = ConnectClaude.Text;
     }
@@ -294,6 +300,7 @@ namespace Suzul
         void MemoryPage()
         {
             if (options.Routines != null) RoutineRows();
+            SavedRows();
             StackPanel g = Group(L("Öğrenilen yollar", "Learned ways"));
             Row(g, L("Öğrenilenleri hatırla", "Remember what was learned"), L("" + BrainNames.Now + " ile bulunan ve sorunsuz biten yollar saklanır. Aynı komut bir sonraki sefer " + BrainNames.To + " sorulmadan, hemen çalışır.", "Ways that " + BrainNames.Within + " found and that worked are kept. The same command then runs at once, without asking " + BrainNames.Within + "."), Switch(Settings.Current.Memory, delegate(bool on) { Change(delegate(Settings c) { c.Memory = on; }); }));
             if (options.MemoryCount == null) return;
@@ -305,7 +312,12 @@ namespace Suzul
         {
             StackPanel r = Group(L("Kendi komutların", "Your own commands")); List<Routine> all = options.Routines();
             Note(r, L("Yeni bir komut öğretmek için söyle: “iş modu dediğimde Chrome ve Spotify'ı aç”. Ya da “beni izle, öğren” de ve işi bir kez yap.", "To teach a new one, say: “when I say work mode, open Chrome and Spotify”. Or say “watch me and learn” and do it once."), 15);
-            foreach (Routine one in all) { string name = one.Name; Button b = Plain(L("Sil", "Delete"), delegate { Try(delegate { options.DeleteRoutine(name); }); Go(page); }); AutomationProperties.SetName(b, L("Sil: ", "Delete: ") + name); Row(r, name, one.Does, b); }
+            foreach (Routine one in all)
+            {
+                string name = one.Name; Button b = Plain(L("Sil", "Delete"), delegate { Try(delegate { options.DeleteRoutine(name); }); Go(page); }); AutomationProperties.SetName(b, L("Sil: ", "Delete: ") + name); if (options.ShareRoutine == null) { Row(r, name, one.Does, b); continue; }
+                Button s = Plain(L("Paylaş", "Share"), delegate { options.ShareRoutine(name); }); AutomationProperties.SetName(s, L("Paylaş: ", "Share: ") + name); b.Margin = new Thickness(8, 0, 0, 0); var both = new StackPanel { Orientation = Orientation.Horizontal }; both.Children.Add(s); both.Children.Add(b); Row(r, name, one.Does, both);
+            }
+            if (options.AddRoutine != null) Row(r, L("Birinden gelen komut", "A command from somebody else"), L("Paylaş dediğinde bir komut masaüstüne dosya olur. Sana gelen dosyayı buradan ekle: önce bütün adımlarını görürsün.", "Share turns a command into a file on your desktop. Add a file that was sent to you here; you see all of its steps first."), Plain(L("Dosyadan ekle", "Add from a file"), delegate { var d = new OpenFileDialog { Filter = L("Süzül komutu", "Süzül command") + " (*" + JobSharing.Ending + ")|*" + JobSharing.Ending, CheckFileExists = true }; if (d.ShowDialog(window) == true) options.AddRoutine(d.FileName); }));
         }
 
         void FillClear(StackPanel right)
@@ -323,6 +335,11 @@ namespace Suzul
             StackPanel g = Group(null); var top = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(20, 20, 20, 20) }; top.Children.Add(mark = new SuzulMark { Width = 72, Height = 72 });
             var t = new StackPanel { Margin = new Thickness(20, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center }; TextBlock n = Text("Süzül", "Title"); n.FontSize = 24; n.LineHeight = 30; t.Children.Add(n); Version v = Assembly.GetExecutingAssembly().GetName().Version; t.Children.Add(Text(string.Format(L("Sürüm {0}", "Version {0}"), v.Major + "." + v.Minor + "." + v.Build), "Note")); top.Children.Add(t); g.Children.Add(top); Rule(g);
             Note(g, L("Süzülmek, kanat çırpmadan havada ilerlemektir. Süzül de bilgisayarda işini böyle yapsın diye yazıldı: sen söylersin, o sessizce götürür.", "In Turkish, süzül means glide: to move through the air without beating your wings. You say it, and it quietly carries it there."), 14);
+            if (options.LookForUpdate != null && !string.IsNullOrEmpty(options.ProjectUrl))
+            {
+                StackPanel u = Group(L("Yeni sürümler", "New versions")); Row(u, L("Yeni sürümü haber ver", "Tell me about new versions"), L("Günde bir kez GitHub'daki sayfasına bakar, yenisi çıktıysa bir kez söyler. Senin ya da bilgisayarın hakkında bir şey göndermez. Kendiliğinden bir şey indirmez.", "Looks at its page on GitHub once a day and tells you once when there is a new one. It sends nothing about you or your PC, and downloads nothing by itself."), Switch(Settings.Current.TellUpdates, delegate(bool on) { Change(delegate(Settings c) { c.TellUpdates = on; }); }));
+                TextBlock said = null; int f = fill; Button look = Plain(L("Şimdi bak", "Look now"), delegate { string s = null; said.Text = L("GitHub'a bakıyorum", "Looking at GitHub"); Background(delegate { s = options.LookForUpdate(); }, delegate { if (f == fill) { said.Text = s; ScreenReader.Say(said); } }); }); said = Row(u, L("Sende olan sürüm", "The version you have"), v.Major + "." + v.Minor + "." + v.Build, look); AutomationProperties.SetLiveSetting(said, AutomationLiveSetting.Polite);
+            }
             StackPanel d = Group(null); Row(d, L("Verilerin", "Your data"), Settings.Home, Plain(L("Klasörü aç", "Open folder"), delegate { Process.Start(new ProcessStartInfo(Settings.Home) { UseShellExecute = true }); }));
             Row(d, L("Kaynak kodu", "Source code"), L("Süzül'ün bütün kodu herkese açıktır. Anthropic, OpenAI ya da Google ile bağlantılı değildir; Claude, ChatGPT ve Gemini onların markalarıdır.", "All of Süzül's code is public. It is not a product of Anthropic, OpenAI or Google; Claude, ChatGPT and Gemini are their trademarks."), string.IsNullOrEmpty(options.ProjectUrl) ? null : Plain(L("Sayfasını aç", "Open its page"), delegate { Process.Start(new ProcessStartInfo(options.ProjectUrl) { UseShellExecute = true }); }));
             Row(d, L("Lisans ve hata bildirimi", "License and bug reports"), L("Kişisel kullanıma ücretsiz, ticari kullanıma kapalı (PolyForm Noncommercial 1.0.0). Sorun bildirirken veri klasöründeki errors.log dosyası işe yarar; göndermeden önce içine bir göz at.", "Free for personal use, not for commercial use (PolyForm Noncommercial 1.0.0). The file errors.log in the data folder helps with bug reports; look through it before you send it."), null);

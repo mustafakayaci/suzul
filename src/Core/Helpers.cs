@@ -16,21 +16,24 @@ namespace Suzul
 
         public Helpers() : this(Settings.Home) { }
         public Helpers(string folder) : this(new Timers(Path.Combine(folder, "timers.json")), new Routines(Path.Combine(folder, "routines.json")), new FileFinder(), new FollowUps()) { }
-        public Helpers(Timers timers, Routines routines, FileFinder files, FollowUps follow) { Timers = timers; Routines = routines; Files = files; Follow = follow; Watch.News = Errands.News = timers.News; Watch.Do = Errands.Give; Watch.OthersTalkedAt = delegate { return timers.TalkedAt; }; timers.Time += delegate(TimerItem i) { Errands.Give(i.Text, i.Agreed); }; }
+        public Helpers(Timers timers, Routines routines, FileFinder files, FollowUps follow) { Timers = timers; Routines = routines; Files = files; Follow = follow; Sharing = new JobSharing(routines); Watch.News = Errands.News = timers.News; Watch.Do = Errands.Give; Watch.OthersTalkedAt = delegate { return timers.TalkedAt; }; timers.Time += delegate(TimerItem i) { Errands.Give(i.Text, i.Agreed); }; }
 
         /// <summary>For the user: a file of the helpers could not be read. null when all is well.</summary>
-        public string Problem { get { return Timers.Problem ?? Routines.Problem ?? (Names == null ? null : Names.Problem); } }
-        /// <summary>Learned words, copied texts, text in pictures. null: Süzül runs without that part.</summary>
-        public NameBook Names; public CopyHistory Copies; public PictureText Pictures;
+        public string Problem { get { return Timers.Problem ?? Routines.Problem ?? (Names == null ? null : Names.Problem) ?? (Saved == null ? null : Saved.Problem); } }
+        /// <summary>Learned words, copied texts, text in pictures, texts kept under a name. null: Süzül runs without that part.</summary>
+        public NameBook Names; public CopyHistory Copies; public PictureText Pictures; public SavedTexts Saved;
+        public readonly FileJobs Jobs = new FileJobs();        // moves, sorts and renames files, after a question
+        public UpdateNews Updates;                             // "yeni sürüm var mı"; null: nobody looks
+        public readonly JobSharing Sharing;                    // taught commands as files for somebody else
         IntentResult Texts(List<Word> l, string source, Intents intents, IntentContext context) { return (Names == null ? null : Names.Resolve(l, source, intents, context)) ?? (Copies == null ? null : Copies.Resolve(l)) ?? (Pictures == null ? null : Pictures.Resolve(l)); }
-        public void Dispose() { Watch.Dispose(); Errands.Dispose(); Timers.Dispose(); }
+        public void Dispose() { if (Updates != null) Updates.Dispose(); Watch.Dispose(); Errands.Dispose(); Timers.Dispose(); }
 
         /// <summary>Sentences that are certain as a whole and may hold words such as "ve" or "iptal". They come before the ordinary commands.</summary>
         internal IntentResult Whole(List<Word> all, string source, Intents intents, IntentContext context)
         {
             var l = Polite.Strip(all); if (l.Count == 0) return null;
             if (context.Due) return Routines.Teaching(l, source, intents, context) ?? Watch.Resolve(l, source, context) ?? Timers.Resolve(l, source, context) ?? Routines.Managing(l, source, intents, context);      // "geri al" in an hour is not about what was done now
-            return (Learner == null ? null : Learner.Resolve(l, source, intents, context)) ?? Follow.Resolve(l) ?? Texts(l, source, intents, context) ?? Routines.Teaching(l, source, intents, context) ?? Watch.Resolve(l, source, context) ?? Timers.Resolve(l, source, context) ?? Files.Choice(l) ?? Routines.Managing(l, source, intents, context);
+            return (Learner == null ? null : Learner.Resolve(l, source, intents, context)) ?? Follow.Resolve(l) ?? Texts(l, source, intents, context) ?? Routines.Teaching(l, source, intents, context) ?? (Saved == null ? null : Saved.Resolve(l, source)) ?? Watch.Resolve(l, source, context) ?? Timers.Resolve(l, source, context) ?? Files.Choice(l) ?? Jobs.Resolve(all, source, context) ?? Sharing.Resolve(l, intents, context) ?? (Updates == null ? null : Updates.Resolve(l, source)) ?? Routines.Managing(l, source, intents, context);
         }
 
         internal static IntentResult Say(string text, bool complete) { return new IntentResult { Reply = text, Complete = complete }; }
@@ -70,7 +73,7 @@ namespace Suzul
         {
             foreach (var v in ("kur kurar au|hatirlat hatirlatir ai|uyandir uyandirir ai|uyar uyarir ai|tasi tasir ai|yasla yaslar ai|koy koyar au|tut tutar au|yerlestir yerlestirir ei|at atar ai|diz dizer ei|sil siler ei|ertele erteler ei|durdur durdurur au|" +
                 "listele listeler ei|goster gosterir ei|bul bulur au|ac acar ai|degistir degistirir ei|baslat baslatir ai|ayarla ayarlar ai|ekle ekler ei|kapat kapatir ai|al alir ai|getir getirir ei|cek ceker ei|kaydir kaydirir ai|gecir gecirir ei|gotur goturur eu|calistir calistirir ai|" +
-                "gec gecer ei|soyle soyler ei|bitir bitirir ei|kaldir kaldirir ai|birak birakir ai|yap yapar ai|ver verir ei|olustur olusturur au|unut unutur au|gizle gizler ei|ogren ogrenir ei|indir indirir ei|kis kisar ai|sabitle sabitler ei|gonder gonderir ei").Split('|'))
+                "gec gecer ei|soyle soyler ei|bitir bitirir ei|kaldir kaldirir ai|birak birakir ai|yap yapar ai|ver verir ei|olustur olusturur au|unut unutur au|gizle gizler ei|ogren ogrenir ei|indir indirir ei|kis kisar ai|sabitle sabitler ei|gonder gonderir ei|sakla saklar ai|hatirla hatirlar ai|guncelle gunceller ei").Split('|'))
             { var p = v.Split(' '); Add(p[0], p[1], p[2][0], p[2][1]); }
             foreach (var f in "et etsene edin ediniz ediver edelim".Split(' ')) bare[f] = "et"; asked["eder"] = asked["edebilir"] = "et"; wished["etmeni"] = wished["etmek"] = "et";
         }
@@ -134,7 +137,7 @@ namespace Suzul
             catch (UnauthorizedAccessException e) { Problem = e.Message; unread = true; }
             catch (Exception e)
             {
-                if (!(e is ArgumentException || e is InvalidOperationException || e is FormatException)) throw;
+                if (!(e is ArgumentException || e is InvalidOperationException || e is FormatException || e.GetType() == typeof(Exception))) throw;      // the last one: a text where a number belongs
                 string name = Path.GetFileName(file); Problem = Settings.L(name + " bozuktu, yenisi başlatıldı. Eskisi " + name + ".bad adıyla duruyor.", name + " was damaged, so I started a new one. The old one is kept as " + name + ".bad.");
                 try { File.Copy(file, file + ".bad", true); } catch (IOException x) { Problem += " " + x.Message; } catch (UnauthorizedAccessException x) { Problem += " " + x.Message; }
             }

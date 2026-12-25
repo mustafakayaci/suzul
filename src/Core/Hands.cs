@@ -131,7 +131,7 @@ namespace Suzul
                 case "remind": case "later": case "watch": p.Name = p.Arg; break;
                 case "system": p.Name = Instant.Check(p.Arg); break;
                 case "menu": p.Name = p.Arg; Hands.MenuPaths(p.Arg); break;
-                case "paste": p.Name = p.Arg; if (!CopyHistory.Knows(p.Arg)) throw new PlanException("paste needs previous, previous 2, link, mail, phone, number, address or a number of the list; for what is on the clipboard now use key: ctrl+v"); break;
+                case "paste": p.Name = p.Arg; if (!SavedTexts.IsTicket(p.Arg) && !CopyHistory.Knows(p.Arg)) throw new PlanException("paste needs previous, previous 2, link, mail, phone, number, address or a number of the list; for what is on the clipboard now use key: ctrl+v"); break;
                 case "dictation": p.Name = p.Arg.ToLowerInvariant(); if (p.Name != "start" && p.Name != "stop") throw new PlanException("dictation needs start or stop"); break;
                 case "say": case "note": case "answer": p.Name = Unescape(p.Arg); break;
                 case "numbers": p.Name = p.Arg.ToLowerInvariant(); if (p.Name != "show" && p.Name != "hide") throw new PlanException("numbers needs show or hide"); break;
@@ -825,7 +825,7 @@ namespace Suzul
                 case "drag": if (s.Path != null) { Tell("Çiziyorum", "Drawing"); Stroke(s.Path); break; } Tell("Sürüklüyorum: " + n, "Dragging " + n); Drag(s.Name, s.Second); break;
                 case "type": Tell("Yazıyorum", "Typing"); keepSearch = Type(s.Name, s.Second); break;
                 case "replace": Tell("Yeni metni yerine koyuyorum", "Putting the new text in place"); keepSearch = Replace(s.Second); break;
-                case "paste": Tell("Kopyaladığını yapıştırıyorum", "Pasting what you copied"); keepSearch = PasteCopied(s.Name); break;
+                case "paste": if (SavedTexts.IsTicket(s.Name)) Tell("Hazır metnini yapıştırıyorum", "Pasting your saved text"); else Tell("Kopyaladığını yapıştırıyorum", "Pasting what you copied"); keepSearch = PasteCopied(s.Name); break;
                 case "key": Tell("Tuş: " + s.Arg, "Key: " + s.Arg); PressKeys(s.Stroke, s.Arg); break;
                 case "scroll": Tell("Kaydırıyorum", "Scrolling"); Scroll(s.Name, s.Amount); break;
                 case "wait": Tell("Bekliyorum: " + n, "Waiting for " + n); Need(s.Name, 8000); openClick = false; turned = null; keepSearch = searchTyped; break;

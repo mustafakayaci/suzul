@@ -2,7 +2,7 @@
 
 Süzül can click and type in your programs with your rights. Please read this before you use it for anything important.
 
-**On this page:** [how to report a problem](#how-to-report-a-problem) · [what leaves your computer](#what-leaves-your-computer) · [when you choose another brain](#when-you-choose-another-brain) · [what Süzül will not do on its own](#what-süzül-will-not-do-on-its-own) · [while you teach a job](#while-you-teach-a-job) · [what the setup changes](#what-the-setup-changes) · [what you copy](#what-you-copy) · [how the connection to Claude is protected](#how-the-connection-to-claude-is-protected)
+**On this page:** [how to report a problem](#how-to-report-a-problem) · [what leaves your computer](#what-leaves-your-computer) · [when you choose another brain](#when-you-choose-another-brain) · [what Süzül will not do on its own](#what-süzül-will-not-do-on-its-own) · [while you teach a job](#while-you-teach-a-job) · [jobs that you share or get](#jobs-that-you-share-or-get) · [texts that you save](#texts-that-you-save) · [what the setup changes](#what-the-setup-changes) · [what you copy](#what-you-copy) · [how the connection to Claude is protected](#how-the-connection-to-claude-is-protected)
 
 ## How to report a problem
 
@@ -28,6 +28,9 @@ Anything that is not a security problem belongs in a [normal issue](https://gith
 | The very small screen copies that find a free place for the answer card | Nowhere. They stay in memory for a few seconds. |
 | Reminders, commands for later, your own commands, words you taught, file names you search for | Nowhere, unless you ask Claude about them or a command needs Claude |
 | The last 50 texts you copied | Nowhere. They stay in memory and are gone when Süzül closes. You can switch this off. |
+| Texts you saved under a name, such as your signature | Nowhere. Süzül writes them where you ask for them. A plan only holds the name. |
+| Names of files that are moved, sorted or renamed | Nowhere |
+| Once a day the question whether there is a newer Süzül | github.com. It gets your internet address, as with every page you open, and the word "Suzul". Not your version, no number for you or your PC. You can switch it off in Settings > About. |
 | Text read from a picture, video or part of the screen | Nowhere, until you go on with it, such as "translate this" |
 | Jobs you showed with "watch me and learn" | Nowhere while they work. When one gets stuck and Claude is connected, Claude gets the steps that are left, with the text you had typed in them. |
 | Drafts, while "Start thinking early" is on | Words you may still change can already have reached Claude |
@@ -68,6 +71,7 @@ On the page "Süzül's brain" you can let another service think instead of Claud
 - It asks before pressing buttons that send, delete, buy, pay, publish or uninstall, and before keys that close or delete. Without an answer nothing happens.
 - It does not type into password boxes and does not touch or show terminals, the registry editor, password managers, Windows Security and Claude itself. You can block more programs in the settings.
 - A command for later is only set without a question when it is in your own words. Five seconds before it runs a card says so. What would need a yes then, such as deleting, still asks, and without an answer it is not done. Sleep and emptying the recycle bin are asked about once, when you say the sentence.
+- It moves, copies and renames files only after it has shown you which ones, never writes over a file, and can put them back. It has no command that deletes files.
 - A job you showed runs only in the program where you showed it. When a window looks different it stops instead of pressing something else.
 - <kbd>Esc</kbd> or a new command stops it.
 
@@ -78,6 +82,16 @@ On the page "Süzül's brain" you can let another service think instead of Claud
 "Watch me and learn" is the only time Süzül follows your mouse and keyboard in other programs. (While it works it also listens for <kbd>Esc</kbd>, and for no other key.) It shows a red dot all the while and ends after five minutes at the latest. The steps, the names of what you clicked, window titles and what you typed are written to `routines.json` in the Süzül folder, readable for your Windows user.
 
 It looks away in password boxes, in boxes whose name speaks of a password, PIN, card number or verification code, in terminals and blocked programs, and in private browser windows. Chrome tells only screen readers that a window is Incognito, so Süzül asks it that way. A box that looks like any other, or a browser that does not say it is private, cannot be told apart. If a program moves the cursor into a password box without a sign, the letters of about a quarter of a second are read and then wiped. Look at the steps on the card, and delete the job if there is something in it that should not be kept.
+
+## Jobs that you share or get
+
+A shared job is a small text file (`.suzul`). When you make one, Süzül shows what is in it. Titles of windows, mail addresses beside a click and answers to "ask me every time" are left out; what you typed as a fixed text is in it. Steps that open your files or paste your texts are left out as well.
+
+When you add one, Süzül shows every step in full and waits for your yes. It refuses files with steps that have no place there: opening files, scripts, terminals or addresses without https, reading your screen or your clipboard, pasting what you copied or saved, and starting something later. Buttons that send, delete or pay still ask when the job runs. Even so, a job does in your programs what its steps say: add only jobs from people you trust.
+
+## Texts that you save
+
+Texts under a name stand in `texts.json` in the Süzül folder, readable for your Windows user and not encrypted. Süzül refuses names that speak of a password or PIN, and numbers of payment cards. Use a password manager for those.
 
 ## What the setup changes
 

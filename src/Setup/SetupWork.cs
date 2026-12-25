@@ -42,7 +42,7 @@ namespace Suzul
         static readonly string[] Early = { Program, "suzul-cli.exe", Uninstaller, "LICENSE", "THIRD-PARTY.md", @"voice\ggml-base-q5_1.bin", @"voice\whisper-LICENSE.txt", @"voice\whisper-server.exe", @"voice\whisper-server-compat.exe" };
 
         // What Süzül writes into its settings folder. Used only when that folder is not one of its own: SUZUL_HOME can name any folder. SetupTests compares this with the source.
-        internal static readonly string[] Kept = { "settings.json", "memory.json", "timers.json", "routines.json", "names.json", "places.json", "bar.json", "bridge.json", "brain-count.txt", "errors.log", "trace.log", "look.jpg" };
+        internal static readonly string[] Kept = { "settings.json", "memory.json", "timers.json", "routines.json", "names.json", "texts.json", "updates.json", "places.json", "bar.json", "bridge.json", "brain-count.txt", "errors.log", "trace.log", "look.jpg" };
 
         readonly ISetupPlace place; readonly SetupPack pack; readonly StringBuilder log = new StringBuilder(); readonly string id = Guid.NewGuid().ToString("N").Substring(0, 8);
         public SetupWork(ISetupPlace place, SetupPack pack) { this.place = place; this.pack = pack; }

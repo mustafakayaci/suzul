@@ -16,7 +16,9 @@
           </Grid>
 
           <StackPanel x:Name="AskPanel" Grid.Row="1" Margin="20,20,20,2">
-            <TextBlock x:Name="AskText" Style="{DynamicResource Body}" FontSize="17" LineHeight="24" FontWeight="SemiBold" MaxHeight="168" TextTrimming="CharacterEllipsis" Margin="0,0,4,0"/>
+            <ScrollViewer x:Name="AskScroll" MaxHeight="156" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" Margin="0,0,4,0">
+              <TextBlock x:Name="AskText" Style="{DynamicResource Body}" FontSize="17" LineHeight="24" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,8,0"/>
+            </ScrollViewer>
             <TextBlock x:Name="AskNote" Style="{DynamicResource Note}" Margin="0,4,4,0"/>
             <DockPanel Margin="0,16,0,0">
               <Button x:Name="No" DockPanel.Dock="Right" Style="{DynamicResource MainButton}" MinWidth="104" Margin="8,0,0,0"/>

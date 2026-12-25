@@ -17,9 +17,11 @@ namespace Suzul
             var names = new NameBook { Follow = helpers.Follow, Connected = delegate { return assistant.BrainConnected; } }; names.IsCommand = delegate(string s) { return NameBook.Means(s, intents, new IntentContext { Apps = hands.Apps, WindowNames = eyes.OpenWindowNames }); };
             helpers.Names = names; assistant.OwnWords = names.Hints; voice.Names = names; options.Names = names;
             var copies = new CopyHistory(); helpers.Copies = copies; hands.Copies = copies; copies.Apply(); Settings.Changed += copies.Apply;
+            var saved = new SavedTexts(System.IO.Path.Combine(Settings.Home, "texts.json")) { Follow = helpers.Follow }; helpers.Saved = saved; hands.Saved = saved; options.Saved = saved;
             var picker = new RegionPicker(ui); var pictures = new PictureText(eyes) { Pick = picker.Pick };
             pictures.Map = delegate(IntPtr h) { Native.RECT r = Native.VisibleBounds(h); UiMonitor m = UiMonitor.At(UiNative.Monitors(), new Point((r.Left + r.Right) / 2.0, (r.Top + r.Bottom) / 2.0)); return m == null ? null : sampler.Get(m, h, 600); };
             helpers.Pictures = pictures; Func<IntPtr, SelectedText> peek = assistant.Peek; assistant.Peek = delegate(IntPtr h) { return pictures.OrLast(peek(h), h); };
+            saved.Copied = copies.Now; saved.Selected = delegate { SelectedText t = peek(eyes.Target); return t != null && t.State == Picked.Text && !t.Cut ? t.Text : null; };
             return delegate { Settings.Changed -= copies.Apply; copies.Dispose(); names.Flush(); };
         }
     }
@@ -44,6 +46,23 @@ namespace Suzul
         TextBox nameBox;
         static TextBox NameBox(string name, int longest) { var t = new TextBox { MaxLength = longest }; t.SetResourceReference(FrameworkElement.StyleProperty, "Field"); AutomationProperties.SetName(t, name); return t; }
         static FrameworkElement Labelled(TextBox t) { var p = new StackPanel(); TextBlock n = Text(AutomationProperties.GetName(t), "Note"); n.Margin = new Thickness(0, 0, 0, 4); p.Children.Add(n); p.Children.Add(t); return p; }
+
+        /// <summary>Texts under a name: list, add, delete.</summary>
+        void SavedRows()
+        {
+            SavedTexts book = options.Saved; if (book == null) return; StackPanel g = Group(L("Hazır metinler", "Saved texts"));
+            Note(g, L("İmzan, adresin, IBAN'ın gibi sık yazdıkların. “İmzamı yapıştır” deyince Süzül yazar. Bu bilgisayarda durur, " + BrainNames.To + " gitmez. Şifre yazma, dosya şifreli değildir.", "What you write often: your signature, address or account number. Say “paste my signature” and Süzül writes it. It stays on this PC and does not go to " + BrainNames.Within + ". Keep no passwords here, the file is not encrypted."), 15);
+            foreach (SavedText one in book.All())
+            {
+                string name = one.Name; Button b = Plain(L("Sil", "Delete"), delegate { Try(delegate { book.Delete(name); }); Go(page); }); AutomationProperties.SetName(b, L("Sil: ", "Delete: ") + name); Row(g, name, SavedTexts.Line(one.Text), b);
+            }
+            var line = new Grid { Margin = new Thickness(16, 12, 16, 16) }; line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) }); line.ColumnDefinitions.Add(new ColumnDefinition()); line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            TextBox called = NameBox(L("Adı", "Name"), SavedTexts.LongestName), text = NameBox(L("Yazı", "Text"), SavedTexts.LongestText); text.AcceptsReturn = true; text.TextWrapping = TextWrapping.Wrap; text.MaxHeight = 120; text.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+            FrameworkElement r1 = Labelled(called), r2 = Labelled(text); r1.VerticalAlignment = r2.VerticalAlignment = VerticalAlignment.Top; r2.Margin = new Thickness(8, 0, 0, 0); Grid.SetColumn(r2, 1); line.Children.Add(r1); line.Children.Add(r2);
+            Action add = delegate { if (called.Text.Trim().Length == 0) { called.Focus(); return; } if (text.Text.Trim().Length == 0) { text.Focus(); return; } string why = book.Add(called.Text, text.Text.Trim()); if (why != null) { Problem(why); return; } Problem(null); Go(page); if (savedBox != null) savedBox.Focus(); }; savedBox = called;
+            Button ok = Plain(L("Ekle", "Add"), add); ok.VerticalAlignment = VerticalAlignment.Bottom; ok.Margin = new Thickness(8, 0, 0, 0); Grid.SetColumn(ok, 2); line.Children.Add(ok); called.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) { e.Handled = true; text.Focus(); } }; g.Children.Add(line);
+        }
+        TextBox savedBox;
 
         void CopyRows()
         {

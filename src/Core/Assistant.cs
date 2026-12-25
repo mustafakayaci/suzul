@@ -360,7 +360,7 @@ namespace Suzul
             bool first;
             lock (gate) { if (c.Stage == Stage.Over) return; first = c.Runs++ == 0; c.Who = who; SetStage(c, Stage.Running); if (who == By.Memory) lastRepeatable = c; }
             if (first) { PointAt(c); if (c.Program == null) c.Program = SafeProgram(c.Window); }
-            var context = new PlanContext { Agreed = c.Due == null ? null : c.Due.Agreed, FirstRunOfCommand = first, Words = c.Added == null ? c.Words : c.Words + " " + c.Added, Shown = c.Shown, Cancelled = delegate { return c.Stopped; }, Progress = delegate(string s) { if (!string.IsNullOrEmpty(s)) Show(c, StatusKind.Working, s); } };
+            var context = new PlanContext { Here = who == By.Here, Agreed = c.Due == null ? null : c.Due.Agreed, FirstRunOfCommand = first, Words = c.Added == null ? c.Words : c.Words + " " + c.Added, Shown = c.Shown, Cancelled = delegate { return c.Stopped; }, Progress = delegate(string s) { if (!string.IsNullOrEmpty(s)) Show(c, StatusKind.Working, s); } };
             context.Doing = delegate(string step) { lock (gate) { if (c.Stage == Stage.Over || c != current) return; Act(step); } Flush(); };
             string told = null; context.Said = delegate(string s, System.Windows.Rect? about) { told = s; lock (gate) Reply(c, s, about); Flush(); };      // on the screen while the rest of the plan runs
             LessonRun lesson = who == By.Here ? c.Lesson : null; context.Lesson = lesson;
