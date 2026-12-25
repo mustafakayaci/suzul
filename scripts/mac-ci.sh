@@ -1,21 +1,21 @@
 #!/bin/bash
 # What GitHub's Mac does for the branch "mac": builds, tests, packs, uses the finished program once, and gathers logs and small pictures in build/report.
 set -uo pipefail
-cd "$(dirname "$0")/.."; r=build/report; mkdir -p "$r" build/pictures; export SUZUL_PICTURES="$PWD/build/pictures"; bad=0
+cd "$(dirname "$0")/.."; r=build/report; mkdir -p "$r" build/pictures; export SUZUL_PICTURES="$PWD/build/pictures"; bad=0; kind=arm64; [ "$(uname -m)" = x86_64 ] && kind=x64
 { sw_vers; uname -m; swift --version; dotnet --version; } > "$r/system.txt" 2>&1
 step() { local name=$1; shift; local from=$SECONDS; if "$@" > "$r/$name.txt" 2>&1; then echo "$name: good, $((SECONDS-from)) s"; else bad=1; echo "$name: FAILED, $((SECONDS-from)) s"; tail -60 "$r/$name.txt"; return 1; fi; }
 step native scripts/mac-native.sh && step tests scripts/mac-test.sh live; tail -90 "$r/tests.txt" 2>/dev/null
 
 try_program() {
-  local app=build/app/arm64/Suzul.app/Contents/MacOS; export SUZUL_HOME="$PWD/build/home"; rm -rf "$SUZUL_HOME"; mkdir -p "$SUZUL_HOME"; echo '{"Language":"tr","Character":"playful"}' > "$SUZUL_HOME/settings.json"
+  local app=build/app/$kind/Suzul.app/Contents/MacOS; export SUZUL_HOME="$PWD/build/home"; rm -rf "$SUZUL_HOME"; mkdir -p "$SUZUL_HOME"; echo '{"Language":"tr","Character":"playful"}' > "$SUZUL_HOME/settings.json"
   "$app/Suzul" > build/report/program.log 2>&1 & local p=$!; for i in $(seq 1 60); do [ -f "$SUZUL_HOME/bridge.json" ] && break; sleep 0.5; done; sleep 4; shot() { screencapture -x "build/pictures/program-$1.png"; }
   "$app/suzul-cli" say-status || { echo "Süzül did not start"; ls -la "$SUZUL_HOME"; cat "$SUZUL_HOME/errors.log"; kill $p; return 1; }; shot start; time "$app/suzul-cli" say-status
   "$app/suzul-cli" show; sleep 1; shot open; "$app/suzul-cli" show; for c in "hesap makinesini aç" "sesi yüzde 30 yap" "saat kaç" "5 dakikalık zamanlayıcı kur" "ayarları aç" "textedit'i aç" "merhaba"; do "$app/suzul-cli" submit "$c"; sleep 0.7; shot "$(echo "$c" | iconv -f UTF-8 -t ASCII//TRANSLIT 2>/dev/null | tr -cd 'a-z0-9' | cut -c1-14)"; sleep 2.5; "$app/suzul-cli" say-status; done; shot after
   # The brain: this shell plays the part of Claude.
   ( "$app/suzul-cli" wait 20 > build/report/brain.txt; "$app/suzul-cli" plan --wait 5 "answer: Bu bir **deneme**. Süzül Mac'te çalışıyor.\n- Çizgi burada\n- Top da burada" >> build/report/brain.txt ) & sleep 1.5; "$app/suzul-cli" submit "bana kısaca bir şey anlat"; sleep 3; shot answer; wait %2 2>/dev/null; cat build/report/brain.txt; ps -o rss=,%cpu=,command= -p $p | cut -c1-120; cat "$SUZUL_HOME/errors.log" 2>/dev/null | head -80; kill $p; sleep 2; ! kill -0 $p 2>/dev/null
 }
-hear() { say -v Yelda -o build/ses.wav --data-format=LEI16@16000 "hesap makinesini aç" || say -o build/ses.wav --data-format=LEI16@16000 "open the calculator"; local v=build/app/arm64/Suzul.app/Contents/MacOS/voice; (cd "$v" && sleep 60 | ./whisper-server --host 127.0.0.1 --port 18123 --model ggml-base-q5_1.bin > /dev/null 2>&1) & for i in $(seq 1 60); do curl -s http://127.0.0.1:18123/health | grep -q ok && break; sleep 0.5; done; time curl -s -F file=@build/ses.wav -F response_format=json -F language=auto http://127.0.0.1:18123/inference; pkill whisper-server; true; }
-step voice scripts/mac-voice.sh && step app scripts/mac-app.sh arm64 && { step program try_program; step hear hear; tail -60 "$r/program.txt" "$r/hear.txt"; }
+hear() { say -v Yelda -o build/ses.wav --data-format=LEI16@16000 "hesap makinesini aç" || say -o build/ses.wav --data-format=LEI16@16000 "open the calculator"; local v=build/app/$kind/Suzul.app/Contents/MacOS/voice; (cd "$v" && sleep 60 | ./whisper-server --host 127.0.0.1 --port 18123 --model ggml-base-q5_1.bin > /dev/null 2>&1) & for i in $(seq 1 60); do curl -s http://127.0.0.1:18123/health | grep -q ok && break; sleep 0.5; done; time curl -s -F file=@build/ses.wav -F response_format=json -F language=auto http://127.0.0.1:18123/inference; pkill whisper-server; true; }
+step voice scripts/mac-voice.sh && step app scripts/mac-app.sh $kind && { step program try_program; step hear hear; tail -60 "$r/program.txt" "$r/hear.txt"; }
 if [ -d build/mac-logs ]; then mkdir -p "$r/logs"; for f in build/mac-logs/*.txt; do grep -q 'FAILED\|crashed' "$f" && head -c 30000 "$f" > "$r/logs/$(basename "$f")"; done; fi
 for p in build/pictures/*; do [ -f "$p" ] && sips -Z 1100 -s format jpeg -s formatOptions 38 "$p" --out "$r/$(basename "${p%.*}").jpg" > /dev/null; done; ls -la "$r"
 exit $bad
