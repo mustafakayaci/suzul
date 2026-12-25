@@ -2,7 +2,7 @@
 // ("open: found:3"), so neither Claude nor a log ever gets a path. Programs and scripts are never opened without a question.
 using System;
 using System.Collections.Generic;
-using System.Data.OleDb;
+using System.Data.Common;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -151,7 +151,7 @@ namespace Suzul
             var clock = Stopwatch.StartNew(); List<FoundFile> indexed = null, walked = null; bool narrow = wish.Where != ""; var done = new object(); bool stop = false, walkOver = false, indexOver = narrow;
             Func<bool> end = delegate { return Volatile.Read(ref stop) || cancelled != null && cancelled(); };
             Spawn(delegate { List<FoundFile> r = null; try { r = Walk(wish, end); } catch (Exception e) { ErrorLog.Write("file search", new IOException(e.GetType().Name)); } lock (done) { walked = r; walkOver = true; Monitor.PulseAll(done); } });
-            if (!narrow) Spawn(delegate { List<FoundFile> r = null; try { r = Index(wish, end); } catch (Exception e) { if (!(e is OleDbException || e is COMException || e is InvalidOperationException)) ErrorLog.Write("search index", new IOException(e.GetType().Name)); } lock (done) { indexed = r; indexOver = true; Monitor.PulseAll(done); } });      // switched off or not there: the walk does it
+            if (!narrow) Spawn(delegate { List<FoundFile> r = null; try { r = Index(wish, end); } catch (Exception e) { if (!(e is DbException || e is COMException || e is InvalidOperationException)) ErrorLog.Write("search index", new IOException(e.GetType().Name)); } lock (done) { indexed = r; indexOver = true; Monitor.PulseAll(done); } });      // switched off or not there: the walk does it
             lock (done)
                 while (true)
                 {

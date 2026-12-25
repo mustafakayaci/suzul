@@ -13,7 +13,11 @@ namespace Suzul
         public static bool Sign(char c) { return c >= 0x3000 && c <= 0x303F || c >= '！' && c <= '／' || c >= '：' && c <= '＠' || c >= '［' && c <= '｀' || c >= '｛' && c <= '･'; }
         public static bool In(string s) { foreach (char c in s ?? "") if (Is(c)) return true; return false; }
 
+#if MAC
+        static int LCMapStringEx(string locale, int flags, string from, int length, char[] to, int room, IntPtr version, IntPtr reserved, IntPtr handle) { string t = Mac.Simplified(from); if (t == null || t.Length != length) return 0; t.CopyTo(0, to, 0, length); return length; }
+#else
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern int LCMapStringEx(string locale, int flags, string from, int length, [Out] char[] to, int room, IntPtr version, IntPtr reserved, IntPtr handle);
+#endif
         const int Simplified = 0x02000000;
         /// <summary>Traditional letters as simplified ones, one for one: the speech model writes now this and now that. Only for comparing.</summary>
         public static string Simple(string s)

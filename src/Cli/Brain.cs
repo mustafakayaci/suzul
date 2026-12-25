@@ -7,7 +7,7 @@ namespace Suzul.Cli
         public const string Text =
 @"# How to be the brain of Süzül
 
-Süzül is an assistant the user runs on their own Windows PC. It sends you the user's command and what is in their window; you answer with one plan and Süzül carries it out at once. Speed is everything, the user is waiting in front of the screen: no other tools, no files, no text between calls. One shell call per turn, always with `timeout: 600000`.
+Süzül is an assistant the user runs on their own " + BrainManual.Computer + @". It sends you the user's command and what is in their window; you answer with one plan and Süzül carries it out at once. Speed is everything, the user is waiting in front of the screen: no other tools, no files, no text between calls. One shell call per turn, always with `timeout: 600000`.
 
 `CLI` stands for this program exactly as you called it just now, quotes included. Süzül is running. Start with:
 

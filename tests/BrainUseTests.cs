@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+#if !MAC
 using System.Windows.Controls;
+#endif
 
 namespace Suzul
 {
@@ -14,7 +16,11 @@ namespace Suzul
         internal static void Use(Check c)
         {
             string language = Settings.Current.Language; Settings.Current.Language = "tr"; Settings.Current.Memory = false;
-            try { Everyday(c); Words(c); Given(c); Spending(c); OneRefusal(c); NamesTheBrain(c); StuckLesson(c); Exception bad = null; var t = new Thread(delegate() { try { OnTheBar(c); } catch (Exception x) { bad = x; } finally { System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); } }); t.SetApartmentState(ApartmentState.STA); t.Start(); t.Join(); c.That(bad == null, "the bar: " + bad); }
+            try { Everyday(c); Words(c); Given(c); Spending(c); OneRefusal(c); NamesTheBrain(c); StuckLesson(c);
+#if !MAC
+                Exception bad = null; var t = new Thread(delegate() { try { OnTheBar(c); } catch (Exception x) { bad = x; } finally { System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); } }); t.SetApartmentState(ApartmentState.STA); t.Start(); t.Join(); c.That(bad == null, "the bar: " + bad);
+#endif
+            }
             finally { Settings.Current.Language = language; Settings.Current.Memory = true; BrainChoice.Service = "claude"; }
         }
 
@@ -182,6 +188,7 @@ namespace Suzul
 
         // ---------------------------------------------------------------- the bar
 
+#if !MAC
         static void OnTheBar(Check c)
         {
             FindUi(); var v = new BarView(); BarModel m = v.Model; int connect = 0, usage = 0; v.ConnectPressed += delegate { connect++; }; v.UsagePressed += delegate { usage++; }; Action show = delegate { v.Refresh(0, delegate { return 0; }, false); };
@@ -195,5 +202,8 @@ namespace Suzul
             BrainChoice.Service = "openai"; m.Trouble = ModelTrouble.Limit; show(); c.That((string)v.StripButton.Content == "Ayarlar", "the limit of a key is in the settings"); m.Brain = true; m.Trouble = null; show(); c.That(m.StripText == null, "and a key is not the plan");
             BrainChoice.Service = "claude"; m.Brain = false; show(); c.That(v.StripText.Text.StartsWith("Claude bağlı değil") && (string)v.StripButton.Content == "Bağla", "back to Claude: as ever"); m.Trouble = ModelTrouble.Limit; show(); c.Equal("Bağla", v.StripButton.Content, "whatever another brain said before");
         }
+#else
+        static void OnTheBar(Check c) { }
+#endif
     }
 }

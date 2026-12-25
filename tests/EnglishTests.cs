@@ -11,7 +11,9 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows;
+#if !MAC
 using System.Windows.Controls;
+#endif
 using System.Windows.Media;
 using Rect = System.Windows.Rect;
 
@@ -179,6 +181,7 @@ namespace Suzul
         }
 
         // ---- the first hour ------------------------------------------------------------------------------------------
+#if !MAC
         /// <summary>A home without a file, everything as it comes: no word of another language in what is shown, said, listened for or told to the brain. Then the language is changed while it runs, and back.</summary>
         static void FirstHour(Check c)
         {
@@ -202,7 +205,11 @@ namespace Suzul
                 catch (Exception e) { bad = e; } finally { System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); }
             }); thread.SetApartmentState(ApartmentState.STA); thread.Start(); thread.Join(); c.That(bad == null, "drawing: " + bad); c.That(seen > 600, "texts looked at: " + seen); Settings.Current.Language = "en";
         }
+#else
+        static void FirstHour(Check c) { }
+#endif
 
+#if !MAC
         /// <summary>The texts of the settings, the bar in all its states, and the cards.</summary>
         static IEnumerable<string> Seen()
         {
@@ -220,5 +227,6 @@ namespace Suzul
             var f = o as FrameworkElement; if (f != null) { string tip = f.ToolTip as string; if (!string.IsNullOrEmpty(tip)) to.Add(tip); string name = System.Windows.Automation.AutomationProperties.GetName(f); if (!string.IsNullOrEmpty(name)) to.Add(name); }
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) Texts(VisualTreeHelper.GetChild(o, i), to);
         }
+#endif
     }
 }

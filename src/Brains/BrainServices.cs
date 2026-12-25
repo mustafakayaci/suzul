@@ -85,7 +85,11 @@ namespace Suzul
         /// <summary>The Codex that is in use; null when there is none.</summary>
         public Func<CodexModel> Codex = delegate { return SettingsWindow.Direct == null ? null : SettingsWindow.Direct.Model as CodexModel; };
         /// <summary>The user shows where codex.exe is; null: they did not.</summary>
+#if MAC
+        public Func<string> PickCodex = delegate { return null; };
+#else
         public Func<string> PickCodex = delegate { var d = new Microsoft.Win32.OpenFileDialog { Filter = "Codex|codex*.exe", CheckFileExists = true, Title = Settings.L("codex.exe dosyasını göster", "Show where codex.exe is") }; return d.ShowDialog() == true ? d.FileName : null; };
+#endif
         /// <summary>Only on a press of the user.</summary>
         public Action<string> OpenLink = delegate(string link) { using (Process.Start(new ProcessStartInfo(link) { UseShellExecute = true })) { } };
     }

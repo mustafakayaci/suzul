@@ -365,7 +365,11 @@ namespace Suzul
                 try
                 {
                     var j = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(File.ReadAllText(file)); c.That(Equals(j["port"], b.Port) && (string)j["token"] == b.Token && b.Token.Length == 64, "bridge.json");
+#if !MAC
                     var rules = File.GetAccessControl(file).GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<FileSystemAccessRule>().ToList(); c.That(rules.Count == 1 && rules[0].IdentityReference.Equals(WindowsIdentity.GetCurrent().User), "only the current user may read the key");
+#else
+                    if (!OperatingSystem.IsWindows()) c.Equal(UnixFileMode.UserRead | UnixFileMode.UserWrite, File.GetUnixFileMode(file), "bridge.json belongs to the user alone");
+#endif
                     c.That(Ask(b, "/status").StartsWith("200 {"), "status"); c.That(Ask(b, "/status", method: "GET").StartsWith("200"), "status with GET"); c.That(Ask(b, "/wait", method: "GET").StartsWith("405"), "acting needs POST");
                     c.Equal("403 forbidden", Ask(b, "/status", token: ""), "no key"); c.Equal("403 forbidden", Ask(b, "/status", token: b.Token.Substring(1) + "0"), "wrong key"); c.Equal("403 forbidden", Ask(b, "/status", token: b.Token + b.Token), "key twice");
                     c.Equal("403 forbidden", Ask(b, "/status", extra: "Origin: http://127.0.0.1\r\n"), "page of a browser"); c.Equal("403 forbidden", Ask(b, "/status", extra: "Sec-Fetch-Site: none\r\n"), "address bar of a browser"); c.That(!Ask(b, "/status", host: "evil.example:" + b.Port).StartsWith("200"), "foreign host name");

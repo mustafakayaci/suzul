@@ -349,7 +349,7 @@ namespace Suzul
 
         void Add(Job j)
         {
-            j.Began = Clock(); lock (gate) { if (closed) return; jobs.Add(j); started = j; startedAt = j.Began; if (thread == null && !ByHand) { thread = new Thread(Watch) { IsBackground = true, Name = "Suzul watch", Priority = ThreadPriority.BelowNormal }; thread.SetApartmentState(ApartmentState.MTA); thread.Start(); } else Monitor.PulseAll(gate); }
+            j.Began = Clock(); lock (gate) { if (closed) return; jobs.Add(j); started = j; startedAt = j.Began; if (thread == null && !ByHand) { thread = new Thread(Watch) { IsBackground = true, Name = "Suzul watch", Priority = ThreadPriority.BelowNormal }; thread.TrySetApartmentState(ApartmentState.MTA); thread.Start(); } else Monitor.PulseAll(gate); }
         }
         void Watch()
         {

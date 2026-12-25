@@ -215,12 +215,16 @@ namespace Suzul
             return text.Length - i;
         }
         /// <summary>How long the last Chinese word is. Windows knows that when it has Chinese; otherwise one letter goes, which is never too much.</summary>
+#if MAC
+        static int LastWord(string t) { return Math.Max(1, Mac.LastWord(t)); }
+#else
         static int LastWord(string t)
         {
             try { var s = new Windows.Data.Text.WordsSegmenter("zh-CN"); if (s.ResolvedLanguage.StartsWith("zh", StringComparison.OrdinalIgnoreCase)) { var all = s.GetTokens(t); string last = all.Count == 0 ? "" : all[all.Count - 1].Text; if (last.Length > 0 && t.EndsWith(last, StringComparison.Ordinal)) return last.Length; } }
             catch (System.Runtime.InteropServices.COMException e) { ErrorLog.Write("words", e); }
             return 1;
         }
+#endif
     }
 
     /// <summary>Types into the one window where dictation began. All answers are sentences for the user; null: it went well.</summary>

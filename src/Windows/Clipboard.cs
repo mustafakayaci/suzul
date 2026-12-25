@@ -304,6 +304,8 @@ namespace Suzul
                 this.owner = owner; CreateHandle(new System.Windows.Forms.CreateParams { Caption = "Suzul copies", Parent = new IntPtr(-3) }); window = Handle; soon.Tick += delegate { Look(); };       // HWND_MESSAGE
                 if (!AddClipboardFormatListener(Handle)) throw new Win32Exception(Marshal.GetLastWin32Error());
             }
+            /// <summary>Until Quit.</summary>
+            public void Run() { System.Windows.Forms.Application.Run(); }
             protected override void WndProc(ref System.Windows.Forms.Message m)
             {
                 // Office fills the clipboard in several steps; the text is asked for once, when it is quiet.

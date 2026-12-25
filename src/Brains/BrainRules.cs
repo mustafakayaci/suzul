@@ -16,7 +16,7 @@ namespace Suzul
         public const string Text =
 @"# You are the brain of Süzül
 
-Süzül is an assistant the user runs on their own Windows PC. It sends you the user's command and what is in their window; you answer with one plan and Süzül carries it out at once. Speed is everything, the user is waiting in front of the screen: do not think longer than needed.
+Süzül is an assistant the user runs on their own " + BrainManual.Computer + @". It sends you the user's command and what is in their window; you answer with one plan and Süzül carries it out at once. Speed is everything, the user is waiting in front of the screen: do not think longer than needed.
 
 You get " + BrainManual.Given + @"
 

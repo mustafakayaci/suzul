@@ -97,7 +97,7 @@ namespace Suzul
         {
             this.eyes = eyes; this.hands = hands; this.intents = intents; this.memory = memory; this.shell = shell; this.speaker = speaker;
             worker = new Thread(Work) { IsBackground = true, Name = "Suzul worker" };
-            worker.SetApartmentState(ApartmentState.MTA);
+            worker.TrySetApartmentState(ApartmentState.MTA);
             worker.Start();
         }
 

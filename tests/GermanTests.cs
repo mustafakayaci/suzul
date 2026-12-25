@@ -9,7 +9,9 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows;
+#if !MAC
 using System.Windows.Controls;
+#endif
 using System.Windows.Media;
 using Rect = System.Windows.Rect;
 
@@ -135,6 +137,7 @@ namespace Suzul
         }
 
         // German words are long. The windows are drawn off the screen, and no text in them may be cut off.
+#if !MAC
         static void Looks(Check c)
         {
             Exception bad = null; string home = Path.Combine(Settings.Home, "looks"); Directory.CreateDirectory(home);
@@ -154,6 +157,10 @@ namespace Suzul
                 catch (Exception e) { bad = e; } finally { System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); }
             }); t.SetApartmentState(ApartmentState.STA); t.Start(); t.Join(); c.That(bad == null, "drawing: " + bad);
         }
+#else
+        static void Looks(Check c) { }
+#endif
+#if !MAC
         static void Lay(FrameworkElement r, double w, double h) { r.Measure(new Size(w, h)); r.Arrange(new Rect(0, 0, w, h)); r.UpdateLayout(); }
         internal static int Whole(Check c, DependencyObject o, string where)
         {
@@ -169,6 +176,7 @@ namespace Suzul
             }
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(o); i++) n += Whole(c, VisualTreeHelper.GetChild(o, i), where); return n;
         }
+#endif
 
         /// <summary>Whole conversations: what Süzül says is German too, from the first to the last word.</summary
         static void Talk(Check c)

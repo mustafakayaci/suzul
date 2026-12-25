@@ -112,12 +112,16 @@ namespace Suzul
 
         // ---------------------------------------------------------------- what stays with the user
 
+#if !MAC
         static void Private(Check c)
         {
             var s = new ScreenSight(new FakeEyes(), delegate { return false; }, delegate { return new List<AppEntry>(); }); int asked = 0; bool? says = null; s.Announced = delegate { asked++; return says; }; IntPtr h = new IntPtr(5);
             c.That(!s.IsPrivate(h, "winword", "Belge") && asked == 0, "private: only browsers are asked"); c.That(s.IsPrivate(h, "msedge", "Banka - [InPrivate] - Microsoft Edge") && asked == 0, "private: the title is enough");
             c.That(!s.IsPrivate(h, "chrome", "Banka - Google Chrome") && !s.IsPrivate(h, "chrome", "Banka - Google Chrome") && asked == 1, "private: asked once in a while"); says = true; c.That(s.IsPrivate(new IntPtr(6), "chrome", "Banka - Google Chrome"), "private: Chrome tells it only when it is asked"); says = false; c.That(s.IsPrivate(new IntPtr(6), "chrome", "Başka sayfa - Google Chrome") && asked == 2, "private: and stays so");
         }
+#else
+        static void Private(Check c) { }
+#endif
 
         /// <summary>The bridge tells the last status, and Claude could ask for it. Without the card a reply stands in the bar as a whole.</summary>
         static void Status(Check c)

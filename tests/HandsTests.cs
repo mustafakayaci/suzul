@@ -241,8 +241,10 @@ namespace Suzul
         {
             string[,] t = { { "ctrl+s", "11+53" }, { "Ctrl + Shift + T", "11+10+54" }, { "shift+ctrl+t", "11+10+54" }, { "down x3", "28x3" }, { "f12", "7B" }, { "ctrl++", "11'+" }, { "+", "'+" }, { "ctrl+i", "11+49" }, { "volumeup x5", "AFx5m" }, { "esc", "1B" }, { "7", "37" }, { "x", "58" }, { "ctrl+x", "11+58" } };
             for (int i = 0; i < t.GetLength(0); i++) c.Equal(t[i, 1], K(t[i, 0]), "key " + t[i, 0]);
+#if !MAC
             c.Equal(40, System.Runtime.InteropServices.Marshal.SizeOf(typeof(Native.INPUT)), "INPUT has the x64 size");
             c.Equal(Native.InputMark, Native.Key(0x41, false).u.ki.dwExtraInfo, "keys carry the mark"); c.Equal(Native.InputMark, Native.Mouse(2, 0).u.mi.dwExtraInfo, "clicks carry the mark"); c.That((Native.Key(0x28, false).u.ki.dwFlags & 1) == 1, "arrows are extended keys");
+#endif
         }
 
         static OcrLine Line(string text, double y)
@@ -265,6 +267,7 @@ namespace Suzul
             c.Equal(9, Eyes.NameLevel(Eyes.NamesOf("chrome", "Google Chrome", "", "Spotify - Google Chrome"), "spotify"), "a page is not the program"); c.Equal(0, Eyes.NameLevel(Eyes.NamesOf("notepad", "Notepad.exe", "", "Adsız - Not Defteri"), "not defteri"), "not defteri"); c.Equal(0, Eyes.NameLevel(Eyes.NamesOf("explorer", "", "CabinetWClass", "Belgeler"), "dosya gezgini"), "dosya gezgini"); c.Equal(0, Eyes.NameLevel(Eyes.NamesOf("applicationframehost", "", "", "Hesap Makinesi"), "calculator"), "names in the other language");
         }
 
+#if !MAC
         static void Geometry(Check c)
         {
             Point p; var i = new CaptureInfo { X = -1920, Y = 100, Width = 2000, Height = 1000, ImageWidth = 1000, ImageHeight = 500 };
@@ -272,6 +275,9 @@ namespace Suzul
             c.Equal(new Size(1200, 675), Pictures.Fit(1920, 1080, 1200), "scaled"); c.Equal(new Size(300, 200), Pictures.Fit(300, 200, 1200), "never enlarged"); c.Equal(new Size(1, 1200), Pictures.Fit(1, 9000, 1200), "never empty");
             using (var b = new Bitmap(60, 40)) { c.That(Pictures.IsBlack(b), "black"); using (Graphics g = Graphics.FromImage(b)) g.Clear(Color.White); c.That(!Pictures.IsBlack(b), "not black"); byte[] j = Pictures.Jpeg(b, 75); c.That(j.Length > 100 && j[0] == 0xFF && j[1] == 0xD8, "JPEG"); }
         }
+#else
+        static void Geometry(Check c) { }
+#endif
 
         static void Apps(Check c)
         {
@@ -433,6 +439,7 @@ namespace Suzul
             s = new Scene(); s.Add("Giriş", "button", 200, 100); s.Desk.Over = "Tümünü kabul et"; Settings.Current.GlideMs = 1200; r = s.Run("click: Giriş"); Settings.Current.GlideMs = 0; c.That(!r.Ok && s.Desk.Log.Count == 0 && r.Error.Contains("covered by 'Tümünü kabul et'"), "a banner over the button does not get the click: " + r.Error);
         }
 
+#if !MAC
         static void Hand(Check c)
         {
             // The user's hand moves during the last look at the button.
@@ -441,6 +448,9 @@ namespace Suzul
             s = new Scene(); s.Add("A", "item", 20, 300); s.Add("B", "item", 400, 300); n = 0; s.Desk.Where = delegate(UiElement x) { if (x.Name == "A" && ++n == 2) s.Desk.Mouse = new Point(900, 700); return x.Bounds; }; r = s.Run("drag: A > B"); c.That(r.Ok && s.Did == "down 60,310; up 440,310", "a drag starts on its thing: " + s.Did);
             c.Equal(0, Native.Absolute(0, 1920) * 1920 / 65536, "absolute position: first pixel"); bool all = true; foreach (int w in new[] { 1366, 1920, 2560, 3840, 5760, 7680 }) for (int x = 0; x < w; x++) all &= (long)Native.Absolute(x, w) * w / 65536 == x; c.That(all, "absolute position: every pixel is hit");
         }
+#else
+        static void Hand(Check c) { }
+#endif
 
         static void Unseen(Check c)
         {
@@ -604,6 +614,7 @@ namespace Suzul
             s = new Scene { Answer = false }; s.Eyes.Picture = Full(); s.Add("Gönder", "button", 600, 600); d = s.Desk; bool moved = false; d.Place_ = delegate { return moved ? new Rect(50, 0, 1000, 800) : new Rect(0, 0, 1000, 800); }; d.OnHold = delegate(bool down) { if (!down) { moved = true; s.Eyes.Items.Clear(); s.Add("Gönder", "button", 300, 300); } }; r = s.Run("drag: @100,100 > @200,100\ndrag: @310,305 > @350,315"); c.That(!r.Ok && s.Questions.Count == 1, "so is a window that moved: " + s.Did);
         }
 
+#if !MAC
         static void Players_(Check c)
         {
             const PlayerState on = PlayerState.Playing, off = PlayerState.Paused, idle = PlayerState.Idle, unclear = PlayerState.Unclear;
@@ -620,6 +631,9 @@ namespace Suzul
             var s = new Scene(); int asked = 0; s.Desk.Haste = 1; s.Desk.Menu.Add(new AppEntry { Name = "Spotify", Id = "sp" }); s.Desk.OnApp = delegate { s.Desk.Programs[Other] = "spotify"; s.Desk.Titles[Other] = "Spotify"; s.Desk.Front = Other; }; s.Desk.Player_ = delegate { return ++asked < 3 ? PlayerResult.Nothing : PlayerResult.Done; }; PlanResult r = s.Run("open: Spotify\nkey: play"); c.That(r.Ok && r.Verified && asked == 3, "a program that just opened gets time to show its player: " + asked + r.Error);
             s = new Scene(); s.Desk.Haste = 1; s.Desk.Playing = PlayerResult.Nothing; var sw = System.Diagnostics.Stopwatch.StartNew(); r = s.Run("key: play"); c.That(!r.Ok && sw.ElapsedMilliseconds < 300 && s.Did == "play", "without one it is said at once");
         }
+#else
+        static void Players_(Check c) { }
+#endif
 
         static void Zooming(Check c)
         {
@@ -635,6 +649,7 @@ namespace Suzul
             s = new Scene(); s.Desk.OnDesktop = delegate { s.Desk.Min.Add(Main); }; r = s.Run("window: desktop"); c.That(r.Ok && r.Verified && s.Did == "desktop", "the desktop: " + r.Error); s = new Scene(); r = s.Run("window: desktop"); c.That(r.Ok && !r.Verified, "a window that stays is not hidden from the user"); s = new Scene(); s.Eyes.Target = s.Desk.Front = IntPtr.Zero; r = s.Run("window: desktop"); c.That(r.Ok, "needs no window");
         }
 
+#if !MAC
         static void Sounds(Check c)
         {
             c.That(PlanParser.ParseKey("Volume 50%").Level == 50 && PlanParser.ParseKey("volume %7").Level == 7 && PlanParser.ParseKey("volumemute").State == "mute" && PlanParser.ParseKey("volumeup").State == null, "states and levels");
@@ -653,7 +668,11 @@ namespace Suzul
             c.Equal("Nothing ", choose(false, -1, new PlayerState[0]), "no player"); c.Equal("Nothing ", choose(true, -1, new PlayerState[0]), "nor to play"); c.Equal("Nothing ", choose(false, 0, new[] { off, idle }), "nothing plays"); c.Equal("Done 1", choose(false, 0, new[] { off, on }), "the one that plays, not the current one"); c.Equal("Done 0,2", choose(false, 0, new[] { on, off, on }), "all that play"); c.Equal("Unknown ", choose(false, 0, new[] { unclear }), "not known");
             c.Equal("Done ", choose(true, 0, new[] { on, off }), "it plays already"); c.Equal("Done 1", choose(true, 1, new[] { idle, off }), "the current one"); c.Equal("Done 1", choose(true, -1, new[] { idle, off }), "without a current one the paused one"); c.Equal("Unknown ", choose(true, 0, new[] { unclear }), "not known either");
         }
+#else
+        static void Sounds(Check c) { }
+#endif
 
+#if !MAC
         static void Switches(Check c)
         {
             c.Equal("[on] Bluetooth | [off] Wi-Fi | [off] a | [edit] a | b", Eyes.Names(new[] { new UiElement { Name = "Bluetooth", Kind = "button", On = true }, new UiElement { Name = "Wi-Fi", Kind = "check", On = false }, new UiElement { Name = "a", Kind = "check", On = false }, new UiElement { Name = "a", Kind = "edit" }, new UiElement { Name = "b", Kind = "check" } }), "the state stands before the name");
@@ -672,6 +691,9 @@ namespace Suzul
             s = make(false); s.Eyes.Items[1].Name = "Herkesle paylaş"; s.Eyes.Items[1].Norm = TextTools.Norm("Herkesle paylaş"); s.Answer = false; r = s.Run("on: Herkesle paylaş"); c.That(!r.Ok && s.Questions.Count == 1 && s.Desk.Log.Count == 0, "a risky switch asks like a click");
             Settings.Current.Mouse = "quiet"; s = make(false); r = s.Run("on: Wi-Fi"); c.That(r.Ok && r.Verified && s.Did == "press Wi-Fi", "without the mouse: " + s.Did); Settings.Current.Mouse = "real";
         }
+#else
+        static void Switches(Check c) { }
+#endif
 
         [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] static extern IntPtr CreateWindowEx(int ex, string c, string t, int style, int x, int y, int w, int h, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr l);
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool DestroyWindow(IntPtr h);
@@ -685,6 +707,7 @@ namespace Suzul
         [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, CharSet = System.Runtime.InteropServices.CharSet.Unicode)] struct WNDCLASS { public uint style; public WndProc proc; public int a, b; public IntPtr instance, icon, cursor, brush; public string menu, name; }
         static readonly WndProc Plain = delegate(IntPtr h, uint m, IntPtr w, IntPtr l) { return DefWindowProc(h, m, w, l); };
 
+#if !MAC
         /// <summary>Real controls. They are never shown; the windows that must count as visible stand on a desktop of their own that nobody sees.</summary>
         static void Controls(Check c)
         {
@@ -712,5 +735,8 @@ namespace Suzul
             });
             t.SetApartmentState(ApartmentState.MTA); t.IsBackground = true; t.Start(); t.Join(10000); c.That(problem == null, "a PIN dialog of the program is private: " + problem);
         }
+#else
+        static void Controls(Check c) { }
+#endif
     }
 }

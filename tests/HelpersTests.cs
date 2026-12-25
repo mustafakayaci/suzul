@@ -203,8 +203,10 @@ namespace Suzul
                 f.Index = delegate { return new List<FoundFile> { new FoundFile { Path = @"C:\Users\x\AppData\Local\fatura gizli.pdf", Time = now }, new FoundFile { Path = @"D:\Arşiv\Nadir Belge.pdf", Time = now } }; }; c.Equal("Nadir Belge.pdf", path("nadir belge adlı dosyayı aç"), "files: from the index, without system folders"); f.Index = delegate { Thread.Sleep(3000); return new List<FoundFile>(); }; var clock = Stopwatch.StartNew(); c.Equal("Bütçe.xlsx", path("bütçe excelini aç"), "files: a slow index"); c.That(clock.ElapsedMilliseconds < 1500, "files: is not waited for: " + clock.ElapsedMilliseconds); f.Index = delegate { throw new InvalidOperationException("off"); }; c.Equal("Bütçe.xlsx", path("bütçe excelini aç"), "files: no index");
             }
             c.Equal(null, FileFinder.PathOf("found:999999"), "files: a made-up ticket"); c.Equal(null, FileFinder.PathOf("found:C:\\x.pdf"), "files: a path is no ticket"); foreach (var s in "a.exe|a.bat|a.lnk|a.js|a.docm|a.url|a.PS1|a".Split('|')) c.That(FileFinder.Runs(s), "files: may run: " + s); foreach (var s in "a.pdf|a.docx|a.xlsx|a.png|a.txt|a.zip|a.mp4".Split('|')) c.That(!FileFinder.Runs(s), "files: only shows: " + s);
+#if !MAC
             c.Equal(@"C:\Users\x\a b.pdf", FileFinder.PathOfUrl("file:C:/Users/x/a b.pdf"), "files: address in the index"); c.Equal(null, FileFinder.PathOfUrl("mapi://x"), "files: a mail is no file");
             string sql = FileFinder.Sql(new FileWish { Name = "bütçe' OR 1=1", Types = new[] { "pdf" } }); c.That(sql.Contains("'%b_t_e_%'") && sql.IndexOf("1=1", StringComparison.Ordinal) < 0, "files: nothing gets out of the question to Windows: " + sql);
+#endif
         }
 
         // ---- windows ---------------------------------------------------------------------------------------------------
@@ -286,6 +288,7 @@ namespace Suzul
 
         static void Timed(Check c, string name, Action<Check> part) { var s = Stopwatch.StartNew(); part(c); if (Environment.GetEnvironmentVariable("SUZUL_COST") == "1") Console.WriteLine(name + " " + s.ElapsedMilliseconds + " ms"); }
 
+#if !MAC
         /// <summary>A real window with real borders, far outside every screen, that never gets the focus.</summary>
         static void RealWindow(Check c)
         {
@@ -297,7 +300,12 @@ namespace Suzul
                 var state = placer.Save(w.Handle); placer.Put(w.Handle, new Rect(-19000, -19000, 500, 400), true); Pump(60); placer.Restore(state); Pump(60); c.That(Layout.Near(placer.Outer(w.Handle), outer), "real window: put back: " + placer.Outer(w.Handle)); c.That(placer.Screens().Count >= 1, "real window: screens are known"); placer.SetOnTop(w.Handle, true); for (int i = 0; i < 40 && !placer.OnTop(w.Handle); i++) Pump(50); if (!placer.OnTop(w.Handle) && Native.ProcessId(Native.GetForegroundWindow()) != (uint)Process.GetCurrentProcess().Id) Console.WriteLine("  on top: not checked with a real window, Windows allows it only to the program in front"); else c.That(placer.OnTop(w.Handle), "real window: on top, style " + Native.ExStyle(w.Handle).ToString("x")); placer.SetOnTop(w.Handle, false); for (int i = 0; i < 40 && placer.OnTop(w.Handle); i++) Pump(50); c.That(!placer.OnTop(w.Handle), "real window: and not");
             }
         }
+#else
+        static void RealWindow(Check c) { }
+#endif
+#if !MAC
         static void Pump(int ms) { var f = new System.Windows.Threading.DispatcherFrame(); var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(ms) }; t.Tick += delegate { t.Stop(); f.Continue = false; }; t.Start(); System.Windows.Threading.Dispatcher.PushFrame(f); }
+#endif
 
         // ---- the rest --------------------------------------------------------------------------------------------------
         static void English(Check c)

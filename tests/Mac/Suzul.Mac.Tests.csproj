@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The tests that need no Windows, against the Mac version. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><AssemblyName>suzul-tests</AssemblyName><RootNamespace>Suzul</RootNamespace><LangVersion>latest</LangVersion><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultItems>false</EnableDefaultItems><AllowUnsafeBlocks>true</AllowUnsafeBlocks><DefineConstants>$(DefineConstants);MAC</DefineConstants><NoWarn>CS1591;SYSLIB0014;CA1416;CS0162;CS0649;CS0414;CS0169;SYSLIB0050;SYSLIB0051</NoWarn><SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Root>..\..\</Root>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" /><PackageReference Include="Avalonia.Desktop" Version="12.2.2" /><PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(Root)src\Contracts.cs;$(Root)src\Core\*.cs;$(Root)src\Brains\*.cs;$(Root)src\Voice\*.cs;$(Root)src\Mac\**\*.cs" Exclude="$(Root)src\Mac\UI\Program.cs" />
+    <Compile Include="$(Root)src\UI\AnswerLogic.cs;$(Root)src\UI\AnswerPlacer.cs;$(Root)src\UI\BarLogic.cs;$(Root)src\UI\Character.cs;$(Root)src\UI\CharacterGlider.cs;$(Root)src\UI\CharacterMinimal.cs;$(Root)src\UI\CharacterPlayful.cs;$(Root)src\UI\GlideLine.cs;$(Root)src\UI\NumberBadges.cs;$(Root)src\UI\OverlayScene.cs;$(Root)src\UI\ScreenMap.cs;$(Root)src\UI\Season.cs;$(Root)src\UI\SettingsLists.cs;$(Root)src\UI\Theme.cs;$(Root)src\UI\UiMonitor.cs" />
+    <Compile Include="$(Root)tests\*.cs" Exclude="$(Root)tests\Setup*.cs;$(Root)tests\UiTests.cs;$(Root)tests\HooksTests.cs;$(Root)tests\RecorderTests.cs;$(Root)tests\AnswerTests.cs;$(Root)tests\CharacterTests.cs;$(Root)tests\SeasonTests.cs;$(Root)tests\PlacerTests.cs;$(Root)tests\TextTests.cs;$(Root)tests\SpeechTests.cs;$(Root)tests\Codex*.cs;$(Root)tests\VoiceTests.cs" />
+    <Compile Include="*.cs" />
+    <EmbeddedResource Include="$(Root)lang\*.txt" LogicalName="lang.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- A stand-in for the native part, to try the rest where there is no Mac: -p:Pretend=file.cs -->
+  <ItemGroup Condition="'$(Pretend)' != ''"><Compile Remove="$(Root)src\Mac\Mac.cs" /><Compile Include="$(Pretend)" /></ItemGroup>
+</Project>

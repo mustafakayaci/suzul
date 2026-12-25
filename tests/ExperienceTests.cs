@@ -107,6 +107,7 @@ namespace Suzul
         sealed class NoHands : IHands { public List<AppEntry> Apps { get { return new List<AppEntry>(); } } public PlanResult Run(string plan, PlanContext context) { return new PlanResult { Ok = true }; } }
         sealed class NoEyes : IEyes { public IntPtr Target { get; set; } public CaptureInfo LastCapture { get { return null; } } public List<UiElement> List(bool includeText) { return new List<UiElement>(); } public UiElement Find(string name, bool editOnly, int timeoutMs, Func<bool> cancelled) { return null; } public string Describe() { return ""; } public byte[] Capture(int maxEdge) { return null; } public List<IntPtr> Windows(string programName) { return new List<IntPtr>(); } public List<string> OpenWindowNames() { return new List<string>(); } public bool IsUsable(IntPtr window) { return false; } }
 
+#if !MAC
         /// <summary>What comes by itself stays long enough for somebody who was looking elsewhere.</summary>
         static void Notices(Check c)
         {
@@ -124,7 +125,12 @@ namespace Suzul
             }
             finally { UiNative.PretendMonitors = null; }
         }
+#else
+        static void Notices(Check c) { }
+#endif
+#if !MAC
         static void Pump(Func<bool> done) { var w = System.Diagnostics.Stopwatch.StartNew(); while (!done() && w.ElapsedMilliseconds < 8000) { var f = new DispatcherFrame(); Dispatcher.CurrentDispatcher.BeginInvoke(DispatcherPriority.Background, new Action(delegate { f.Continue = false; })); Dispatcher.PushFrame(f); Thread.Sleep(1); } }
+#endif
 
         static void Look(Check c)
         {

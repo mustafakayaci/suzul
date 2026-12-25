@@ -95,6 +95,7 @@ namespace Suzul
             c.Equal("yeni", Secrets.Get("held-key"), "a key is kept although another program held the file for a moment"); c.Equal(2, new BrainCount().Of("openai"), "and so is the count"); Secrets.Delete("held-key"); File.Delete(f);
         }
 
+#if !MAC
         /// <summary>Whoever signed out can come back with another account; the button alone would insist on the old one.</summary>
         static void OtherAccount(Check c)
         {
@@ -113,6 +114,9 @@ namespace Suzul
                 finally { SettingsWindow.Desk = real; SettingsWindow.Direct = before; System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); }
             }); t.SetApartmentState(ApartmentState.STA); t.Start(); t.Join(); c.That(bad == null, "another account: " + bad);
         }
+#else
+        static void OtherAccount(Check c) { }
+#endif
 
         /// <summary>A service that never comes to an end, or that means harm, must not keep the brain busy with reading.</summary>
         static void LongNonsense(Check c)

@@ -120,7 +120,7 @@ namespace Suzul
         /// <summary>What to ask a window for.</summary>
         internal enum Wanted { Controls, Toggles, Texts, Passwords, Photos }
         /// <summary>A control as its program describes it. Kind: "" when it is none of the known ones.</summary>
-        internal sealed class Raw { public string Name = "", Kind = ""; public Rect Bounds; public bool IsPassword, ReadOnly, Page, Focused; public bool? On; public AutomationElement Source; }
+        internal sealed class Raw { public string Name = "", Kind = ""; public Rect Bounds; public bool IsPassword, ReadOnly, Page, Focused, Free; public bool? On; public AutomationElement Source; }       // Free: it belongs to the window but lies outside of it, like the menu bar of a Mac
 
         List<Seen> Look(List<IntPtr> roots, Wanted which, bool states, List<Rect> nameless, Func<bool> cancelled, List<UiElement> unnamed = null)
         {
@@ -132,7 +132,7 @@ namespace Suzul
                 {
                     if (e.Kind.Length == 0 || e.Page) continue;             // a web page is not a text box
                     Rect r = e.Bounds; if (r.IsEmpty || r.Width < 2 || r.Height < 2) continue;
-                    r.Intersect(window); if (r.IsEmpty || r.Width < 1 || r.Height < 1) continue;        // scrolled out of its window
+                    if (!e.Free) r.Intersect(window); if (r.IsEmpty || r.Width < 1 || r.Height < 1) continue;        // scrolled out of its window
                     string name = e.Name.Length == 0 && e.Kind == "edit" ? NoName : e.Name; if (name.Length == 0) { nameless.Add(r); if (unnamed != null) unnamed.Add(new UiElement { Kind = e.Kind, Bounds = r, IsPassword = e.IsPassword, Source = e.Source }); continue; }
                     list.Add(new Seen { ReadOnly = e.ReadOnly, Focused = e.Focused, E = new UiElement { Name = name, Norm = TextTools.Norm(name), Kind = e.Kind, Bounds = r, IsPassword = e.IsPassword, On = e.On, Source = e.Source } });
                 }

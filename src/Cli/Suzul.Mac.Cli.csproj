@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- suzul-cli for the Mac. Claude starts it anew for every step, so it is compiled to a small program of its own that starts in a few milliseconds. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><AssemblyName>suzul-cli</AssemblyName><RootNamespace>Suzul.Cli</RootNamespace><LangVersion>latest</LangVersion><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultItems>false</EnableDefaultItems><AllowUnsafeBlocks>true</AllowUnsafeBlocks><GenerateAssemblyInfo>false</GenerateAssemblyInfo><DefineConstants>$(DefineConstants);MAC</DefineConstants><NoWarn>CA1416;CS8981;IL2026;IL2070;IL2072;IL2075;IL3050</NoWarn>
+    <PublishAot>true</PublishAot><InvariantGlobalization>true</InvariantGlobalization><OptimizationPreference>Size</OptimizationPreference><StackTraceSupport>false</StackTraceSupport>
+    <Root>..\..\</Root>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="*.cs;$(Root)src\Brains\BrainManual.cs;$(Root)src\Mac\Compat\Json.cs" /></ItemGroup>
+</Project>

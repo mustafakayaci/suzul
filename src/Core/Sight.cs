@@ -51,7 +51,7 @@ namespace Suzul
                 if (Interlocked.CompareExchange(ref state, 1, 0) == 2) Interlocked.Decrement(ref stuck);
                 done.Set();
             });
-            t.IsBackground = true; t.Name = "Suzul call"; t.SetApartmentState(ApartmentState.MTA); t.Start();
+            t.IsBackground = true; t.Name = "Suzul call"; t.TrySetApartmentState(ApartmentState.MTA); t.Start();
             var sw = Stopwatch.StartNew();
             while (!done.Wait(20))
             {

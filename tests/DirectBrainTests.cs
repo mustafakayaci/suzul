@@ -320,6 +320,7 @@ namespace Suzul
 
         static readonly List<ModelChoice> Few = new List<ModelChoice> { new ModelChoice { Id = "gpt-6.1-terra", Title = "GPT-6.1 Terra" }, new ModelChoice { Id = "gpt-6.2-sol", Title = "GPT-6.2 Sol" }, new ModelChoice { Id = "gpt-6-text", Title = "GPT-6 Text", SeesPictures = false } };
 
+#if !MAC
         /// <summary>Every state of the page. Also used to draw pictures of them.</summary>
         internal static void States(Action<string, SettingsWindow> each)
         {
@@ -356,9 +357,11 @@ namespace Suzul
             }
             finally { SettingsWindow.Desk = real; SettingsWindow.Direct = before; if (File.Exists(count)) File.Delete(count); }
         }
+#endif
         /// <summary>This part built on its own has no resources and reads the files of the interface from the repository.</summary>
         internal static void FindUi() { if (UiFiles.Folder == null && System.Reflection.Assembly.GetExecutingAssembly().GetManifestResourceStream("Settings.xaml") == null && Repo() != null) UiFiles.Folder = Path.Combine(Repo(), "src", "UI"); }
         static string L2(string tr, string en) { return Settings.L(tr, en); }
+#if !MAC
         static string NameOf(System.Windows.Controls.Control c) { string n = System.Windows.Automation.AutomationProperties.GetName(c); var b = c as System.Windows.Controls.ContentControl; return n.Length > 0 ? n : b == null ? "" : b.Content as string ?? ""; }
         static void Press(SettingsWindow w, string name)
         {
@@ -366,11 +369,17 @@ namespace Suzul
             b.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
         }
         static bool Pump(Func<bool> done, int ms = 4000) { var s = Stopwatch.StartNew(); while (!done()) { if (s.ElapsedMilliseconds > ms) return false; System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(System.Windows.Threading.DispatcherPriority.Background, new Action(delegate { })); Thread.Sleep(1); } return true; }
+#endif
 
+#if !MAC
         static void Pages(Check c)
         {
             Exception bad = null; var t = new Thread(delegate() { try { PageParts(c); } catch (Exception x) { bad = x; } finally { System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); } }); t.SetApartmentState(ApartmentState.STA); t.Start(); t.Join(); c.That(bad == null, "the page: " + bad);
         }
+#else
+        static void Pages(Check c) { }
+#endif
+#if !MAC
         static void PageParts(Check c)
         {
             FindUi(); Theme.Force(ThemeKind.Light, false); int drawn = 0;
@@ -399,6 +408,9 @@ namespace Suzul
                 }
                 finally { SettingsWindow.Desk = real; SettingsWindow.Direct = before; ScreenReader.Heard = null; BrainChoice.Service = "claude"; BrainChoice.Address = ""; }
         }
+#else
+        static void PageParts(Check c) { }
+#endif
 
         // ---------------------------------------------------------------- the real classes against a pretend server on this PC
 

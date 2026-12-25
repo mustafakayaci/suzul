@@ -76,11 +76,11 @@ namespace Suzul
                 if (thread != null || closed) return; Listener l = null;
                 thread = new Thread(delegate()
                 {
-                    try { if (ClipboardWork.BeforeWork != null) ClipboardWork.BeforeWork(); l = new Listener(this); lock (gate) listener = l; ready.Set(); System.Windows.Forms.Application.Run(); }
+                    try { if (ClipboardWork.BeforeWork != null) ClipboardWork.BeforeWork(); l = new Listener(this); lock (gate) listener = l; ready.Set(); l.Run(); }
                     catch (Exception e) { ErrorLog.Write("copies", e); lock (gate) thread = null; }                     // the rest of Süzül works without it
                     finally { ready.Set(); if (l != null) l.Dispose(); }
                 }) { IsBackground = true, Name = "Suzul copies" };
-                thread.SetApartmentState(ApartmentState.STA); thread.Start();
+                thread.TrySetApartmentState(ApartmentState.STA); thread.Start();
             }
             ready.WaitOne(3000);
         }

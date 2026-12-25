@@ -1,0 +1,26 @@
+name: Mac
+on:
+  push: { branches: [mac] }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    env: { DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_NOLOGO: '1', AVALONIA_TELEMETRY_OPTOUT: '1' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with: { dotnet-version: 10.0.x }
+      - name: Build the native part
+        run: scripts/mac-native.sh
+      - name: Build and test
+        env: { SUZUL_PICTURES: "${{ github.workspace }}/build/pictures" }
+        run: scripts/mac-test.sh live
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mac
+          path: |
+            build/pictures
+            build/mac-logs

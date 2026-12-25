@@ -74,6 +74,10 @@ namespace Suzul
                 : Settings.L("Kayıtlı giriş bilgin şu an okunamıyor. Birazdan yeniden dene.", "Your saved sign-in cannot be read right now. Try again in a moment."), 0, cause);
         }
 
+#if MAC
+        /// <summary>With a key that lies in the keychain of this user.</summary>
+        static byte[] Crypt(byte[] data, string name, bool protect) { byte[] r = Mac.Crypt(data, "Suzul secret 1: " + name, protect); if (r == null) throw new Win32Exception("The keychain did not open it."); return r; }
+#else
         [StructLayout(LayoutKind.Sequential)] struct Blob { public int Size; public IntPtr Data; }
         [DllImport("crypt32.dll", SetLastError = true, CharSet = CharSet.Unicode)] static extern bool CryptProtectData(ref Blob data, string about, ref Blob entropy, IntPtr reserved, IntPtr prompt, int flags, out Blob result);
         [DllImport("crypt32.dll", SetLastError = true, CharSet = CharSet.Unicode)] static extern bool CryptUnprotectData(ref Blob data, IntPtr about, ref Blob entropy, IntPtr reserved, IntPtr prompt, int flags, out Blob result);
@@ -95,5 +99,6 @@ namespace Suzul
             }
             finally { if (result.Data != IntPtr.Zero) LocalFree(result.Data); d.Free(); x.Free(); }
         }
+#endif
     }
 }

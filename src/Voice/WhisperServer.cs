@@ -26,7 +26,11 @@ namespace Suzul
     public sealed class WhisperServer : IDisposable
     {
         public const string BundledModel = "ggml-base-q5_1.bin";
+#if MAC
+        const string Engine = "whisper-server", CompatEngine = "whisper-server-compat";
+#else
         const string Engine = "whisper-server.exe", CompatEngine = "whisper-server-compat.exe";
+#endif
         const int IllegalInstruction = unchecked((int)0xC000001D);
         const int StartLimitMs = 60000, ClipLimitMs = 30000;
 
@@ -64,8 +68,10 @@ namespace Suzul
                 // The engine opens the model by its relative name, because it can't open a full path with letters outside the
                 // Windows code page, like some account names. A name of its own with such letters needs its short form.
                 modelFolder = Path.GetDirectoryName(path); modelName = Path.GetFileName(path);
+#if !MAC
                 if (!Ascii(modelName)) { var s = new StringBuilder(1024); modelName = GetShortPathName(path, s, s.Capacity) > 0 ? Path.GetFileName(s.ToString()) : modelName; }
                 if (!Ascii(modelName)) problem = Settings.L("Ses modelinin dosya adında yalnızca İngilizce harfler olmalı: ", "The speech model's file name may only have English letters: ") + modelName;
+#endif
             }
         }
         static bool Ascii(string s) { foreach (char c in s) if (c > 126) return false; return true; }
@@ -292,6 +298,14 @@ namespace Suzul
             }
         }
 
+#if MAC
+        /// <summary>Ends what is in it when it is closed. After a crash of Süzül the program notices by itself that its pipe is gone.</summary>
+        internal sealed class KillOnCloseJob : IDisposable
+        {
+            readonly List<Process> all = new List<Process>(); public KillOnCloseJob(int most = 0) { } public void Add(Process p) { lock (all) all.Add(p); }
+            public void Dispose() { lock (all) { foreach (Process p in all) try { if (!p.HasExited) p.Kill(); } catch (InvalidOperationException) { } catch (Win32Exception) { } all.Clear(); } }
+        }
+#else
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         static extern int GetShortPathName(string path, StringBuilder result, int size);
 
@@ -320,5 +334,6 @@ namespace Suzul
             [DllImport("kernel32.dll", SetLastError = true)] static extern bool AssignProcessToJobObject(KillOnCloseJob job, IntPtr process);
             [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
         }
+#endif
     }
 }

@@ -186,9 +186,13 @@ namespace Suzul
             }
         }
 
+#if MAC
+        static bool FullScreen() { return Native.Has(Native.GetForegroundWindow(), Native.FullScreen); }
+#else
         [DllImport("shell32.dll")] static extern int SHQueryUserNotificationState(out int state);
         /// <summary>A film, a game or slides fill the screen: Windows itself holds its notices back then.</summary>
         static bool FullScreen() { int s; return SHQueryUserNotificationState(out s) == 0 && (s == 2 || s == 3 || s == 4); }
+#endif
 
         bool Closed { get { lock (gate) return closed; } }
         bool slept; long woke = long.MinValue, looked;

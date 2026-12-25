@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Süzül for the Mac. The shared code is that of the Windows version; scripts/build-mac.sh makes the .app from it. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Suzul</AssemblyName>
+    <RootNamespace>Suzul</RootNamespace>
+    <Version>1.3.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);MAC</DefineConstants>
+    <NoWarn>CS1591;SYSLIB0014;CA1416;CS0162;CS0649;CS0414;CS0169</NoWarn>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Root>..\..\</Root>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="$(Root)src\Contracts.cs;$(Root)src\Core\*.cs;$(Root)src\Brains\*.cs;$(Root)src\Voice\*.cs;$(Root)src\Mac\**\*.cs" />
+    <Compile Include="$(Root)src\UI\AnswerLogic.cs;$(Root)src\UI\AnswerPlacer.cs;$(Root)src\UI\BarLogic.cs;$(Root)src\UI\Character.cs;$(Root)src\UI\CharacterGlider.cs;$(Root)src\UI\CharacterMinimal.cs;$(Root)src\UI\CharacterPlayful.cs;$(Root)src\UI\GlideLine.cs;$(Root)src\UI\NumberBadges.cs;$(Root)src\UI\OverlayScene.cs;$(Root)src\UI\ScreenMap.cs;$(Root)src\UI\Season.cs;$(Root)src\UI\SettingsLists.cs;$(Root)src\UI\Theme.cs;$(Root)src\UI\UiMonitor.cs" />
+    <EmbeddedResource Include="$(Root)lang\*.txt" LogicalName="lang.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- A stand-in for the native part, to try the rest where there is no Mac: -p:Pretend=file.cs -->
+  <ItemGroup Condition="'$(Pretend)' != ''"><Compile Remove="$(Root)src\Mac\Mac.cs" /><Compile Include="$(Pretend)" /></ItemGroup>
+</Project>

@@ -6,7 +6,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Windows;
+#if !MAC
 using System.Windows.Controls;
+#endif
 using Rect = System.Windows.Rect;
 
 namespace Suzul
@@ -103,6 +105,7 @@ namespace Suzul
             }
         }
 
+#if !MAC
         /// <summary>What the user sees of it: lists on the card, the warning under a question, words that fit into the bar, English that is English.</summary>
         static void Told(Check c)
         {
@@ -118,6 +121,9 @@ namespace Suzul
             { var asked = new List<string>(); string t = r.Say(s, asked); foreach (string x in asked) t += "\n" + x; c.That(t.Length > 2 && t.IndexOfAny("ışğİŞĞ".ToCharArray()) < 0, "English: " + s + ": " + t); }
             Settings.Current.Language = "tr";
         }
+#else
+        static void Told(Check c) { }
+#endif
         // Pr: Premiere, Ae: After Effects, Ps: Photoshop, Yt: YouTube, Wd: Word, Me: Media Encoder, Ex: Explorer is the window worked on.
         static readonly string[] sentences = {
             "İndirme bitince haber ver => watch: download", "indirme bitince bana haber verir misin => watch: download", "indirme bittiğinde söyle => watch: download", "şu indirme bitince bi seslen => watch: download",

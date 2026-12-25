@@ -11,7 +11,6 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Automation;
-using System.Windows.Automation.Text;
 using Point = System.Windows.Point;
 using Rect = System.Windows.Rect;
 
@@ -187,6 +186,10 @@ namespace Suzul
             foreach (string k in parts)
             {
                 ushort v; int f;
+#if MAC
+                // "ctrl" is Command here, see MacKeys.cs; people and brains may also say it as it stands on the key.
+                if (k == "cmd" || k == "command" || k == "option") { Add(r, k == "option" ? (ushort)0x12 : (ushort)0x11); continue; }
+#endif
                 if (k == "win" || k == "windows" || k == "lwin" || k == "rwin" || k == "meta" || k == "super" || k == "cmd") throw new PlanException("the Windows key is not allowed");
                 if (r.Sign != 0) throw new PlanException("'" + text + "': only one key after ctrl, shift and alt");
                 if (KeyNames.TryGetValue(k, out v)) Add(r, v);
@@ -208,7 +211,7 @@ namespace Suzul
     // ---------------------------------------------------------------- the desktop
 
     /// <summary>Kind: edit, combo, button, menu, item, or "" for anything else. OneLine: a classic edit control without line breaks.</summary>
-    public sealed class FocusInfo { public string Name = "", ClassName = "", Id = "", Kind = ""; public bool IsPassword, OneLine; public AutomationElement Source; }
+    public sealed class FocusInfo { public string Name = "", ClassName = "", Id = "", Kind = ""; public bool IsPassword, OneLine, IsPage; public AutomationElement Source; }       // IsPage: a web page as a whole (Mac)
     public enum PressResult { No, Pressed, Pending }   // Pending: accepted, the program is still busy with it (it opened a dialog)
 
     // ---------------------------------------------------------------- the hands
@@ -281,7 +284,7 @@ namespace Suzul
                 try { l = desk.ReadApps(); } catch (Exception e) { problem = e.Message; }              // reported by the next "open"
                 lock (appGate) { if (l != null) apps = l; appsProblem = problem; appsRead = DateTime.UtcNow; appsReading = false; Monitor.PulseAll(appGate); }
             });
-            t.SetApartmentState(ApartmentState.STA); t.IsBackground = true; t.Name = "Suzul start menu"; t.Start();
+            t.TrySetApartmentState(ApartmentState.STA); t.IsBackground = true; t.Name = "Suzul start menu"; t.Start();
         }
         /// <summary>waitForNew: false takes a list that is a little old rather than making the user wait.</summary>
         List<AppEntry> KnownApps(TimeSpan olderThan, bool waitForNew)

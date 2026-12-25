@@ -22,6 +22,7 @@ namespace Suzul
             finally { Settings.Current.Language = language; }
         }
 
+#if !MAC
         /// <summary>Answers that are put together from pieces: no Western full stop and no gap between two Chinese signs.</summary>
         static void Replies(Check c)
         {
@@ -35,6 +36,9 @@ namespace Suzul
             using (var tray = new Tray(delegate { }, delegate { }, null, delegate { }, delegate { })) using (var f = new System.Drawing.Font("Microsoft YaHei UI", 9)) { if (f.FontFamily.Name == "Microsoft YaHei UI") c.Equal("Microsoft YaHei UI", tray.Menu.Font.Name, "the font of the menu"); Settings.Current.Language = "en"; tray.Prepare(); c.That(tray.Menu.Font.Name.StartsWith("Segoe UI", StringComparison.Ordinal), "and in English the usual one: " + tray.Menu.Font.Name); Settings.Current.Language = "zh"; }
             using (var r = new ChineseTests.Room()) { r.Say("下载完了告诉我"); string t = r.Say("你在看什么"); c.That(t.Contains("下载（film.mp4）"), "Chinese brackets: " + t); }
         }
+#else
+        static void Replies(Check c) { }
+#endif
 
         /// <summary>They look like commands, or need thought. Nothing may happen here.</summary>
         const string brain = "关闭所有窗口|关机|重启电脑|十分钟后关机|输入法怎么切换|删掉这一行|离过年还有几天|讲个笑话|给小王发条微信说我晚点到|帮我回复他好的|删除这个文件|下载完了就关机|关灯|怎么关机|微信怎么打不开了|我把声音关了吗|不要打开微信|别关机|为什么屏幕这么暗|如何截图|我想学打字|暂停键在哪里|音量键坏了怎么办|帮我把这个文件发给老板|打开窗户|下一步怎么做|静音模式是什么意思|给我讲讲播放列表|撤回消息|停车场在哪里|退出登录|关闭蓝牙|关掉WiFi|关闭广告|退出群聊|关电脑|关闭电脑|把电脑关了|电脑关机|晚上十点关电脑|开会|开车|开心|开空调|开灯|开门|按摩|按时吃饭|按照这个格式写|按要求修改|点外卖|点评一下|点菜|输入错误|输入有误|输入不了中文|输入中文|输入完成|输入法切换到英文|打字慢怎么办|打字太慢了|打字练习|打字软件哪个好|打字不方便|打出来|写下来|写一首诗|写作业|百度登录|谷歌翻译|搜索历史|搜不到|搜索不到结果|删除|删掉它|明天上班吗|明天开会|下午开会|晚上吃什么|明天放假|今天关门了吗|每周一三五早上七点提醒我跑步|每周一三五早上七点叫我起床|下个月五号提醒我还信用卡|每月五号提醒我还信用卡|大后天提醒我交房租|下下周一提醒我出差|饭后提醒我吃药|差五分八点提醒我|八点差五分叫我|打开微信发消息给妈妈|打开微信给妈妈发消息说我到了|一百块打八折是多少|九九八十一|百度网盘|百度地图|谷歌地图|这首歌真好听|关闭其他标签页|关闭所有标签页|把消息发出去|帮我输入我的邮箱|输入一首诗|别熄屏|注销|重启一下|关机吧|下午两点半到三点提醒我|每天早晚提醒我吃药|每个月一号提醒我交房租|每周二和周四晚上七点提醒我上课|春节提醒我给爷爷拜年|能坚持多久|电脑卡死了|网怎么这么慢|把它们都关掉|请问怎么关机|请问一下微信在哪|问一下价格|番茄钟怎么用|复制一下文件名|打字太慢了怎么办|搜索不到|输入不进去|打开这个窗口|写上去|百度地图怎么用";

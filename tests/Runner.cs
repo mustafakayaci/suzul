@@ -19,7 +19,9 @@ namespace Suzul
         [STAThread]
         static int Main(string[] args)
         {
+#if !MAC
             if (args.Length > 0 && args[0] == "app-server") return PretendCodex.Play(args);      // started by CodexTests in the place of Codex
+#endif
             Console.OutputEncoding = new System.Text.UTF8Encoding(false);
             string home = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "suzul-tests-" + Guid.NewGuid().ToString("N"));
             Environment.SetEnvironmentVariable("SUZUL_HOME", home);

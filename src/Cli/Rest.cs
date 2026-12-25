@@ -48,6 +48,29 @@ namespace Suzul.Cli
     /// and Süzül would go on showing a connection that nobody answers.</summary>
     static class Family
     {
+#if MAC
+        [DllImport("libc")] static extern int getppid();
+        [DllImport("libc")] static extern int kill(int pid, int signal);
+
+        /// <summary>Calls back once when the shell that runs us or the Claude above it has ended: every two seconds one tiny question to the system.</summary>
+        public static void WhenGone(Action then)
+        {
+            int parent = getppid(); var watch = new List<int>(); if (parent > 1) watch.Add(parent); int claude = Above(parent); if (claude > 1 && claude != parent) watch.Add(claude); if (watch.Count == 0) return;
+            new Thread(delegate() { while (getppid() == parent && watch.TrueForAll(delegate(int p) { return kill(p, 0) == 0; })) Thread.Sleep(2000); then(); }) { IsBackground = true, Name = "family", Priority = ThreadPriority.BelowNormal }.Start();
+        }
+        /// <summary>The nearest Claude (or the Node that runs it) further up; 0: none.</summary>
+        static int Above(int pid)
+        {
+            var parents = new Dictionary<int, int>(); var names = new Dictionary<int, string>();
+            try
+            {
+                using (Process p = Process.Start(new ProcessStartInfo("/bin/ps") { ArgumentList = { "-axo", "pid=,ppid=,comm=" }, UseShellExecute = false, RedirectStandardOutput = true }))
+                    foreach (string line in p.StandardOutput.ReadToEnd().Split('\n')) { string[] w = line.Trim().Split(new[] { ' ' }, 3, StringSplitOptions.RemoveEmptyEntries); int a, b; if (w.Length == 3 && int.TryParse(w[0], out a) && int.TryParse(w[1], out b)) { parents[a] = b; names[a] = System.IO.Path.GetFileName(w[2].Trim()); } }
+            }
+            catch (System.ComponentModel.Win32Exception) { return 0; }
+            for (int depth = 0; depth < 12 && pid > 1; depth++) { string n; if (names.TryGetValue(pid, out n) && (n.Equals("claude", StringComparison.OrdinalIgnoreCase) || n == "node" || n == "bun")) return pid; if (!parents.TryGetValue(pid, out pid)) break; } return 0;
+        }
+#else
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         struct Entry { public int Size, Usage, Id; public IntPtr Heap; public int Module, Threads, Parent, Priority, Flags; [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string File; }
         [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr CreateToolhelp32Snapshot(int what, int id);
@@ -84,5 +107,6 @@ namespace Suzul.Cli
             return found;
         }
         static bool IsClaude(string file) { return file.Equals("claude.exe", StringComparison.OrdinalIgnoreCase) || file.Equals("node.exe", StringComparison.OrdinalIgnoreCase) || file.Equals("bun.exe", StringComparison.OrdinalIgnoreCase); }
+#endif
     }
 }

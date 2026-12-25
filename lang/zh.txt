@@ -3198,3 +3198,11 @@ What you write often: your signature, address or account number. Say “paste my
 = 你常写的内容：签名、地址或账号。说“粘贴我的签名”，Süzül 就会写上。内容只留在这台电脑上，不会发给 {a}。不要在这里存密码，文件没有加密。
 Name
 = 名称
+
+# The Mac version
+Your Mac has no voice for this language, so answers stay silent. You can add one in System Settings > Accessibility > Spoken Content.
+= 你的 Mac 没有这种语言的语音，所以回答不会读出来。可以在“系统设置 > 辅助功能 > 朗读内容”里添加。
+The microphone is not allowed. Switch Süzül on in System Settings > Privacy & Security > Microphone.
+= 没有麦克风权限。请在“系统设置 > 隐私与安全性 > 麦克风”里打开 Süzül。
+The microphone could not be opened: 
+= 无法打开麦克风：

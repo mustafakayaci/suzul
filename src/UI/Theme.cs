@@ -1,17 +1,15 @@
 // Colours, fonts and motion preference. Follows the light or dark theme and high contrast of Windows.
 using System;
 using System.Collections.Generic;
-using System.Security;
 using System.Windows;
 using System.Windows.Media;
-using Microsoft.Win32;
 
 namespace Suzul
 {
     public enum ThemeKind { Light, Dark, HighContrast }
 
     /// <summary>One fixed palette. All brushes are frozen, so every thread may use them.</summary>
-    public sealed class Theme
+    public sealed partial class Theme
     {
         // Petrol for air, marigold for the glider. Nothing else carries colour, except danger.
         public ThemeKind Kind { get; private set; }
@@ -21,14 +19,10 @@ namespace Suzul
         static readonly object gate = new object();
         static Theme current;
         static ThemeKind? forced;
-        static bool watching;
         static bool? forcedMotion;
 
         /// <summary>Raised on the thread that noticed the change; listeners go to their own dispatcher.</summary>
         public static event Action Changed;
-
-        public static readonly FontFamily TextFont = new FontFamily("Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI");
-        public static readonly FontFamily DisplayFont = new FontFamily("Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI");
 
         public static Theme Current
         {
@@ -36,7 +30,7 @@ namespace Suzul
         }
 
         /// <summary>False when the user turned animations off in Windows.</summary>
-        public static bool Motion { get { return forcedMotion ?? SystemParameters.ClientAreaAnimation; } }
+        public static bool Motion { get { return forcedMotion ?? SystemMotion; } }
 
         /// <summary>For pictures and tests only.</summary>
         public static void Force(ThemeKind? kind, bool? motion)
@@ -45,50 +39,9 @@ namespace Suzul
             Raise();
         }
 
-        /// <summary>Starts following Windows. Call once from the UI thread; Unwatch at exit.</summary>
-        public static void Watch()
-        {
-            lock (gate) { if (watching) return; watching = true; }
-            SystemEvents.UserPreferenceChanged += OnPreference;
-        }
-
-        public static void Unwatch()
-        {
-            lock (gate) { if (!watching) return; watching = false; }
-            SystemEvents.UserPreferenceChanged -= OnPreference;
-        }
-
-        static void OnPreference(object sender, UserPreferenceChangedEventArgs e)
-        {
-            if (e.Category != UserPreferenceCategory.General && e.Category != UserPreferenceCategory.Color && e.Category != UserPreferenceCategory.Accessibility && e.Category != UserPreferenceCategory.VisualStyle) return;
-            lock (gate)
-            {
-                ThemeKind now = forced ?? Detect();
-                if (current != null && current.Kind == now && now != ThemeKind.HighContrast) return;
-                current = null;
-            }
-            Raise();
-        }
-
         static void Raise() { Action c = Changed; if (c != null) c(); }
 
-        static ThemeKind Detect()
-        {
-            if (System.Windows.Forms.SystemInformation.HighContrast) return ThemeKind.HighContrast;
-            try
-            {
-                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"))
-                {
-                    object v = k == null ? null : k.GetValue("AppsUseLightTheme");
-                    return v is int && (int)v == 0 ? ThemeKind.Dark : ThemeKind.Light;
-                }
-            }
-            catch (SecurityException) { return ThemeKind.Light; }
-        }
-
         static Color C(string hex) { return (Color)ColorConverter.ConvertFromString(hex); }
-
-        public static Theme Make(ThemeKind kind) { return kind == ThemeKind.HighContrast ? Contrasting(UiNative.SystemColor(5), UiNative.SystemColor(8), UiNative.SystemColor(13), UiNative.SystemColor(14)) : Own(kind); }
 
         /// <summary>High contrast: only the colours the user chose in Windows, in the pairs that belong together.</summary>
         internal static Theme Contrasting(Color window, Color text, Color highlight, Color onHighlight)
@@ -126,13 +79,6 @@ namespace Suzul
 
         void Add(string name, Color c) { var b = new SolidColorBrush(c); b.Freeze(); brushes[name] = b; }
         public Brush this[string name] { get { return brushes[name]; } }
-
-        /// <summary>Puts the brushes where XAML finds them with DynamicResource.</summary>
-        public void Apply(ResourceDictionary target)
-        {
-            foreach (KeyValuePair<string, Brush> b in brushes) target[b.Key] = b.Value;
-            target["TextFont"] = TextFont; target["DisplayFont"] = DisplayFont;
-        }
 
         /// <summary>WCAG contrast, 1 to 21.</summary>
         public static double Contrast(Color a, Color b)

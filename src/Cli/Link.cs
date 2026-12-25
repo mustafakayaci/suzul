@@ -59,11 +59,21 @@ namespace Suzul.Cli
         public static Door Find(bool mayStart)
         {
             Door d = Read(); if (d != null) return d;
-            string app = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Suzul.exe");
+#if MAC
+            const string Name = "Suzul", Own = "suzul-cli";
+#else
+            const string Name = "Suzul.exe", Own = "suzul-cli.exe";
+#endif
+            string app = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Name);
             if (!mayStart || Environment.GetEnvironmentVariable("SUZUL_NO_START") == "1") throw new NotRunningException(Gone);
-            if (!File.Exists(app)) throw new NotRunningException("CLOSED: Süzül is not running and Suzul.exe was not found beside suzul-cli.exe. Stop.");
+            if (!File.Exists(app)) throw new NotRunningException("CLOSED: Süzül is not running and " + Name + " was not found beside " + Own + ". Stop.");
             // Through the shell, so that it does not inherit our standard output and keep the pipe to Claude open.
+#if MAC
+            string bundle = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('/'); for (int i = 0; i < 2; i++) bundle = Path.GetDirectoryName(bundle) ?? "";       // Süzül.app/Contents/MacOS
+            using (Process.Start(new ProcessStartInfo("/usr/bin/open") { ArgumentList = { "-g", bundle.EndsWith(".app", StringComparison.Ordinal) ? bundle : app, "--args", "--background" }, UseShellExecute = false })) { }
+#else
             using (Process.Start(new ProcessStartInfo(app, "--background") { UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(app) })) { }
+#endif
             for (var clock = Stopwatch.StartNew(); clock.ElapsedMilliseconds < 20000; Thread.Sleep(50)) if ((d = Read()) != null) return d;
             throw new NotRunningException("CLOSED: Süzül was started but did not get ready within 20 s. Stop.");
         }

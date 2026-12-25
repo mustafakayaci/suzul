@@ -104,8 +104,10 @@ namespace Suzul
             foreach (string s in new[] { "fatura.pdf", "rapor.docx", "tablo.xlsx", "resim.png", "film.mp4", "exe.pdf", "a.b.c.txt", "sayfa.html", "arşiv.zip" }) c.That(!FileFinder.Runs(@"C:\x\" + s), "opens at once: " + s);
             string far = FileFinder.Shown("fatura.pdf" + new string(' ', 120) + ".exe", 60), turned = FileFinder.Shown("fatura\u202Efdp.exe", 60), long_ = FileFinder.Shown(new string('a', 200) + ".pdf.exe", 60); c.Equal("fatura.pdf .exe", far, "spaces hide nothing"); c.Equal("faturafdp.exe", turned, "nor do signs that turn the writing"); c.That(long_.Length <= 60 && long_.EndsWith(".pdf.exe", StringComparison.Ordinal), "nor does a long name: " + long_);
             for (int most = 10; most < 40; most++) { string x = FileFinder.Shown(string.Concat(Enumerable.Repeat("😀", 60).ToArray()), most); c.That(x.Length <= most && !char.IsHighSurrogate(x[x.IndexOf('…') - 1]) && !char.IsLowSurrogate(x[x.IndexOf('…') + 1]), "no half signs at " + most); }
+#if !MAC
             foreach (string s in new[] { "file://sunucu/paylasim/x.pdf", "file:////sunucu/x.pdf", "https://x/y.pdf", "file:", null }) { string p = FileFinder.PathOfUrl(s); c.That(p == null || p.IndexOf(":\\", StringComparison.Ordinal) != 1, "no path on this PC: " + s + " -> " + p); }
             string sql = FileFinder.Sql(new FileWish { Name = "a' OR '1'='1 -- \" %" }); c.That(sql.IndexOf("' OR '", StringComparison.Ordinal) < 0 && sql.IndexOf("1'='", StringComparison.Ordinal) < 0 && sql.IndexOf("--", StringComparison.Ordinal) < 0, "a name cannot change the question to the index: " + sql);
+#endif
         }
 
         static void Tickets(Check c)

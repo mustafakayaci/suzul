@@ -1,0 +1,7 @@
+<!-- For the Mac version, which is built with the .NET SDK. Everything it makes goes to build/, in the same way for every project. All projects lie two folders deep. -->
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>..\..\build\$(MSBuildProjectName)\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>..\..\build\$(MSBuildProjectName)\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

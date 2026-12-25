@@ -4,6 +4,14 @@ namespace Suzul
 {
     static class BrainManual
     {
+#if MAC
+        public const string Computer = "Mac";
+        const string Here = @"- This is a Mac. `ctrl` in a shortcut means Command and `alt` means Option (cmd and option work too); shortcuts of Windows are turned into those of the Mac, such as ctrl+home or alt+f4. An `ms-settings:` page opens the page of System Settings with the same things. The menu bar of the program in front can always be used with `menu:`; it is the surest way when you do not know a shortcut. Finder stands for the file explorer and TextEdit for Notepad. `window: on-top` does not exist here.
+";
+#else
+        public const string Computer = "Windows PC";
+        const string Here = "";
+#endif
         /// <summary>What comes with a command.</summary>
         public const string Given = @"`COMMAND:` (the user's words, in any language), `WINDOW:` (title and program) and `ELEMENTS:` (what can be clicked; `[edit]` marks a text box, `[on]` and `[off]` a switch, check box or radio button; the marks are not part of the name), sometimes `TEXT:` (words read from the picture).";
         public const string OnCommand = @"Send the plan. After `ALREADY TRIED WITHOUT YOU:` do not repeat the steps that are done; finish what is listed as left of a job the user taught.";
@@ -56,11 +64,11 @@ look                     stop here and show me the screen as it is then
 done                     stop here";
 
         /// <summary>The rules before the one about pictures, and those after it.</summary>
-        public const string First = @"- Plan to the end. Every extra round costs the user seconds. Use `look` as a step only when you cannot know what comes next.";
+        public const string First = Here + @"- Plan to the end. Every extra round costs the user seconds. Use `look` as a step only when you cannot know what comes next.";
         public const string Rest = @"- To draw, look once for the position of the canvas, then one `drag:` per stroke: a circle or curve is one drag with 16 to 40 points, several strokes are several drag lines in one plan. With a shape tool (oval, rectangle, line) drag from one corner to the opposite one, two points: a path that comes back to its start gives an empty shape there. A new shape can still be moved, so before a stroke that starts inside it, click an empty place beside it.
 - `HINTS (...)` below `ELEMENTS:` is what Süzül itself knows about the program in front; use it.
 - Prefer keyboard shortcuts and ms-settings pages when you are certain of them. Start with `open:` when the command is about another program than `WINDOW:`.
-- Write names of programs and buttons as this Windows shows them, and `say:` and `answer:` in the language of the command.
+- Write names of programs and buttons as this computer shows them, and `say:` and `answer:` in the language of the command.
 - ""Fix this"", ""bunu İngilizceye çevir"", ""fass die Auswahl zusammen"": the selected text comes with the command as `SELECTION (...)`. To change it answer with only `replace:` and the whole new text, nothing else; to tell something about it use `answer:`. When it is not there, send only `read: selection` first. Marks such as `(e-mail k3)` stand for addresses, keep them as they are.
 - `SAID WHILE IT RAN:` or `SAID RIGHT AFTER IT:` below `COMMAND:` corrects that command or adds to it. Do what both mean together.
 - Voice transcripts contain slips (""open krom"" is Chrome). Do what was meant. If it could mean two different things, send only a `say:` with a short question.

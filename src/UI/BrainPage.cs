@@ -17,16 +17,7 @@ namespace Suzul
 {
     public sealed partial class SettingsWindow
     {
-        static DirectBrain direct;
-        /// <summary>The brain inside Süzül. Set once at the start; without it the page only knows Claude.</summary>
-        internal static DirectBrain Direct
-        {
-            get { return direct; }
-            set { direct = value; if (value != null) value.Changed += delegate { SettingsWindow w = open; if (w != null) w.Root.Dispatcher.BeginInvoke(new Action(w.BrainChanged)); }; }
-        }
-        /// <summary>What the page does with the services. Tests put a pretend one here.</summary>
-        internal static BrainDesk Desk = new BrainDesk();
-
+        static void TellPage() { SettingsWindow w = open; if (w != null) w.Root.Dispatcher.BeginInvoke(new Action(w.BrainChanged)); }
         string asked, told, addressBefore, modelFilter = ""; bool modelsShown, dropping; List<BrainPlace> found; internal CancellationTokenSource brainWork;      // asked: a service the user pressed and has not said yes to yet
         TextBlock brainNote, brainState, brainCount, brainTold; Ellipse brainDot; string brainSeen, brainWas;      // brainWas: "Hazır" or not when it was last shown; a change is read aloud
 

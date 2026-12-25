@@ -208,7 +208,11 @@ namespace Suzul
             // a letter must not land in a text
             d = new FakeDesk { Program_ = "adobe premiere pro" }; r = Do(d, "key: C"); c.That(r.Ok && Did(d) == "keys 43", "razor: " + r.Error + Did(d)); d.Log.Clear(); d.At = new FocusInfo { Kind = "edit", Name = "Ad" };
             foreach (string k in new[] { "key: C", "key: Space", "key: K\nkey: L" }) { r = Do(d, k); c.That(!r.Ok && r.Error.Contains("text is being edited") && Did(d) == "", k.Replace("\n", " ") + " while a name is typed"); } r = Do(d, "key: Ctrl+K"); c.That(r.Ok && Did(d) == "keys 11+4B", "with Ctrl it is no text");
-            d = new FakeDesk { Program_ = "notepad", At = new FocusInfo { Kind = "edit" } }; r = Do(d, "key: c"); c.That(r.Ok, "elsewhere as before"); d = new FakeDesk { Program_ = "chrome", At = new FocusInfo { Kind = "edit", ClassName = "Chrome_RenderWidgetHostHWND" } }; c.Equal(null, ProgramPacks.Writing("chrome", "a - YouTube - Google Chrome", d.At), "the page itself is no text box"); c.That(ProgramPacks.Writing("chrome", "a - YouTube - Google Chrome", new FocusInfo { Kind = "edit", ClassName = "x" }) != null, "the comment box is one");
+            d = new FakeDesk { Program_ = "notepad", At = new FocusInfo { Kind = "edit" } }; r = Do(d, "key: c"); c.That(r.Ok, "elsewhere as before"); d = new FakeDesk { Program_ = "chrome", At = new FocusInfo { Kind = "edit", ClassName = "Chrome_RenderWidgetHostHWND" } };
+#if MAC
+            d.At.IsPage = true;
+#endif
+            c.Equal(null, ProgramPacks.Writing("chrome", "a - YouTube - Google Chrome", d.At), "the page itself is no text box"); c.That(ProgramPacks.Writing("chrome", "a - YouTube - Google Chrome", new FocusInfo { Kind = "edit", ClassName = "x" }) != null, "the comment box is one");
             d = new FakeDesk(); r = Do(d, "key: * x2\nkey: Ü"); c.That(r.Ok && Did(d) == "keys DF; keys DF; keys DD", "brush size on a Turkish keyboard: " + r.Error + Did(d)); d = new FakeDesk { Program_ = "chrome" }; r = Do(d, "key: Shift+."); c.That(r.Ok && Did(d) == "keys 10+BE", "faster: " + r.Error + Did(d));
             d = new FakeDesk { Program_ = "adobe premiere pro" }; asked.Clear(); r = Do(d, "key: Delete", asked, false); c.That(!r.Ok && asked.Count == 1, "delete asks"); asked.Clear(); r = Do(d, "key: Alt+Backspace", asked); c.That(r.Ok && asked.Count == 0 && Did(d) == "keys 12+08", "ripple delete can be undone and does not ask: " + Did(d));
             c.That(PlanText.Acts("menu: a > b"), "a menu command acts");
@@ -216,6 +220,7 @@ namespace Suzul
 
         // ---- a real menu bar, in a window that is never shown
 
+#if !MAC
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool AppendMenu(IntPtr menu, uint flags, IntPtr id, string text);
         [DllImport("user32.dll")] static extern IntPtr CreateMenu(); [DllImport("user32.dll")] static extern IntPtr CreatePopupMenu(); [DllImport("user32.dll")] static extern bool SetMenu(IntPtr h, IntPtr menu); [DllImport("user32.dll")] static extern bool EnableMenuItem(IntPtr menu, uint item, uint flags);
         sealed class Bar : System.Windows.Forms.NativeWindow
@@ -223,7 +228,9 @@ namespace Suzul
             public List<int> Given = new List<int>(); public IntPtr Fresh; public bool Ready; public int Opened;
             protected override void WndProc(ref System.Windows.Forms.Message m) { if (m.Msg == 0x117) { Opened++; if (m.WParam == Fresh) EnableMenuItem(Fresh, 3, Ready ? 0u : 1u); } if (m.Msg == 0x111) { lock (Given) Given.Add((int)((long)m.WParam & 0xFFFF)); return; } base.WndProc(ref m); }
         }
+#endif
 
+#if !MAC
         static void Native_(Check c)
         {
             var b = new Bar(); IntPtr top = IntPtr.Zero; var up = new System.Threading.ManualResetEvent(false); IntPtr window = IntPtr.Zero;
@@ -244,6 +251,9 @@ namespace Suzul
             }
             finally { Native.Post(window, 0x12, IntPtr.Zero, IntPtr.Zero); t.Join(2000); }
         }
+#else
+        static void Native_(Check c) { }
+#endif
         static readonly Func<IntPtr, bool?> turkishOf = ProgramPacks.Turkish;        // the real one, before the tests put theirs in its place
 
         // ---- through the assistant

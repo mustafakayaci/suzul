@@ -271,8 +271,6 @@ namespace Suzul
             if (s.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) s = s.Substring(0, s.Length - 4); return s.Trim().ToLowerInvariant();
         }
         // A new list each time: other threads may be reading the old one.
-        public static List<string> With(List<string> l, string n) { var r = new List<string>(l); if (!r.Exists(delegate(string x) { return string.Equals(x, n, StringComparison.OrdinalIgnoreCase); })) r.Add(n); return r; }
-        public static List<string> Without(List<string> l, string n) { var r = new List<string>(l); r.RemoveAll(delegate(string x) { return string.Equals(x, n, StringComparison.OrdinalIgnoreCase); }); return r; }
 
         void Claude()
         {

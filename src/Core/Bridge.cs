@@ -70,18 +70,25 @@ namespace Suzul
         {
             file = Path.Combine(Settings.Home, "bridge.json");
             string temp = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
+#if !MAC
             var access = new FileSecurity(); access.SetAccessRuleProtection(true, false);
             using (var me = WindowsIdentity.GetCurrent())
             {
                 access.SetOwner(me.User);
                 access.AddAccessRule(new FileSystemAccessRule(me.User, FileSystemRights.FullControl, AccessControlType.Allow));
             }
+#endif
             // Process ids are used again, so after a crash only the start time tells whether this file is still ours.
             int pid; long started; using (var p = System.Diagnostics.Process.GetCurrentProcess()) { pid = p.Id; started = p.StartTime.ToFileTimeUtc(); }
             byte[] text = new UTF8Encoding(false).GetBytes("{\"port\":" + Port.ToString(CultureInfo.InvariantCulture) + ",\"token\":\"" + tokenText + "\",\"pid\":" + pid.ToString(CultureInfo.InvariantCulture) + ",\"started\":" + started.ToString(CultureInfo.InvariantCulture) + "}");
             try
             {
+#if MAC
+                var o = new FileStreamOptions { Mode = FileMode.CreateNew, Access = FileAccess.Write, Share = FileShare.None }; if (!OperatingSystem.IsWindows()) o.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+                using (var f = new FileStream(temp, o)) f.Write(text, 0, text.Length);
+#else
                 using (var f = new FileStream(temp, FileMode.CreateNew, FileSystemRights.WriteData | FileSystemRights.AppendData | FileSystemRights.Synchronize, FileShare.None, 4096, FileOptions.None, access)) f.Write(text, 0, text.Length);
+#endif
                 if (File.Exists(file)) File.Delete(file);
                 File.Move(temp, file);
             }
@@ -205,6 +212,13 @@ namespace Suzul
             catch (Exception e) { ErrorLog.Write("bridge watcher", e); }
         }
 
+#if MAC
+        bool[] Alive(LongCall[] calls)
+        {
+            var open = new HashSet<int>(); foreach (var c in System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpConnections()) if (c.LocalEndPoint.Port == Port && c.State == System.Net.NetworkInformation.TcpState.Established) open.Add(c.RemoteEndPoint.Port);
+            return calls.Select(x => x.Caller == null || open.Contains(x.Caller.Port)).ToArray();
+        }
+#else
         bool[] Alive(LongCall[] calls)
         {
             byte[] table = ConnectionTable(); if (table == null) return calls.Select(x => true).ToArray();
@@ -226,6 +240,7 @@ namespace Suzul
             if (code == 0) return b;
             ErrorLog.Write("connection table", new Win32Exception(code)); return null;
         }
+#endif
 
         static void Send(HttpListenerContext c, int code, string text) { Send(c, code, "text/plain; charset=utf-8", new UTF8Encoding(false).GetBytes(text)); }
         static void Send(HttpListenerContext c, int code, string type, byte[] body)
