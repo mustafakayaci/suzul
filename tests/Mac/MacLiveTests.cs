@@ -23,7 +23,7 @@ namespace Suzul
             if (!OperatingSystem.IsMacOS() || !Environment.GetCommandLineArgs().Skip(1).Any(a => a.StartsWith("MacLive", StringComparison.OrdinalIgnoreCase))) { c.That(true, "only on a Mac, by name"); return; }
             Say("may use the computer: " + Mac.Trusted() + ", may see the screen: " + Mac.MaySee() + ", may hear: " + Mac.sz_may_hear()); Settings.Current.Language = "en";
             Part(c, "Pieces", Pieces); if (!Mac.Trusted()) { c.That(false, "this Mac does not let the test use other programs"); return; }
-            Part(c, "Writing", Writing); Part(c, "Calculator", Calculator); Part(c, "Menus", Menus); Part(c, "Windows", Windows); Part(c, "Pictures", Seeing); Part(c, "Files", Files); Part(c, "SettingsPages", Pages); Picture("the end");
+            Part(c, "Writing", Writing); Part(c, "Calculator", Calculator); Part(c, "Menus", Menus); Part(c, "Windows", Windows); Part(c, "Pictures", Seeing); Part(c, "Files", Files); Part(c, "SettingsPages", Pages); Part(c, "Safari", delegate(Check k) { Browser(k, "Safari"); }); Part(c, "Chrome", delegate(Check k) { Browser(k, "Google Chrome"); }); Part(c, "Finder", Finder); Picture("the end");
         }
         static void Say(string s) { Console.WriteLine("  " + s); }
         static void Part(Check c, string name, Action<Check> work)
@@ -90,6 +90,21 @@ namespace Suzul
         static void Files(Check c)
         {
             string down = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads"); Directory.CreateDirectory(down); string f = Path.Combine(down, "suzul-deneme-belgesi.txt"); File.WriteAllText(f, "deneme"); var clock = Stopwatch.StartNew(); List<FoundFile> l = new FileFinder().Find(new FileWish { Name = "suzul deneme belgesi", Where = "downloads" }, null); c.That(l.Exists(x => x.Name == "suzul-deneme-belgesi.txt"), "finds a new file: " + string.Join(", ", l.Take(5).Select(x => x.Name))); Say("files in " + clock.ElapsedMilliseconds + " ms"); File.Delete(f);
+        }
+
+        /// <summary>A small page with a form, in a browser that is on the Mac.</summary>
+        static void Browser(Check c, string browser)
+        {
+            if (!Directory.Exists("/Applications/" + browser + ".app")) { Say(browser + " is not here"); return; } string f = Path.Combine(Path.GetTempPath(), "suzul-form.html");
+            File.WriteAllText(f, "<!doctype html><meta charset=utf-8><title>Deneme formu</title><style>body{font:18px sans-serif;padding:40px}input,button{font-size:18px;margin:8px}</style><h1>Deneme formu</h1><label>Adın <input id=a></label><br><label><input type=checkbox id=b> Haber ver</label><br><button onclick=\"document.getElementById('c').textContent='Merhaba '+document.getElementById('a').value+(document.getElementById('b').checked?', haber verilecek':'')\">Selamla</button><p id=c>Boş</p><div style='height:1600px'></div><button>En alttaki</button>");
+            Process.Start(new ProcessStartInfo("/usr/bin/open") { ArgumentList = { "-a", browser, f }, UseShellExecute = false }).WaitForExit(); var r = new Room(); for (int i = 0; i < 40 && !Native.Title(new Desk().Foreground()).Contains("Deneme formu"); i++) Thread.Sleep(300); Thread.Sleep(1200); IntPtr h = new Desk().Foreground(); Say(browser + ": “" + Native.Title(h) + "” " + Native.ProcessName(h) + " " + Native.Area(h)); r.Eyes.Target = h;
+            Say("  sees: " + string.Join(", ", r.Eyes.List(false).Take(60).Select(e => e.Kind + " " + e.Name))); Do(c, r, "type: [Adın] = Ayşe", browser + ": fills a box by its name"); Do(c, r, "on: Haber ver", browser + ": ticks a box"); Do(c, r, "on: Haber ver", browser + ": and leaves it so"); Do(c, r, "click: Selamla", browser + ": presses a button"); Thread.Sleep(400);
+            var all = Mac.Controls(h.ToInt64(), 2, false, 3000).Select(d => Mac.Text(d, "n")).ToList(); c.That(all.Any(t => t.Contains("Merhaba Ayşe, haber verilecek")), browser + ": the page says: " + string.Join(" | ", all.Take(12))); Do(c, r, "scroll: down 10", browser + ": scrolls"); Do(c, r, "key: ctrl+l", browser + ": goes to the address bar"); Picture(browser); Do(c, r, "key: esc", browser + ": and out of it"); Do(c, r, "close: " + browser, browser + ": is closed");
+        }
+
+        static void Finder(Check c)
+        {
+            var r = new Room(); Do(c, r, "open: File Explorer", "the file explorer of Windows is Finder"); Thread.Sleep(900); c.That(Native.ProcessName(new Desk().Foreground()) == "finder", "Finder is in front: " + Native.ProcessName(new Desk().Foreground())); Do(c, r, "menu: Go > Downloads", "a folder by the menu bar"); Thread.Sleep(900); Picture("finder"); Say("  sees: " + string.Join(", ", r.Eyes.List(false).Take(40).Select(e => e.Kind + " " + e.Name)));
         }
 
         static void Pages(Check c) { var r = new Room(); Do(c, r, "open: ms-settings:display", "a page of the settings"); Thread.Sleep(1500); Picture("settings"); c.That(Native.ProcessName(new Desk().Foreground()) == "systemsettings", "the settings are in front: " + Native.ProcessName(new Desk().Foreground())); Do(c, r, "close: System Settings", "and closed"); }
