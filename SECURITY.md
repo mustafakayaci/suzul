@@ -108,6 +108,15 @@ When you remove Süzül, all of this goes, and files that do not belong to Süz�
 
 Texts that a password manager marked as secret, and copies from blocked programs, terminals and private windows are left out. A password copied from a web page or a browser extension often carries no such mark and is remembered like any other text until Süzül closes. If you copy passwords that way, switch "Remember what I copy" off.
 
+## On a Mac
+
+The same rules hold in the Mac version. Different is only where the system does its part:
+
+- **Permissions.** macOS lets Süzül use other programs only after you switched it on under Accessibility, and see windows only under Screen Recording. You can take both back there at any time.
+- **Keys and sign-in** are encrypted with a key that lies in your keychain. Text in pictures is read by macOS on your Mac.
+- **Never touched:** terminals, Script Editor and Automator, Disk Utility, Keychain Access and Passwords, password managers, the password questions of macOS and Claude itself. Süzül does not type into password boxes.
+- **Not signed by Apple.** Süzül is not registered with Apple, so macOS cannot tell you who made it. Download it only from this page and compare the checksum in `SHA256SUMS`.
+
 ## How the connection to Claude is protected
 
 The bridge listens only on 127.0.0.1, on a random port, and needs a random 256-bit key that is kept in a file only your Windows user can read. Requests from web pages are refused. Programs that already run with your rights could read that key, as they could do anything else you can do.

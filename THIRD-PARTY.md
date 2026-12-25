@@ -2,7 +2,7 @@
 
 Süzül itself has the [PolyForm Noncommercial License 1.0.0](LICENSE). The parts below are the work of others and keep their own licenses.
 
-Süzül itself uses only what is part of Windows. Its speech recognition is built on the work below.
+On Windows, Süzül itself uses only what is part of Windows. Its speech recognition is built on the work below, and the Mac version also on what stands under [The Mac version](#the-mac-version).
 
 ## Opensky
 `src/Voice` is a C# port of the speech detector and speech server control of [Opensky](https://github.com/saadkamal/opensky) 0.9.9 (`app/speech.js`, `app/whisper.js`, `app/local-services.js`). The packaged `whisper-server.exe` and `whisper-server-compat.exe` are Opensky's unmodified, signed builds. MIT License; the copyright line is in the license text at the end of this file.
@@ -23,6 +23,16 @@ Built into it, as whisper.cpp ships them:
 
 ## Codex
 [Codex](https://github.com/openai/codex) is a program of OpenAI. It is not part of Süzül and Süzül does not download it; Süzül only starts the one that is already on your PC when you choose it. OpenAI's terms apply to it.
+
+## The Mac version
+The program for the Mac brings these along:
+
+- [.NET](https://github.com/dotnet/runtime) 10, MIT License, Copyright (c) .NET Foundation and Contributors
+- [Avalonia](https://github.com/AvaloniaUI/Avalonia) 12.2.2, MIT License, Copyright 2013-2026 The AvaloniaUI Project
+- [SkiaSharp and HarfBuzzSharp](https://github.com/mono/SkiaSharp), MIT License, Copyright (c) Microsoft Corporation, with [Skia](https://skia.org) (BSD 3-Clause) and [HarfBuzz](https://github.com/harfbuzz/harfbuzz) (MIT) in them
+- [MicroCom](https://github.com/kekekeks/MicroCom), MIT License, Copyright 2021 Nikita Tsukanov; [Tmds.DBus.Protocol](https://github.com/tmds/Tmds.DBus), MIT License, Copyright Tom Deseyn
+
+Their full notices lie in the program, in `Suzul.app/Contents/Resources/licenses`. Its speech server is built from the same whisper.cpp v1.9.6 with one addition: it ends when Süzül does (`scripts/mac-voice.sh`).
 
 ---
 

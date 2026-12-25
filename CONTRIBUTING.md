@@ -20,6 +20,15 @@ You need Windows 10 or 11 and nothing else: `build.ps1` uses the C# compiler tha
 .\scripts\check-docs.ps1           # links and pictures of the documents
 ```
 
+**The Mac version** needs a Mac with Xcode, cmake and the [.NET SDK](https://dotnet.microsoft.com/download) 10:
+
+```bash
+scripts/mac-app.sh arm64           # build/app/arm64/Suzul.app and an image in release/ (x64 for Intel)
+scripts/mac-test.sh                # all tests that need no Windows; "live" at the end adds those that take over the mouse
+```
+
+On the branch `mac` GitHub does both on every push.
+
 Without the speech files everything works but the microphone. If Süzül is already running from `dist\`, the build moves the old files aside.
 
 ## Where things are
@@ -27,9 +36,11 @@ Without the speech files everything works but the microphone. If Süzül is alre
 | Folder | What is in it |
 |---|---|
 | `src/Contracts.cs` | The words the parts speak with each other. Parts talk only through this file |
-| `src/Core` | Eyes, hands, understanding, memory, reminders, languages, the link to Claude |
+| `src/Core` | Eyes, hands, understanding, memory, reminders, languages, the link to Claude. The same on every system |
+| `src/Windows` | What the core asks Windows: windows, controls, mouse, clipboard, sound, text in pictures |
+| `src/Mac` | The same for the Mac. `Native` is Swift, the rest C#; `Compat` has the few types of .NET Framework that the shared code speaks in, `UI` the windows |
 | `src/Voice` | Microphone, speech detector, Whisper, dictation |
-| `src/UI` | Bar, answer card, drawing on the screen, characters, settings |
+| `src/UI` | Bar, answer card, drawing on the screen, characters, settings. The Mac takes the drawings, the logic and the pages of the settings from here |
 | `src/Brains` | Everything that can think and is not Claude, see below |
 | `src/Cli` | `suzul-cli.exe`, through which Claude connects |
 | `src/Setup` | The setup window |
@@ -41,8 +52,8 @@ Without the speech files everything works but the microphone. If Süzül is alre
 
 ## Rules of the house
 
-- **Language level is C# 5**, because that is what Windows brings along. No `$""`, `?.`, `=>` members or `nameof`.
-- **No packages.** Only what is part of Windows.
+- **Language level is C# 5** outside of `src/Mac`, because that is what Windows brings along. No `$""`, `?.`, `=>` members or `nameof`. The Mac compiles the same files, with `MAC` defined for the few lines that differ.
+- **No packages.** Only what is part of Windows. On the Mac: .NET and Avalonia, for the windows.
 - **A wrong action is worse than none.** A new command needs sentences that must *not* trigger it. When in doubt, let Claude decide.
 - **Tests never touch the desktop.** They may not take the focus, move the mouse, record, or open visible windows.
 - **Nothing fails in silence.** The user hears in plain words what did not work.
