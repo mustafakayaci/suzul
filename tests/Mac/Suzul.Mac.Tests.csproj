@@ -6,7 +6,7 @@
     <Root>..\..\</Root>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.2.2" /><PackageReference Include="Avalonia.Desktop" Version="12.2.2" /><PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+    <PackageReference Include="Avalonia" Version="12.2.2" /><PackageReference Include="Avalonia.Desktop" Version="12.2.2" /><PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" /><PackageReference Include="Avalonia.Headless" Version="12.2.2" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="$(Root)src\Contracts.cs;$(Root)src\Core\*.cs;$(Root)src\Brains\*.cs;$(Root)src\Voice\*.cs;$(Root)src\Mac\**\*.cs" Exclude="$(Root)src\Mac\UI\Program.cs" />

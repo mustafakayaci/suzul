@@ -14,7 +14,7 @@ namespace Suzul
         public static string Of(string s)
         {
             if (string.IsNullOrEmpty(s) || !any.IsMatch(s)) return s; string r; if (known.TryGetValue(s, out r)) return r; r = s; for (int i = 0; i < words.GetLength(0); i++) r = r.Replace(words[i, 0], words[i, 1]);
-            r = Regex.Replace(Regex.Replace(r, @"\bWindows\b", "macOS"), @"\bPC(s?)\b", "Mac$1"); if (known.Count < 5000) known[s] = r; return r;
+            r = Regex.Replace(Regex.Replace(r, @"\bWindows\b", "macOS"), @"\bPC(s?)\b", "Mac$1"); r = Regex.Replace(r, @"(?<=Mac|macOS)(?=[\u4E00-\u9FFF])", " "); if (known.Count < 5000) known[s] = r; return r;
         }
     }
 }

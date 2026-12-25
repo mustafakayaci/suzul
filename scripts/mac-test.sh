@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."; export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 AV
 [ -f build/native/libsuzulmac.dylib ] || scripts/mac-native.sh || exit 1
 dotnet build src/Cli/Suzul.Mac.Cli.csproj -v q -nologo || exit 1; dotnet build tests/Mac/Suzul.Mac.Tests.csproj -v q -nologo || exit 1
 bin=build/Suzul.Mac.Tests/bin/Debug/net10.0; cp build/native/libsuzulmac.dylib "$bin/"; cp build/Suzul.Mac.Cli/bin/Debug/net10.0/suzul-cli* "$bin/"; logs=build/mac-logs; rm -rf "$logs"; mkdir -p "$logs"; bad=0; most=$(( $(sysctl -n hw.ncpu) + 1 ))
-suites=$(for f in tests/*Tests.cs; do n=$(basename "$f" .cs); case $n in Setup*|Ui*|Hooks*|Recorder*|Answer*|Character*|Season*|Placer*|Text*|Speech*|Codex*|Voice*) ;; *) echo "$n";; esac; done)
+suites=$(for f in tests/*Tests.cs tests/Mac/*Tests.cs; do n=$(basename "$f" .cs); case $n in MacLive*|Setup*|Ui*|Hooks*|Recorder*|Answer*|Character*|Season*|Placer*|Text*|Speech*|Codex*|Voice*) ;; *) echo "$n";; esac; done)
 one() { local n=$1; "$bin/suzul-tests" "$n" > "$logs/$n.txt" 2>&1 & local p=$!; ( sleep 170; kill -9 $p 2>/dev/null ) & local w=$!; wait $p; local r=$?; kill $w 2>/dev/null; [ $r -eq 0 ] || echo "$n" >> "$logs/failed"; }
 for n in $suites; do while [ "$(jobs -r | wc -l)" -ge "$most" ]; do sleep 0.2; done; one "$n" & done; wait
 for n in $suites; do grep -hE 'passed +[0-9]+ failed' "$logs/$n.txt" || echo "$n did not finish"; done

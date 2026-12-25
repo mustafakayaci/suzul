@@ -35,7 +35,7 @@ namespace Suzul
             if (ctrl && !alt) switch (main)
                 {
                     case 'Y': key = Code('Z'); modifiers = Command | Shift; return; case 'H': key = Code('F'); modifiers = Command | Option; if (Safety.IsBrowser(program)) { key = Code('Y'); modifiers = Command; } return;      // Command+H hides the program here
-                    case 0x24: key = 126; modifiers = Command | s; return; case 0x23: key = 125; modifiers = Command | s; return; case 0x25: case 0x27: case 8: case 0x2E: modifiers = Option | s; return;
+                    case 0x24: key = 126; modifiers = Command | s; return; case 0x23: key = 125; modifiers = Command | s; return; case 8: if (finder) { modifiers = Command; return; } modifiers = Option | s; return; case 0x25: case 0x27: case 0x2E: modifiers = Option | s; return;
                     case 9: modifiers = Control | s; return; case 0x73: key = Code('W'); modifiers = Command; return; case 'J': if (Safety.IsBrowser(program)) modifiers = Command | Shift; return; case 0x1B: modifiers = Command | Option; return;
                 }
             else if (alt && !ctrl) switch (main)

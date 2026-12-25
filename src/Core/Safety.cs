@@ -31,6 +31,15 @@ namespace Suzul
         // Built like a browser, but nothing is sent there: editors and players.
         static readonly HashSet<string> WebEditors = new HashSet<string>(new[] { "code", "code - insiders", "vscodium", "codium", "cursor", "windsurf", "obsidian", "logseq", "typora", "marktext", "zettlr", "joplin", "figma", "spotify", "deezer", "tidal", "epicgameslauncher", "githubdesktop", "postman" });
 
+#if MAC
+        // The same rules for the programs of a Mac. The names are those of Native.cs. Script Editor and Automator run any command, and Disk Utility erases disks.
+        static readonly Regex MacBlocked = Make(@"anahtar zinciri( erisimi)?|keychain access|schlusselbundverwaltung|parolalar|passwords|passworter|betik duzenleyici|script editor|skripteditor|disk izlencesi|disk utility|festplattendienstprogramm|iterm2?|ghostty|kitty|warp|hyper|tabby");
+        static Safety()
+        {
+            Blocked.UnionWith(new[] { "terminal", "iterm2", "keychain access", "passwords", "securityagent", "loginwindow", "script editor", "automator", "disk utility", "directory utility", "migration assistant" }); Browsers.UnionWith(new[] { "safari", "orion", "sigmaos" }); Talkers.UnionWith(new[] { "messages", "mail", "facetime", "spark", "spark desktop", "airmail", "mimestream", "canary mail", "superhuman", "texts" });
+        }
+#endif
+
         // Dangerous commands on normalised text (no accents, ı = i). Whole words only: "sil" but not "silindir", "ode" but not "odev".
         static readonly Regex Dangerous = Make(
             // send
@@ -88,7 +97,7 @@ namespace Suzul
         {
             string n = TextTools.Norm(name);
             if (kind == "edit" || kind == "tab" || kind == "combo") return false;
-            if ((n == "format" || n == "bicimlendir") && kind == "menu" && process != "explorer") return false;
+            if ((n == "format" || n == "bicimlendir") && kind == "menu" && process != "explorer" && process != "finder") return false;
             if (kind == "item" && (n.Split(' ').Length > 4 || Han.In(n) && n.Length > 14)) return false;         // a file or a message, not a command
             if ((process == "calculatorapp" || process == "applicationframehost") && Labels.Is("calculator", windowTitle)) return false;       // "Löschen" is the C key there
             if (IsDangerousName(name) || (typed && (AfterTyping.IsMatch(n) || Labels.Is("danger-typed", n)))) return true;
@@ -147,7 +156,7 @@ namespace Suzul
             if (keys.Contains(0x2E)) return Settings.L("Bir şeyi silebilir.", "It may delete something.");
             if ((alt || ctrl) && keys.Contains(0x73)) return Settings.L("Pencereyi veya sekmeyi kapatır.", "It closes a window or tab.");
             if (ctrl && (keys.Contains(0x57) || keys.Contains(0x51))) return Settings.L("Pencereyi veya sekmeyi kapatır.", "It closes a window or tab.");
-            if (ctrl && keys.Contains(0x44) && process == "explorer") return Settings.L("Seçili dosyayı siler.", "It deletes the selected file.");
+            if (ctrl && (keys.Contains(0x44) && process == "explorer" || keys.Contains(8) && process == "finder")) return Settings.L("Seçili dosyayı siler.", "It deletes the selected file.");
             if (alt && keys.Contains(0x53) && (canSend || EnterCanSend(process))) return Settings.L("İletiyi gönderebilir.", "It may send the message.");
             if (keys.Contains(0x0D) && (keys.Count > 1 || sendsOnEnter)) return Settings.L("Bir şeyi gönderebilir.", "It may send something.");
             return null;
@@ -180,6 +189,9 @@ namespace Suzul
         {
             string n = TextTools.Norm(appName);
             if (n == "") return false;
+#if MAC
+            if (MacBlocked.IsMatch(n)) return true;
+#endif
             Match m = BlockedApp.Match(n);
             // Short everyday words count only as the whole name ("Run", not "Temple Run").
             for (; m.Success; m = m.NextMatch()) if ((m.Value != "run" && m.Value != "calistir" && m.Value != "cmd" && m.Value != "keeper") || m.Value == n) return true;
