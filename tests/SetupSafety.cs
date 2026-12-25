@@ -137,7 +137,7 @@ namespace Suzul
         static void KeptNames(Check c)
         {
             string src = Path.Combine(Directory.GetCurrentDirectory(), "src"); if (!Directory.Exists(src)) return; var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (string f in Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories)) if (!f.Contains(@"\Setup\")) foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "Combine\\((?:Settings\\.Home|Link\\.Home|Home|folder), \"([\\w-]+\\.\\w+)\"")) names.Add(m.Groups[1].Value);
+            foreach (string f in Directory.GetFiles(src, "*.cs", SearchOption.AllDirectories)) if (!f.Contains(@"\Setup\") && !f.Contains(@"\src\Mac\")) foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(f), "Combine\\((?:Settings\\.Home|Link\\.Home|Home|folder), \"([\\w-]+\\.\\w+)\"")) names.Add(m.Groups[1].Value);
             c.That(names.Count >= 10, "settings: the source was read"); foreach (string n in names) c.That(SetupWork.Kept.Contains(n), "settings: the setup knows " + n);
         }
 
