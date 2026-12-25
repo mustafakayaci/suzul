@@ -23,12 +23,16 @@ func can(_ e: AXUIElement, _ name: String) -> Bool { var b: DarwinBoolean = fals
 func put(_ e: AXUIElement, _ name: String, _ v: CFTypeRef) -> Bool { AXUIElementSetAttributeValue(e, name as CFString, v) == .success }
 func actions(_ e: AXUIElement) -> [String] { var l: CFArray?; return AXUIElementCopyActionNames(e, &l) == .success ? (l as? [String]) ?? [] : [] }
 
-private var apps: [pid_t: AXUIElement] = [:]; private let appsLock = NSLock()
+private var apps: [pid_t: AXUIElement] = [:], told: [pid_t: Date] = [:]; private let appsLock = NSLock()
+private let chromes = ["com.google.Chrome", "com.microsoft.edgemac", "com.brave.", "com.vivaldi.", "com.operasoftware.", "company.thebrowser."]
+/// Programs built on Chromium describe their pages only when somebody says that he needs it. One that is just starting does not hear it yet, so in its first half minute it is told again every second.
 func program(_ pid: pid_t) -> AXUIElement {
-    appsLock.lock(); defer { appsLock.unlock() }; if let a = apps[pid] { return a }; let a = AXUIElementCreateApplication(pid); AXUIElementSetMessagingTimeout(a, 1.5)
-    // Programs built on Chromium describe their pages only when somebody says that he needs it.
-    AXUIElementSetAttributeValue(a, "AXManualAccessibility" as CFString, kCFBooleanTrue); if let b = NSRunningApplication(processIdentifier: pid)?.bundleIdentifier, b.hasPrefix("com.google.Chrome") || b.hasPrefix("com.microsoft.edgemac") || b.hasPrefix("com.brave.") || b.hasPrefix("com.vivaldi.") || b.hasPrefix("com.operasoftware.") || b.hasPrefix("company.thebrowser.") { AXUIElementSetAttributeValue(a, "AXEnhancedUserInterface" as CFString, kCFBooleanTrue) }
-    if apps.count > 300 { apps.removeAll() }; apps[pid] = a; return a
+    appsLock.lock(); let known = apps[pid], a = known ?? AXUIElementCreateApplication(pid), last = told[pid]
+    if known == nil { AXUIElementSetMessagingTimeout(a, 1.5); if apps.count > 300 { apps.removeAll(); told.removeAll() }; apps[pid] = a }
+    let now = Date(), again = last == nil || last! != .distantFuture && now.timeIntervalSince(last!) > 1; if again { told[pid] = now }; appsLock.unlock(); if !again { return a }
+    let r = NSRunningApplication(processIdentifier: pid); AXUIElementSetAttributeValue(a, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+    if let b = r?.bundleIdentifier, chromes.contains(where: { b.hasPrefix($0) }) { AXUIElementSetAttributeValue(a, "AXEnhancedUserInterface" as CFString, kCFBooleanTrue) }
+    if r?.launchDate == nil || now.timeIntervalSince(r!.launchDate!) > 30 { appsLock.lock(); told[pid] = .distantFuture; appsLock.unlock() }; return a
 }
 
 // ---- windows
