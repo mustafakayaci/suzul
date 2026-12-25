@@ -2,6 +2,7 @@ name: Mac
 on:
   push: { branches: [mac] }
 permissions: { contents: read }
+concurrency: { group: mac, cancel-in-progress: true }
 jobs:
   build:
     runs-on: macos-15
@@ -12,15 +13,21 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with: { dotnet-version: 10.0.x }
-      - name: Build the native part
-        run: scripts/mac-native.sh
       - name: Build and test
-        env: { SUZUL_PICTURES: "${{ github.workspace }}/build/pictures" }
-        run: scripts/mac-test.sh live
+        run: scripts/mac-ci.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
-        with:
-          name: mac
-          path: |
-            build/pictures
-            build/mac-logs
+        with: { name: report, path: build/report }
+  # While the Mac version is being made: the report as notes of the run, which can be read without signing in.
+  report:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: report, path: out }
+      - run: tar -cJf report.tar.xz -C out . && python3 scripts/mac-say.py report.tar.xz ${{ matrix.part }} 0
+      - run: python3 scripts/mac-say.py report.tar.xz ${{ matrix.part }} 30
