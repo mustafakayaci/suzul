@@ -19,7 +19,9 @@ hear() { say -v Yelda -o build/ses.wav --data-format=LEI16@16000 "hesap makinesi
 # Signed as a release is, with a certificate that only this run knows.
 cert() { local t="${RUNNER_TEMP:-/tmp}"; rm -rf "$t/cert"; scripts/mac-make-cert.sh "$t/cert" && MAC_CERT_P12=$(cat "$t/cert/MAC_CERT_P12.txt") MAC_CERT_PASSWORD=$(cat "$t/cert/MAC_CERT_PASSWORD.txt") RUNNER_TEMP="$t" GITHUB_ENV="$t/cert/env" scripts/mac-cert.sh && MAC_CERT=$(sed -n 's/^MAC_CERT=//p' "$t/cert/env") && export MAC_CERT; }
 if [ "$what" != test ]; then step cert cert
-step voice scripts/mac-voice.sh && step app scripts/mac-app.sh $kind && { step program limit 240 try_program; pkill -x Suzul; step hear limit 120 hear; pkill whisper-server; tail -60 "$r/program.txt" "$r/hear.txt"; }; fi
+step voice scripts/mac-voice.sh && step app scripts/mac-app.sh $kind && { step program limit 240 try_program; pkill -x Suzul; step hear limit 120 hear; pkill whisper-server; tail -60 "$r/program.txt" "$r/hear.txt"; }
+  # The other kind of Mac is only packed here: one Mac has to be able to make both downloads.
+  other=arm64; [ $kind = arm64 ] && other=x64; step other scripts/mac-app.sh $other; fi
 if [ -d build/mac-logs ]; then mkdir -p "$r/logs"; for f in build/mac-logs/*.txt; do grep -q 'FAILED\|crashed' "$f" && head -c 30000 "$f" > "$r/logs/$(basename "$f")"; done; fi
 for p in build/pictures/*; do case $p in (*look-de*|*look-zh*|*look-en*) continue;; esac; [ -f "$p" ] && sips -Z 1000 -s format jpeg -s formatOptions 32 "$p" --out "$r/$(basename "${p%.*}" | tr -c 'A-Za-z0-9._\n-' -).jpg" > /dev/null; done; ls -la "$r"
 exit $bad
