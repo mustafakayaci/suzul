@@ -38,7 +38,7 @@ private func follow() {
 }
 @_cdecl("sz_other") public func sz_other() -> Int32 { onMain { follow(); return Int32(other) } }
 /// The keyboard goes back to that program.
-@_cdecl("sz_give_back") public func sz_give_back() { onMain { follow(); if other != 0, let a = NSRunningApplication(processIdentifier: other), !a.isTerminated { a.activate(options: []) } else { NSApplication.shared.hide(nil); NSApplication.shared.unhideWithoutActivation() } } }
+@_cdecl("sz_give_back") public func sz_give_back() { onMain { follow(); if other != 0, let a = NSRunningApplication(processIdentifier: other), !a.isTerminated { _ = put(program(other), kAXFrontmostAttribute, kCFBooleanTrue); a.activate(options: []) } else { NSApplication.shared.hide(nil); NSApplication.shared.unhideWithoutActivation() } } }
 
 // ---- Esc, which belongs to every other program: it is taken only while there is something to stop
 private var tap: CFMachPort?, stop: (@convention(c) () -> Void)?, wanted = false, down = false

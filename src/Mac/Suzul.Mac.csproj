@@ -12,7 +12,7 @@
     <EnableDefaultItems>false</EnableDefaultItems>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <DefineConstants>$(DefineConstants);MAC</DefineConstants>
-    <NoWarn>CS1591;SYSLIB0014;CA1416;CS0162;CS0649;CS0414;CS0169</NoWarn>
+    <NoWarn>CS1591;SYSLIB0014;CA1416;CS0162;CS0649;CS0414;CS0169;CS0618</NoWarn>
     <InvariantGlobalization>false</InvariantGlobalization>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

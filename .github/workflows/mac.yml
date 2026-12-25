@@ -35,5 +35,5 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: "report-${{ matrix.os }}", path: out }
-      - run: tar -cJf report.tar.xz -C out . && python3 scripts/mac-say.py report.tar.xz ${{ matrix.part }} 0
-      - run: python3 scripts/mac-say.py report.tar.xz ${{ matrix.part }} 30
+      - run: tar -cJf report.tar.xz -C out . && python3 scripts/mac-say.py report.tar.xz ${{ matrix.part }} 0 ${{ matrix.os }}
+      - run: python3 scripts/mac-say.py report.tar.xz ${{ matrix.part }} 30 ${{ matrix.os }}

@@ -19,7 +19,8 @@ namespace Suzul
         void Touched() { lastInput = Environment.TickCount64; }
         static bool Try(Action work, int ms, Func<bool> cancelled) { try { return Patient.Run(work, ms, cancelled); } catch (InvalidOperationException) { return false; } catch (TimeoutException) { return false; } }
 
-        public virtual int Patience(int ms) { return ms; }
+        /// <summary>Changing to another space or out of full screen is a movement that takes its time.</summary>
+        public virtual int Patience(int ms) { return ms * 2; }
         public virtual bool UserActive(int ms) { return Native.IdleMs() < ms && Environment.TickCount64 - lastInput > ms; }
 
         // ---- windows

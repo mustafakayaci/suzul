@@ -2,7 +2,7 @@
   <!-- The tests that need no Windows, against the Mac version. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><AssemblyName>suzul-tests</AssemblyName><RootNamespace>Suzul</RootNamespace><LangVersion>latest</LangVersion><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings>
-    <EnableDefaultItems>false</EnableDefaultItems><AllowUnsafeBlocks>true</AllowUnsafeBlocks><DefineConstants>$(DefineConstants);MAC</DefineConstants><NoWarn>CS1591;SYSLIB0014;CA1416;CS0162;CS0649;CS0414;CS0169;SYSLIB0050;SYSLIB0051</NoWarn><SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableDefaultItems>false</EnableDefaultItems><AllowUnsafeBlocks>true</AllowUnsafeBlocks><DefineConstants>$(DefineConstants);MAC</DefineConstants><NoWarn>CS1591;SYSLIB0014;CA1416;CS0162;CS0649;CS0414;CS0169;SYSLIB0050;SYSLIB0051;CS0618;SYSLIB0057</NoWarn><SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <Root>..\..\</Root>
   </PropertyGroup>
   <ItemGroup>
