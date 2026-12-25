@@ -74,13 +74,20 @@ func window(_ n: Int64) -> (AXUIElement, pid_t)? {
     guard let (w, p) = window(h) else { return false }; let a = NSRunningApplication(processIdentifier: p); if a?.isHidden == true { a?.unhide() }; if flag(get(w, kAXMinimizedAttribute)) == true { _ = put(w, kAXMinimizedAttribute, kCFBooleanFalse) }
     _ = put(w, kAXMainAttribute, kCFBooleanTrue); AXUIElementPerformAction(w, kAXRaiseAction as CFString); let front = put(program(p), kAXFrontmostAttribute, kCFBooleanTrue); return a?.activate(options: []) ?? false || front
 }
-/// 6 minimize, 9 and 4 bring back, 3 fill the screen
+private var smaller: [CGWindowID: CGRect] = [:]; private let smallerLock = NSLock()                        // where a window was before it filled the screen; macOS does not tell
+private func keep(_ id: CGWindowID, _ r: CGRect) { smallerLock.lock(); if smaller.count > 300 { smaller.removeAll() }; smaller[id] = r; smallerLock.unlock() }
+private func kept(_ id: CGWindowID) -> CGRect? { smallerLock.lock(); defer { smallerLock.unlock() }; return smaller.removeValue(forKey: id) }
+/// As large as the screen has room for. Programs that take only whole lines of text stay a little smaller. Native.IsZoomed asks the same.
+private func fills(_ r: CGRect, _ s: CGRect) -> Bool { abs(r.minX - s.minX) <= 4 && abs(r.minY - s.minY) <= 4 && abs(r.width - s.width) <= 24 && abs(r.height - s.height) <= 24 }
+/// 6 minimize, 9 and 4 bring back: one step at a time, from the Dock, from full screen or from filling the screen; 3 fill the screen
 @_cdecl("sz_show") public func sz_show(_ h: Int64, _ how: Int32) -> Bool {
     guard let (w, p) = window(h) else { return false }; let a = NSRunningApplication(processIdentifier: p)
     switch how {
     case 6: return put(w, kAXMinimizedAttribute, kCFBooleanTrue)
-    case 3: if flag(get(w, kAXMinimizedAttribute)) == true { _ = put(w, kAXMinimizedAttribute, kCFBooleanFalse) }; guard let f = frame(w), let s = workArea(f) else { return false }; return place(w, s, true)
-    default: if a?.isHidden == true { a?.unhide() }; if flag(get(w, "AXFullScreen")) == true { return put(w, "AXFullScreen", kCFBooleanFalse) }; return flag(get(w, kAXMinimizedAttribute)) == true ? put(w, kAXMinimizedAttribute, kCFBooleanFalse) : true
+    case 3: if flag(get(w, kAXMinimizedAttribute)) == true { _ = put(w, kAXMinimizedAttribute, kCFBooleanFalse) }; guard let f = frame(w), let s = workArea(f) else { return false }; if !fills(f, s) { keep(number(w), f) }; return place(w, s, true)
+    default: if a?.isHidden == true { a?.unhide() }; if flag(get(w, "AXFullScreen")) == true { return put(w, "AXFullScreen", kCFBooleanFalse) }; if flag(get(w, kAXMinimizedAttribute)) == true { return put(w, kAXMinimizedAttribute, kCFBooleanFalse) }
+        guard let f = frame(w), let s = workArea(f), fills(f, s) else { return true }; let old = kept(number(w)), middle = CGRect(x: s.minX + s.width / 6, y: s.minY + s.height / 8, width: s.width * 2 / 3, height: s.height * 3 / 4)
+        return place(w, old != nil && s.intersects(old!) ? old! : middle, true)
     }
 }
 func workArea(_ f: CGRect) -> CGRect? {

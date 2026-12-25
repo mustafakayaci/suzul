@@ -67,7 +67,7 @@ namespace Suzul
         {
             public readonly List<string> Did = new List<string>(); public int? Loud = 50; public int Level = 50, Stubborn; public bool NoScreen, Dark, NoBattery, Net = true; public bool? Web = true; public int Charge = 64, Left = 5400; public bool Plug; public long Items = 3; public double Up = 97320;
             public override int? Loudness() { return Loud; } public override List<int> Brightness(Func<int, int> to, out int failed) { failed = NoScreen ? 1 : Stubborn; if (NoScreen) return new List<int>(); Level = Math.Max(0, Math.Min(100, to(Level))); Did.Add("light " + Level); return new List<int> { Level }; }
-            public override void Lock() { Did.Add("lock"); } public override bool SleepsWithScreen { get { return Dark; } } public override void Sleep() { Did.Add("sleep"); } public override void ScreenOff() { Did.Add("dark"); } public override long InBin(out double bytes) { bytes = 2.5 * 1073741824; return Items; } public override bool EmptyBin() { Did.Add("bin"); Items = 0; return true; } public override string Picture() { Did.Add("picture"); return @"C:\x\Ekran görüntüsü 2026-03-04 140500.png"; }
+            public override void Lock() { Did.Add("lock"); } public override bool SleepsWithScreen { get { return Dark; } } public override void Sleep() { Did.Add("sleep"); } public override void ScreenOff() { Did.Add("dark"); } public override long InBin(out double bytes) { bytes = 2.5 * 1073741824; return Items; } public override bool EmptyBin() { Did.Add("bin"); Items = 0; return true; } public override string Picture() { Did.Add("picture"); return Pictures + "Ekran görüntüsü 2026-03-04 140500.png"; }
             public override bool Battery(out int percent, out bool plugged, out int left) { percent = Charge; plugged = Plug; left = Left; return !NoBattery; } public override List<DiskSpace> Disks() { return new List<DiskSpace> { new DiskSpace { Name = "C", Free = 120.7 * 1073741824, Total = 930.0 * 1073741824 }, new DiskSpace { Name = "D", Free = 20.0 * 1073741824, Total = 1863.0 * 1073741824 } }; }
             public override bool? Internet(out bool network) { network = Net; return Web; } public override List<string> Addresses() { return Net ? new List<string> { "192.168.1.20" } : new List<string>(); } public override double UpSeconds() { return Up; }
         }
@@ -230,7 +230,8 @@ namespace Suzul
             public string Say(string words) { rig.Yes = Yes; string s = rig.Say(words); Asked.Clear(); Asked.AddRange(rig.Asked); return s; } public string All { get { return string.Join("|", Told.ToArray()); } } public void Dispose() { rig.Dispose(); }
         }
 
-        const string D = @"C:\Users\x\Downloads\";
+        static readonly bool slash = Path.DirectorySeparatorChar == '/';
+        static readonly string D = slash ? "/Users/x/Downloads/" : @"C:\Users\x\Downloads\", V = slash ? "/Users/x/Movies/" : @"C:\Users\x\Videos\", Pictures = slash ? "/Users/x/Pictures/" : @"C:\x\";
         static void Downloads(Check c)
         {
             using (var s = new Scene()) { c.Equal("Şu an süren bir indirme göremiyorum. Bir programın içinde iniyorsa o pencere öndeyken “bu bitince haber ver” de.", s.Say("indirme bitince haber ver"), "download: nothing to watch is said"); c.That(!s.W.Any, "download: and nothing is watched"); }
@@ -251,7 +252,6 @@ namespace Suzul
             using (var s = new Scene()) { s.S.Disk[D + "a.zip.crdownload"] = 1000; s.Say("indirme bitince haber ver"); s.Pass(200); c.Equal("İndirme bir süredir ilerlemiyor. İzlemeye devam ediyorum.", s.All, "download: stuck, said once"); s.S.Disk.Remove(D + "a.zip.crdownload"); s.S.Disk[D + "a.zip"] = 1000; s.Pass(2); c.Equal(2, s.Told.Count, "download: and still watched"); }
         }
 
-        const string V = @"C:\Users\x\Videos\";
         static void Renders(Check c)
         {
             using (var s = new Scene()) { c.Equal("Şu an süren bir render göremiyorum.", s.Say("render bitince söyle"), "render: nothing runs"); c.Equal("Premiere Pro açık değil.", s.Say("Premiere bitince haber ver"), "render: not open"); }
@@ -377,7 +377,7 @@ namespace Suzul
             using (var s = new Sights())
             {
                 var all = s.Programs(); int me = Process.GetCurrentProcess().Id; Proc own = all.Find(delegate(Proc p) { return p.Id == me; }); c.That(own != null && own.Name == Process.GetCurrentProcess().ProcessName.ToLowerInvariant() && own.Parent > 0, "real: this program among " + all.Count); double a = s.Processor(me); var w = Stopwatch.StartNew(); while (w.ElapsedMilliseconds < 120) { } c.That(a > 0 && s.Processor(me) - a > 0.05, "real: its work"); int? code; c.That(!s.Ended(me, out code), "real: it runs");
-                using (var p = Process.Start(new ProcessStartInfo("cmd.exe", "/c exit 3") { CreateNoWindow = true, UseShellExecute = false })) { s.Processor(p.Id); p.WaitForExit(); c.That(s.Ended(p.Id, out code) && (code == 3 || code == null), "real: how a program ended: " + code); }
+                using (var p = Process.Start(new ProcessStartInfo(slash ? "/bin/sh" : "cmd.exe", slash ? "-c \"exit 3\"" : "/c exit 3") { CreateNoWindow = true, UseShellExecute = false })) { s.Processor(p.Id); p.WaitForExit(); c.That(s.Ended(p.Id, out code) && (code == 3 || code == null), "real: how a program ended: " + code); }
                 string file = Path.Combine(folder, "film.mp4"); using (var f = new FileStream(file, FileMode.Create, FileAccess.Write, FileShare.Read)) { f.Write(new byte[70000], 0, 70000); f.Flush(true); c.Equal(70000L, s.SizeOf(file), "real: the size while it is written"); var u = s.UsersOf(file); c.That(u != null && u.Contains(me), "real: who writes it"); } var after = s.UsersOf(file); c.That(after != null && !after.Contains(me), "real: nobody any more"); c.Equal(-1L, s.SizeOf(file + "x"), "real: no such file");
                 s.Unfinished(); s.FreshMedia(); s.Copying(); long at = -1; s.Log(ref at); c.That(true, "real: looks at the folders and the log without a fault");
                 // what a look at a render costs, over and over, against the time between two looks

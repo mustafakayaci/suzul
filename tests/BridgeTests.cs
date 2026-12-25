@@ -21,13 +21,13 @@ namespace Suzul
 
         sealed class Eyes : IEyes
         {
-            public volatile int DescribeMs; public int Captures;
+            public volatile int DescribeMs, Described; public int Captures;
             readonly object gate = new object(); IntPtr target = new IntPtr(100);
             public IntPtr Target { get { lock (gate) return target; } set { lock (gate) target = value; } }
             public CaptureInfo LastCapture { get { return new CaptureInfo { Width = 1600, Height = 900, ImageWidth = 1280, ImageHeight = 720 }; } }
             public List<UiElement> List(bool includeText) { return new List<UiElement> { new UiElement { Name = "Kaydet", Kind = "button" }, new UiElement { Name = "Gizli", Kind = "edit", IsPassword = true } }; }
             public UiElement Find(string name, bool editOnly, int timeoutMs, Func<bool> cancelled) { return null; }
-            public string Describe() { if (DescribeMs > 0) Thread.Sleep(DescribeMs); return "WINDOW: Çizim [test]\nELEMENTS: Kaydet"; }
+            public string Describe() { Described++; if (DescribeMs > 0) Thread.Sleep(DescribeMs); return "WINDOW: Çizim [test]\nELEMENTS: Kaydet"; }
             public byte[] Capture(int maxEdge) { Interlocked.Increment(ref Captures); return new byte[] { 0xFF, 0xD8, 1, 2, 3, 0xFF, 0xD9 }; }
             public List<IntPtr> Windows(string programName) { return new List<IntPtr>(); }
             public List<string> OpenWindowNames() { return new List<string> { "Chrome", "Not Defteri" }; }
@@ -320,9 +320,9 @@ namespace Suzul
             {
                 var stop = new CancellationTokenSource(); var w = Task.Factory.StartNew(() => { try { return r.A.Wait(5000, stop.Token); } catch (OperationCanceledException) { return "gone"; } }, TaskCreationOptions.LongRunning); Thread.Sleep(20); stop.Cancel(); c.Equal("gone", Get(w), "caller hung up");
                 // Hang up while the window is being read, which is the last moment before the text leaves.
-                r.Eyes.DescribeMs = 60; stop = new CancellationTokenSource(); w = Task.Factory.StartNew(() => { try { return r.A.Wait(5000, stop.Token); } catch (OperationCanceledException) { return "gone"; } }, TaskCreationOptions.LongRunning); Thread.Sleep(20);
-                r.A.Submit("kaybolmasın", InputSource.Typed); Thread.Sleep(30); stop.Cancel(); c.Equal("gone", Get(w), "hung up during hand-over"); r.Eyes.DescribeMs = 0; c.That(Get(r.Wait(3000)).StartsWith("COMMAND: kaybolmasın"), "the command went back to the queue");
-                r.Eyes.DescribeMs = 60; r.A.Stop(""); w = r.Wait(3000); Thread.Sleep(10); r.A.Submit("vazgeçilen", InputSource.Typed); Thread.Sleep(30); r.A.Submit("asıl istenen", InputSource.Typed); string t = Get(w); c.That(t.StartsWith("STOPPED: the user gave a new command.\nCOMMAND: asıl istenen"), "ended while it was read: " + t);
+                r.Eyes.DescribeMs = 250; stop = new CancellationTokenSource(); w = Task.Factory.StartNew(() => { try { return r.A.Wait(5000, stop.Token); } catch (OperationCanceledException) { return "gone"; } }, TaskCreationOptions.LongRunning); Thread.Sleep(20);
+                int reads = r.Eyes.Described; r.A.Submit("kaybolmasın", InputSource.Typed); Until(() => r.Eyes.Described > reads); stop.Cancel(); c.Equal("gone", Get(w), "hung up during hand-over"); r.Eyes.DescribeMs = 0; c.That(Get(r.Wait(3000)).StartsWith("COMMAND: kaybolmasın"), "the command went back to the queue");
+                r.Eyes.DescribeMs = 250; r.A.Stop(""); w = r.Wait(3000); Thread.Sleep(10); reads = r.Eyes.Described; r.A.Submit("vazgeçilen", InputSource.Typed); Until(() => r.Eyes.Described > reads); r.A.Submit("asıl istenen", InputSource.Typed); string t = Get(w); c.That(t.StartsWith("STOPPED: the user gave a new command.\nCOMMAND: asıl istenen"), "ended while it was read: " + t);
             }
         }
 

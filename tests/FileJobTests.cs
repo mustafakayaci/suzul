@@ -22,15 +22,15 @@ namespace Suzul
             {
                 foreach (string d in new[] { "desktop", "downloads", "documents", "pictures", "videos", "music" }) Directory.CreateDirectory(In(d)); H = new Helpers(Path.Combine(Root, "home")); H.Follow.Clock = delegate { return Ms; }; H.Jobs.Folders = delegate(string w) { return Directory.Exists(In(w)) ? new List<string> { In(w) } : new List<string>(); }; I = new Intents(H);
             }
-            public string In(string where, string name = "") { return Path.Combine(Root, where, name); }
+            public string In(string where, string name = "") { return Path.Combine(Root, where, name.Replace('\\', Path.DirectorySeparatorChar)); }
             public void Put(string where, params string[] names) { for (int i = 0; i < names.Length; i++) { string p = In(where, names[i]); File.WriteAllText(p, names[i]); File.SetCreationTime(p, now.AddDays(-1).AddMinutes(i)); File.SetLastWriteTime(p, now.AddDays(-1).AddMinutes(i)); } }
             public string Say(string words)
             {
                 var x = new IntentContext { Now = now }; IntentResult r = I.Resolve(words, x); if (r.Act == null) return r.Plan ?? r.Reply ?? "-"; looked = 0; Asked = null; r = r.Act(new ActContext { Ask = delegate(string q) { Asked = q; return Yes; }, Cancelled = delegate { return CancelAfter >= 0 && ++looked > CancelAfter; } }) ?? new IntentResult(); return r.Plan ?? r.Reply ?? "-";
             }
-            public string All(string where) { return string.Join(",", Directory.GetFileSystemEntries(In(where), "*", SearchOption.AllDirectories).Where(File.Exists).Select(p => p.Substring(In(where).Length).TrimStart('\\').Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal)); }
+            public string All(string where) { return string.Join(",", Directory.GetFileSystemEntries(In(where), "*", SearchOption.AllDirectories).Where(File.Exists).Select(p => p.Substring(In(where).Length).TrimStart('\\', '/').Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal)); }
             /// <summary>Every file still has what was in it when it was made: its first name.</summary>
-            public bool Whole(int count) { string[] f = Directory.GetFiles(Root, "*", SearchOption.AllDirectories).Where(p => p.IndexOf("\\home\\", StringComparison.Ordinal) < 0).ToArray(); return f.Length == count && f.Select(File.ReadAllText).Distinct().Count() == count; }
+            public bool Whole(int count) { string[] f = Directory.GetFiles(Root, "*", SearchOption.AllDirectories).Where(p => p.Replace('\\', '/').IndexOf("/home/", StringComparison.Ordinal) < 0).ToArray(); return f.Length == count && f.Select(File.ReadAllText).Distinct().Count() == count; }
             public void Dispose() { H.Dispose(); }
         }
 

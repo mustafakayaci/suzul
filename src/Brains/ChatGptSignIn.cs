@@ -312,7 +312,7 @@ namespace Suzul
             try { keys.Wait(cancel); list = keys.Result; } catch (AggregateException) { }                       // it did not come while the user signed in: once more below
             Dictionary<string, object> key = list == null ? null : Fits(list, kid); if (key == null) key = Fits(Keys(cancel), kid);      // the key may have changed meanwhile
             if (key == null) throw Odd("no key for the ID token");
-            bool good; try { using (var rsa = new RSACng()) { byte[] n = Bytes(ChatGptWire.Text(key, "n")); if (n.Length < 256) throw Odd("the key is too short"); rsa.ImportParameters(new RSAParameters { Modulus = n, Exponent = Bytes(ChatGptWire.Text(key, "e")) }); good = rsa.VerifyData(Encoding.ASCII.GetBytes(p[0] + "." + p[1]), sign, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1); } }
+            bool good; try { using (RSA rsa = NewRsa(2048)) { byte[] n = Bytes(ChatGptWire.Text(key, "n")); if (n.Length < 256) throw Odd("the key is too short"); rsa.ImportParameters(new RSAParameters { Modulus = n, Exponent = Bytes(ChatGptWire.Text(key, "e")) }); good = rsa.VerifyData(Encoding.ASCII.GetBytes(p[0] + "." + p[1]), sign, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1); } }
             catch (CryptographicException e) { throw new ModelException(ModelTrouble.Other, Odd("").Message, 0, e); } catch (FormatException) { throw Odd("the key is not base64url"); }
             if (!good) throw Odd("the signature of the ID token is wrong");
             if (ChatGptWire.Text(body, "iss") != Places.Issuer) throw Odd("the ID token has another issuer");
@@ -454,6 +454,11 @@ namespace Suzul
         static string Esc(string s) { return Uri.EscapeDataString(s); }
         static string Random(int bytes) { var b = new byte[bytes]; using (var r = RandomNumberGenerator.Create()) r.GetBytes(b); return Url(b); }
         internal static string Url(byte[] b) { return Convert.ToBase64String(b).TrimEnd('=').Replace('+', '-').Replace('/', '_'); }
+#if MAC
+        internal static RSA NewRsa(int bits) { return RSA.Create(bits); }
+#else
+        internal static RSA NewRsa(int bits) { return new RSACng(bits); }
+#endif
         static byte[] Bytes(string s) { s = s.Replace('-', '+').Replace('_', '/'); return Convert.FromBase64String(s.PadRight((s.Length + 3) / 4 * 4, '=')); }
         internal static string Challenge(string verifier) { using (var h = SHA256.Create()) return Url(h.ComputeHash(Encoding.UTF8.GetBytes(verifier))); }
         /// <summary>Takes the same time however much of it is right.</summary>

@@ -69,7 +69,7 @@ namespace Suzul
         /// <summary>OpenAI and the browser of the user, each part of it can be spoiled by a test.</summary>
         sealed class World : IDisposable
         {
-            public readonly Server Net = new Server(); public readonly ChatGptSignIn Who; public readonly RSACng Key = new RSACng(2048); public string Kid = "k1", Sub = "user-1", Email = "deneme@example.com", Issued = "oaiapp_first", Scope = "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct";
+            public readonly Server Net = new Server(); public readonly ChatGptSignIn Who; public readonly RSA Key = ChatGptSignIn.NewRsa(2048); public string Kid = "k1", Sub = "user-1", Email = "deneme@example.com", Issued = "oaiapp_first", Scope = "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct";
             public string Link, Page, Answer; public Dictionary<string, string> Asked; public Func<Dictionary<string, object>, Dictionary<string, object>> Claims = x => x; public Func<string, string> Token = x => x; public Action<string> Before = delegate { }; public bool Silent;
             public int Number, Life = 3600; public string LiveAccess = "", LiveRefresh = ""; public Action<Request> Tokens, Respond, List, Revoke; public long Shift; public int KeyReads;
             public World(bool fresh = true)

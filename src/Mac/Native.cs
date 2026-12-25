@@ -45,7 +45,7 @@ namespace Suzul
         /// <summary>Full screen, or as large as the screen has room for.</summary>
         public static bool IsZoomed(IntPtr h)
         {
-            Rect r; int p, b; if (!Info(h, out r, out p, out b) || (b & Minimized) != 0) return false; if ((b & FullScreen) != 0) return true; foreach (ScreenArea s in new Placer().Screens()) if (Math.Abs(r.X - s.Work.X) <= 4 && Math.Abs(r.Y - s.Work.Y) <= 4 && Math.Abs(r.Width - s.Work.Width) <= 8 && Math.Abs(r.Height - s.Work.Height) <= 8) return true; return false;
+            Rect r; int p, b; if (!Info(h, out r, out p, out b) || (b & Minimized) != 0) return false; if ((b & FullScreen) != 0) return true; foreach (ScreenArea s in new Placer().Screens()) if (Math.Abs(r.X - s.Work.X) <= 4 && Math.Abs(r.Y - s.Work.Y) <= 4 && Math.Abs(r.Width - s.Work.Width) <= 24 && Math.Abs(r.Height - s.Work.Height) <= 24) return true; return false;
         }
         internal static bool Has(IntPtr h, int bit) { Rect r; int p, b; return Info(h, out r, out p, out b) && (b & bit) != 0; }
         internal static Rect Area(IntPtr h) { Rect r; int p, b; return Info(h, out r, out p, out b) ? r : new Rect(0, 0, 0, 0); }

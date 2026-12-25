@@ -51,7 +51,11 @@ namespace Suzul
                 l.IgnoreWriteExceptions = false;
                 try { l.Start(); }
                 catch (HttpListenerException) { l.Close(); if (tries >= 20) throw; continue; }   // someone took the port in between
+#if MAC
+                l.TimeoutManager.DrainEntityBody = TimeSpan.FromSeconds(10);       // the listener of .NET outside Windows has only this one and throws at the others
+#else
                 l.TimeoutManager.EntityBody = l.TimeoutManager.DrainEntityBody = l.TimeoutManager.HeaderWait = TimeSpan.FromSeconds(10);
+#endif
                 listener = l; Port = port; break;
             }
             WriteFile();

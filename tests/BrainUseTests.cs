@@ -183,7 +183,7 @@ namespace Suzul
         {
             var shell = new Shell(); BrainChoice.Service = "gemini";
             using (var a = new Assistant(new Eyes(), new Hands(), new Intents(), new PlanMemory(), shell, new Speaker()) { Foreground = delegate { return new IntPtr(1); }, NoBrainMs = 40 }) { a.Submit("bir iş", InputSource.Typed); c.That(Until(() => shell.Finals == 1) && shell.Last.Contains("Gemini hazır değil") && !shell.Last.Contains("Claude"), "the brain in use is named: " + shell.Last); }
-            BrainChoice.Service = "local"; Settings.Current.Language = "en"; c.That(BrainNames.Within == "the model on your PC" && BrainNames.Now == "The model on your PC", "in the middle of a sentence it is written small"); Settings.Current.Language = "tr"; BrainChoice.Service = "claude";
+            string pc = BrainManual.Computer.Replace("Windows ", ""); BrainChoice.Service = "local"; Settings.Current.Language = "en"; c.That(BrainNames.Within == "the model on your " + pc && BrainNames.Now == "The model on your " + pc, "in the middle of a sentence it is written small"); Settings.Current.Language = "tr"; BrainChoice.Service = "claude";
         }
 
         // ---------------------------------------------------------------- the bar

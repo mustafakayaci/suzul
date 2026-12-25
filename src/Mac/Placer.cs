@@ -22,7 +22,7 @@ namespace Suzul
         public virtual void Put(IntPtr h, Rect outer, bool size) { Mac.Place(h.ToInt64(), outer, size); Native.Stale(); }
         public virtual void SetOnTop(IntPtr h, bool on) { }
         public virtual PlacedWindow Save(IntPtr h) { return new PlacedWindow { Handle = h, Outer = Outer(h), Minimized = Native.IsIconic(h), Maximized = Native.IsZoomed(h) }; }
-        public virtual void Restore(PlacedWindow s) { if (s.Minimized) { Mac.Show(s.Handle.ToInt64(), Native.SW_MINIMIZE); return; } Mac.Show(s.Handle.ToInt64(), Native.SW_RESTORE); Put(s.Handle, s.Outer, true); }
+        public virtual void Restore(PlacedWindow s) { if (s.Minimized) { Mac.Show(s.Handle.ToInt64(), Native.SW_MINIMIZE); return; } if (Native.IsIconic(s.Handle) || Native.Has(s.Handle, Native.FullScreen)) Mac.Show(s.Handle.ToInt64(), Native.SW_RESTORE); Put(s.Handle, s.Outer, true); }
         public virtual void UndoDesktop() { Mac.sz_unhide_all(); Native.Stale(); }
         public virtual List<IntPtr> Minimized(Func<IntPtr, bool> usable) { Native.Stale(); return Native.TopWindows().FindAll(h => Native.IsIconic(h) && usable(h)); }
     }
