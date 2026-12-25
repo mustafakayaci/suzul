@@ -108,4 +108,15 @@ Sign the files later if many people use them. A certificate costs money every ye
 4. If the look has changed: `.\scripts\make-pictures.ps1`.
 5. Commit, push, wait for green, then `git tag v1.3.0` and `git push origin v1.3.0`. Look at the draft, publish it.
 
+## The Mac version
+
+The same tag also makes `Suzul-1.3.0-mac-apple-silicon.dmg` and `Suzul-1.3.0-mac-intel.dmg` on a Mac of GitHub. The number for them stands in `src/Mac/Suzul.Mac.csproj`.
+
+**Once, before the first one:** macOS remembers permissions together with the signature of a program. Without a signature that stays the same, every update would lose them.
+
+1. In Git Bash: `bash scripts/mac-make-cert.sh ~/suzul-imza`. It makes a certificate in a folder outside of the repository. Keep this folder and show it to nobody.
+2. On GitHub under **Settings → Secrets and variables → Actions → New repository secret**: `MAC_CERT_P12` with the text from `MAC_CERT_P12.txt`, then `MAC_CERT_PASSWORD` with the one from `MAC_CERT_PASSWORD.txt`.
+
+This is no registration with Apple, so people still have to press **Open Anyway** once. An Apple developer account costs $99 a year; with it the warning would go.
+
 To make the files on your own PC instead: `.\scripts\package.ps1 -Version 1.3.0`. They stand in `release\` afterwards.
