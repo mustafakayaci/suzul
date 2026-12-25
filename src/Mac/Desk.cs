@@ -74,7 +74,22 @@ namespace Suzul
         {
             for (int i = 0; i < s.Length; i++) { if (!go()) return false; int n = char.IsHighSurrogate(s[i]) && i + 1 < s.Length ? 2 : 1; Mac.Letter(s.Substring(i, n)); i += n - 1; Touched(); Thread.Sleep(4); } return true;
         }
-        public virtual bool Insert(IntPtr h, string s) { return false; }        // some programs take a text this way and show nothing: it is pasted or typed
+        /// <summary>The whole text at once, where the box of a program takes it. Then macOS does not correct it on the way, as it does with typed words. False when it is not there afterwards: it is typed.</summary>
+        public virtual bool Insert(IntPtr h, string s)
+        {
+            if (s.Length < 2 || s.IndexOf('\t') >= 0 || IsWeb(h)) return false; bool did = false;
+            Try(delegate
+            {
+                var d = Mac.Focus(); if (d == null) return; long id = (long)Mac.Number(d, "id"); string role = Mac.Text(d, "role");
+                try
+                {
+                    if (role != "AXTextArea" && role != "AXTextField" || Mac.Flag(d, "pw") || !Mac.Flag(d, "write") || d.ContainsKey("class") || Mac.Text(d, "dom").Length > 0) return; string before = Mac.Read(id, ReadLimit); if (before == null || !Mac.Insert(id, s)) return; Touched();
+                    for (int i = 0; i < 20; i++) { string now = Mac.Read(id, ReadLimit); if (now != null && now != before) { did = true; return; } Thread.Sleep(10); }
+                    did = before.Contains(s);        // it stood there already and was replaced by itself
+                }
+                finally { Mac.Free(id); }
+            }, 2500, null); return did;
+        }
         public virtual void Keys(IList<ushort> keys) { MacKeys.Press(keys, Native.NameOf(Native.FrontPid())); Touched(); }
         public virtual void SelectAll(IntPtr h) { Keys(new ushort[] { 0x11, 0x41 }); }
         public virtual int KeyFor(char c, IntPtr h) { return MacKeys.For(c); }

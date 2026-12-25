@@ -57,7 +57,7 @@ namespace Suzul
         static void Writing(Check c)
         {
             var r = new Room(); Do(c, r, "open: TextEdit", "opens TextEdit"); Thread.Sleep(800); Do(c, r, "key: ctrl+n", "a new document"); Thread.Sleep(700);
-            Do(c, r, "type: Merhaba dünya, çığ öşü 😀", "writes"); string s = InBox(r); c.That(s != null && s.StartsWith("Merhaba dünya, çığ öşü 😀", StringComparison.Ordinal), "the text is there: [" + s + "]"); Picture("textedit");
+            Do(c, r, "type: Merhaba dünya, çığ öşü 😀 teh acn", "writes"); string s = InBox(r); c.That(s != null && s.StartsWith("Merhaba dünya, çığ öşü 😀 teh acn", StringComparison.Ordinal), "the text is there, and nobody corrected it: [" + s + "]"); Do(c, r, "key: enter\ntype: ikinci satır\nkey: ctrl+a", "a second line"); Picture("textedit");
             Do(c, r, "key: ctrl+a\nread: selection", "reads the selection"); PlanResult p = r.Hands.Run("key: ctrl+a\nread: selection", new PlanContext()); c.That((p.Read ?? "").Contains("çığ öşü"), "the selection: " + p.Read + " " + p.Error);
             Do(c, r, "replace: İkinci metin, daha uzun bir cümle.", "replaces it"); Thread.Sleep(200); c.That((InBox(r) ?? "").Contains("İkinci metin"), "the new text: " + InBox(r)); Do(c, r, "key: ctrl+z", "takes it back"); Do(c, r, "key: end\ntype:  Son.", "goes to the end"); c.That((InBox(r) ?? "").EndsWith("Son.", StringComparison.Ordinal), "at the end: " + InBox(r));
             c.That(r.Eyes.List(false).Count > 5, "controls of TextEdit: " + r.Eyes.List(false).Count);
