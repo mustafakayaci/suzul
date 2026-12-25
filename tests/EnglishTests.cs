@@ -37,7 +37,7 @@ namespace Suzul
         /// <summary>Everything Süzül has, connected as in Program.cs, on a PC that speaks English.</summary>
         sealed class Room : IDisposable
         {
-            readonly Helpers H; readonly Intents I;
+            public readonly Helpers H; readonly Intents I;
             public Room()
             {
                 string home = Path.Combine(Settings.Home, "english-" + Guid.NewGuid().ToString("N").Substring(0, 8)); H = new Helpers(home); I = new Intents(H);
@@ -147,10 +147,17 @@ namespace Suzul
             foreach (string file in new[] { "README.md|## Try saying|en", "README.tr.md|## Neler diyebilirsin?|tr" })
             {
                 string[] p = file.Split('|'); string text = File.ReadAllText(Path.Combine(repo, p[0])).Replace("\r", ""); int from = text.IndexOf(p[1], StringComparison.Ordinal), to = from < 0 ? -1 : text.IndexOf("\n## ", from + 5, StringComparison.Ordinal); c.That(to > 0, "the table of sentences in " + p[0]); if (to < 0) continue; int n = 0; Settings.Current.Language = p[2];
-                using (var r = new Room()) using (var turkish = new SentencesTests.Room()) foreach (string row in text.Substring(from, to - from).Split('\n').Where(x => x.StartsWith("|", StringComparison.Ordinal))) foreach (Match m in Regex.Matches(row.Split('|')[1], "“([^”]+)”"))
+                using (var r = new Room()) using (var turkish = new SentencesTests.Room())
+                    {
+                    foreach (Helpers h in new[] { r.H, turkish.H })          // what the user has saved and taught before these sentences make sense
+                    {
+                        h.Saved = new SavedTexts(Path.Combine(Settings.Home, "readme-" + Guid.NewGuid().ToString("N") + ".json")); foreach (string name in new[] { "signature", "address", "imzam", "adresim" }) h.Saved.Add(name, "x"); foreach (string name in new[] { "weekly report", "rapor hazırla" }) h.Routines.Teach(name, new List<LessonStep> { new LessonStep { Do = "open: Excel" } });
+                    }
+                    foreach (string row in text.Substring(from, to - from).Split('\n').Where(x => x.StartsWith("|", StringComparison.Ordinal))) foreach (Match m in Regex.Matches(row.Split('|')[1], "“([^”]+)”"))
                         {
                             string s = m.Groups[1].Value, at; if (!front.TryGetValue(s, out at)) at = ""; n++; string got = p[2] == "en" ? r.Of(at + s, InputSource.Typed) : turkish.Of(s, at.TrimEnd('@'), InputSource.Typed); c.That((got == "-") == brains.Contains("|" + s + "|"), p[0] + " says “" + s + "”: " + got);
                         }
+                    }
                 c.That(n > 15, "sentences in " + p[0] + ": " + n); Settings.Current.Language = "en";
             }
         }
