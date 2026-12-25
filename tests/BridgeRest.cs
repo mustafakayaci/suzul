@@ -29,7 +29,7 @@ namespace Suzul
             {
                 r.A.WakeMs = 60; r.A.NoBrainMs = 200; var w = Rest(r); Resting(r); r.A.Submit("uyanmayan", InputSource.Typed); Get(w); c.That(Until(() => !r.A.BrainConnected, 1000), "one that does not wake is not connected"); c.That(r.Finals(1) && r.Shell.Last.Key == StatusKind.Error && r.Shell.Last.Value.Contains("bağlı değil"), "and the user hears it: " + r.Shell.Last.Value);
                 r.A.NoBrainMs = 60000; r.A.Submit("geç uyanan", InputSource.Typed); Thread.Sleep(20); c.That(r.A.WakeFor("", 3000, CancellationToken.None).Text.StartsWith("COMMAND: geç uyanan"), "late is better than never"); r.A.Stop("");
-                r.A.NoBrainMs = 150; r.A.GraceMs = 1; Thread.Sleep(20); r.A.Submit("bağla dedi", InputSource.Typed); Thread.Sleep(40); r.A.ExpectBrain(); Thread.Sleep(250); c.That(r.A.Busy, "a command waits longer while the user connects Claude"); r.A.Stop("");
+                r.A.NoBrainMs = 600; r.A.GraceMs = 1; Thread.Sleep(20); r.A.Submit("bağla dedi", InputSource.Typed); Thread.Sleep(40); r.A.ExpectBrain(); Thread.Sleep(800); c.That(r.A.Busy, "a command waits longer while the user connects Claude"); r.A.Stop("");
             }
             using (var r = new Rig())
             {

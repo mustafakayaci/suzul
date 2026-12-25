@@ -57,8 +57,12 @@ func window(_ n: Int64) -> (AXUIElement, pid_t)? {
     return json(out.sorted { $0.0 < $1.0 }.map { $0.1 })
 }
 
+@_silgen_name("GetFrontProcess") private func FrontProcess(_ n: UnsafeMutablePointer<ProcessSerialNumber>) -> OSStatus
+@_silgen_name("GetProcessPID") private func PidOf(_ n: UnsafePointer<ProcessSerialNumber>, _ pid: UnsafeMutablePointer<pid_t>) -> OSStatus
+/// Chrome does not say that it is in front before somebody has asked it for its controls, and NSWorkspace knows it only after the main thread was idle. The window server always does.
+private func inFront() -> pid_t { var n = ProcessSerialNumber(), p: pid_t = 0; return FrontProcess(&n) == noErr && PidOf(&n, &p) == noErr && p > 0 ? p : NSWorkspace.shared.frontmostApplication?.processIdentifier ?? 0 }
 @_cdecl("sz_front") public func sz_front(_ pid: UnsafeMutablePointer<Int32>) -> Int64 {
-    var p: pid_t = 0; if let a = element(get(AXUIElementCreateSystemWide(), kAXFocusedApplicationAttribute)) { AXUIElementGetPid(a, &p) }; if p == 0 { p = NSWorkspace.shared.frontmostApplication?.processIdentifier ?? 0 }; pid.pointee = p; if p == 0 { return 0 }
+    var p: pid_t = 0; if let a = element(get(AXUIElementCreateSystemWide(), kAXFocusedApplicationAttribute)) { AXUIElementGetPid(a, &p) }; if p == 0 { p = inFront() }; pid.pointee = p; if p == 0 { return 0 }
     let a = program(p); if let w = element(get(a, kAXFocusedWindowAttribute)) ?? element(get(a, kAXMainWindowAttribute)) { return Int64(remember(w, p)) }; return 0
 }
 
