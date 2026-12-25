@@ -30,7 +30,7 @@ namespace Suzul
         {
             var clock = Stopwatch.StartNew(); try { work(c); } catch (Exception e) { c.That(false, name + " crashed: " + e); Picture(name); } Say(name + ": " + clock.ElapsedMilliseconds + " ms");
         }
-        static void Picture(string name) { string folder = Environment.GetEnvironmentVariable("SUZUL_PICTURES"); if (string.IsNullOrEmpty(folder)) return; Directory.CreateDirectory(folder); try { if (!Mac.SavePicture(Path.Combine(folder, name.Replace(' ', '-') + ".png"))) Say("no picture: " + name); } catch (Exception e) { Say("no picture: " + e.Message); } }
+        static void Picture(string name) { string folder = Environment.GetEnvironmentVariable("SUZUL_PICTURES"); if (string.IsNullOrEmpty(folder)) return; Directory.CreateDirectory(folder); try { if (!Mac.SavePicture(Path.Combine(folder, new string(name.Select(x => char.IsAsciiLetterOrDigit(x) ? x : '-').ToArray()) + ".png"))) Say("no picture: " + name); } catch (Exception e) { Say("no picture: " + e.Message); } }
 
         static void Pieces(Check c)
         {

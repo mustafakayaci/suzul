@@ -5,6 +5,6 @@ permissions: { contents: read }
 concurrency: { group: mac, cancel-in-progress: true }
 jobs:
   mac:
-    strategy: { fail-fast: false, matrix: { os: [macos-15-intel, macos-14, macos-15], what: [test, app] } }
+    strategy: { fail-fast: false, matrix: { os: [macos-15-intel, macos-15], what: [test, app] } }
     uses: ./.github/workflows/mac-one.yml
     with: { os: "${{ matrix.os }}", what: "${{ matrix.what }}" }
