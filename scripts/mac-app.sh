@@ -28,10 +28,13 @@ cat > "$app/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 plutil -lint "$app/Contents/Info.plist"; who=${MAC_CERT:--}
-# From the inside out: first every library and tool, then the program as a whole.
+# From the inside out: first what is in the folder of the program, then the program as a whole. macOS takes every file there for code, also the libraries of .NET and the
+# speech model, and a certificate signs the whole only when each of them has its own signature.
 # A second try, because codesign now and then trips over the clock of a machine that has just started.
 sign() { local i; for i in 1 2 3 4; do codesign --force --timestamp=none -s "$who" "$@" 2> "$stage/sign.txt" && return 0; sleep 3; done; cat "$stage/sign.txt"; return 1; }
-find "$bin" -type f \( -name '*.dylib' -o -name suzul-cli -o -name whisper-server -o -name createdump \) | while read -r f; do codesign --remove-signature "$f" 2> /dev/null || true; sign "$f"; done
+native() { find "$bin" -type f \( -name '*.dylib' -o -name suzul-cli -o -name whisper-server -o -name createdump \); }
+native | while read -r f; do codesign --remove-signature "$f" 2> /dev/null || true; sign "$f"; done
+rest=(); while IFS= read -r -d '' f; do rest+=("$f"); done < <(find "$bin" -type f ! -path "$bin/Suzul" ! -name '*.dylib' ! -name suzul-cli ! -name whisper-server ! -name createdump -print0); echo "${#rest[@]} other files"; sign "${rest[@]}"
 sign --identifier io.github.mustafakayaci.suzul "$app"; codesign --verify --deep --strict "$app"; rm -f "$stage/sign.txt"
 image=release/Suzul-$version-mac-$([ $kind = arm64 ] && echo apple-silicon || echo intel).dmg; rm -f "$image"; mkdir "$stage/image"; cp -R "$app" "$stage/image/"; ln -s /Applications "$stage/image/Applications"; hdiutil create -quiet -volname "Süzül $version" -srcfolder "$stage/image" -format UDZO "$image"; rm -rf "$stage/image" "$stage/files" "$stage/cli" "$icons"
 du -sh "$app" "$image"

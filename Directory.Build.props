@@ -3,5 +3,7 @@
   <PropertyGroup>
     <BaseIntermediateOutputPath>..\..\build\$(MSBuildProjectName)\obj\</BaseIntermediateOutputPath>
     <BaseOutputPath>..\..\build\$(MSBuildProjectName)\bin\</BaseOutputPath>
+    <!-- What .NET has only on Windows compiles and then throws on a Mac: an error at once. -->
+    <WarningsAsErrors>$(WarningsAsErrors);CA1416</WarningsAsErrors>
   </PropertyGroup>
 </Project>
