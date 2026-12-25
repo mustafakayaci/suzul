@@ -98,7 +98,7 @@ func place(_ w: AXUIElement, _ r: CGRect, _ size: Bool) -> Bool {
 @_cdecl("sz_window_at") public func sz_window_at(_ x: Double, _ y: Double, _ pid: UnsafeMutablePointer<Int32>, _ layer: UnsafeMutablePointer<Int32>) -> Int64 {
     for w in CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? [] {
         guard let b = w[kCGWindowBounds as String] as? NSDictionary, let r = CGRect(dictionaryRepresentation: b), r.contains(CGPoint(x: x, y: y)), let p = w[kCGWindowOwnerPID as String] as? pid_t, let id = w[kCGWindowNumber as String] as? Int64, (w[kCGWindowAlpha as String] as? Double ?? 1) > 0.05 else { continue }
-        let l = w[kCGWindowLayer as String] as? Int ?? 0, owner = w[kCGWindowOwnerName as String] as? String ?? ""; if p == getpid() && Overlays.has(id) || owner == "Window Server" { continue }; pid.pointee = p; layer.pointee = Int32(truncatingIfNeeded: l); return id
+        let l = w[kCGWindowLayer as String] as? Int ?? 0, owner = w[kCGWindowOwnerName as String] as? String ?? ""; if p == getpid() && (Overlays.has(id) || isAir(id, CGPoint(x: x, y: y))) || owner == "Window Server" { continue }; pid.pointee = p; layer.pointee = Int32(truncatingIfNeeded: l); return id
     }
     return 0
 }

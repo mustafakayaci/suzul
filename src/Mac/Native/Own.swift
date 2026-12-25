@@ -15,13 +15,15 @@ enum Overlays { private static var l = Set<Int64>(); private static let k = NSLo
 
 // ---- a window takes the mouse only where its card is; the rest of it is air
 private struct Solid { let window: NSWindow; var area: CGRect; var through: Bool }
-private var solids: [Int: Solid] = [:], watching = false
-private func aim() { let p = CGEvent(source: nil)?.location ?? .zero; for s in solids.values { let air = s.through || !s.area.contains(p); if s.window.ignoresMouseEvents != air { s.window.ignoresMouseEvents = air } } }
+private var solids: [Int: Solid] = [:], watching = false; private let solidLock = NSLock()
+/// A click at this point goes through that window of Süzül: there is nothing of it to see there.
+func isAir(_ n: Int64, _ p: CGPoint) -> Bool { solidLock.lock(); defer { solidLock.unlock() }; guard let s = solids[Int(n)] else { return false }; return s.through || !s.area.contains(p) }
+private func aim() { let p = CGEvent(source: nil)?.location ?? .zero; solidLock.lock(); let all = Array(solids.values); solidLock.unlock(); for s in all { let air = s.through || !s.area.contains(p); if s.window.ignoresMouseEvents != air { s.window.ignoresMouseEvents = air } } }
 /// The place that can be clicked, in points from the upper left of the main screen; an empty one: nothing.
 @_cdecl("sz_solid") public func sz_solid(_ w: UnsafeMutableRawPointer?, _ x: Double, _ y: Double, _ width: Double, _ height: Double, _ through: Bool) {
     guard let p = w else { return }
     onMain {
-        let n = Unmanaged<NSWindow>.fromOpaque(p).takeUnretainedValue(); solids[n.windowNumber] = Solid(window: n, area: CGRect(x: x, y: y, width: width, height: height), through: through)
+        let n = Unmanaged<NSWindow>.fromOpaque(p).takeUnretainedValue(); solidLock.lock(); solids[n.windowNumber] = Solid(window: n, area: CGRect(x: x, y: y, width: width, height: height), through: through); solidLock.unlock()
         if !watching {
             watching = true; let kinds: NSEvent.EventTypeMask = [.mouseMoved, .leftMouseDragged, .leftMouseUp, .rightMouseUp]; NSEvent.addGlobalMonitorForEvents(matching: kinds) { _ in aim() }
             NSEvent.addLocalMonitorForEvents(matching: kinds) { e in if NSEvent.pressedMouseButtons == 0 { aim() }; return e }
