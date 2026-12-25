@@ -1,0 +1,2 @@
+# limit <seconds> <command...>: macOS has no "timeout". A program that hangs is asked for its threads first, so that the log says where.
+limit() { local s=$1; shift; "$@" & local p=$!; ( trap 'kill $! 2>/dev/null; exit' TERM; sleep "$s" & wait $!; echo "did not finish within $s s"; sample $p 2 -mayDie 2>/dev/null | head -120; kill -9 $p 2>/dev/null ) & local w=$!; wait $p; local r=$?; kill $w 2>/dev/null; wait $w 2>/dev/null; return $r; }
