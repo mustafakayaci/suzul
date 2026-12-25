@@ -20,5 +20,5 @@ cert() { local t="${RUNNER_TEMP:-/tmp}"; rm -rf "$t/cert"; scripts/mac-make-cert
 step cert cert
 step voice scripts/mac-voice.sh && step app scripts/mac-app.sh $kind && { step program try_program; step hear hear; tail -60 "$r/program.txt" "$r/hear.txt"; }
 if [ -d build/mac-logs ]; then mkdir -p "$r/logs"; for f in build/mac-logs/*.txt; do grep -q 'FAILED\|crashed' "$f" && head -c 30000 "$f" > "$r/logs/$(basename "$f")"; done; fi
-for p in build/pictures/*; do [ -f "$p" ] && sips -Z 1100 -s format jpeg -s formatOptions 38 "$p" --out "$r/$(basename "${p%.*}").jpg" > /dev/null; done; ls -la "$r"
+for p in build/pictures/*; do case $p in (*look-de*|*look-zh*|*look-en*) continue;; esac; [ -f "$p" ] && sips -Z 1000 -s format jpeg -s formatOptions 32 "$p" --out "$r/$(basename "${p%.*}").jpg" > /dev/null; done; ls -la "$r"
 exit $bad
