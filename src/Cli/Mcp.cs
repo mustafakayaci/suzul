@@ -113,7 +113,7 @@ namespace Suzul.Cli
             lock (gate) { if (pending.ContainsKey(key)) key = null; else pending[key] = call; }
             if (key == null) { Fail(id, -32600, "This request id is already in use", null); return; }
             int seconds = DefaultWait; string wrong = null; object w = Get(a, "wait_seconds");
-            if (w != null) try { seconds = (int)Math.Max(1, Math.Min(LongestWait, Math.Round(Convert.ToDouble(w, CultureInfo.InvariantCulture)))); } catch (FormatException) { wrong = "wait_seconds must be a number."; } catch (InvalidCastException) { wrong = "wait_seconds must be a number."; } catch (OverflowException) { wrong = "wait_seconds must be a number."; }
+            if (w != null) try { double n = Convert.ToDouble(w, CultureInfo.InvariantCulture); if (double.IsInfinity(n) || double.IsNaN(n)) throw new OverflowException(); seconds = (int)Math.Max(1, Math.Min(LongestWait, Math.Round(n))); } catch (FormatException) { wrong = "wait_seconds must be a number."; } catch (InvalidCastException) { wrong = "wait_seconds must be a number."; } catch (OverflowException) { wrong = "wait_seconds must be a number."; }
             string plan = Get(a, "plan") as string; if (name == "run_plan" && string.IsNullOrEmpty(plan)) wrong = "run_plan needs \"plan\", a text with one step per line.";
             if (token != null)
             {

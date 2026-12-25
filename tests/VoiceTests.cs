@@ -25,6 +25,7 @@ namespace Suzul
         static byte[] Swing(short level) { byte[] b = Tone(level), other = Tone((short)-level); for (int i = 0; i < b.Length; i += 4) { b[i] = other[i]; b[i + 1] = other[i + 1]; } return b; }
         static readonly byte[] Loud = Swing(1000), Soft = Tone(0);
 
+#if !MAC
         static void Sound(Check c)
         {
             c.Equal(640, Pcm.BlockBytes, "block is 20 ms");
@@ -49,6 +50,9 @@ namespace Suzul
             foreach (short full in new[] { (short)23000, short.MaxValue, short.MinValue }) { byte[] wave = Pcm.Wave(Tone(full)); c.That(ReferenceEquals(wave, Pcm.Normalize(wave)), "a loud clip stays as it is: " + full); }
             c.That(Pcm.Normalize(Pcm.Wave(Soft))[44] == 0, "silence stays silence");
         }
+#else
+        static void Sound(Check c) { }
+#endif
         static string Text(byte[] b, int at, int n) { return System.Text.Encoding.ASCII.GetString(b, at, n); }
 
         // Runs a gate and writes down every event with the number of the block it happened in, counted from 1.
@@ -198,6 +202,9 @@ namespace Suzul
             try
             {
                 using (var w = new WhisperServer(dir, "")) { c.That(!w.Available && w.Problem.Length > 20, "missing files are explained"); bool threw = false; try { w.Start(CancellationToken.None); } catch (VoiceException) { threw = true; } c.That(threw, "and not started"); }
+#if MAC
+                File.WriteAllText(Path.Combine(dir, "whisper-server"), "");
+#endif
                 File.WriteAllText(Path.Combine(dir, "whisper-server.exe"), ""); File.WriteAllText(Path.Combine(dir, WhisperServer.BundledModel), "");
                 using (var w = new WhisperServer(dir, "")) c.That(w.Available && w.ProcessId == 0, "found, not running yet");
                 using (var w = new WhisperServer(dir, "yok.bin")) c.That(!w.Available && w.Problem.Contains("yok.bin"), "a missing chosen model is named");

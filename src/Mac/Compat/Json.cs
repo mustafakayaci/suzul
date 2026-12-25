@@ -76,9 +76,14 @@ namespace System.Web.Script.Serialization
                 foreach (FieldInfo f in t.GetFields(BindingFlags.Public | BindingFlags.Instance)) if (!f.IsDefined(typeof(ScriptIgnoreAttribute), true)) d[f.Name] = f; foreach (PropertyInfo p in t.GetProperties(BindingFlags.Public | BindingFlags.Instance)) if (p.GetIndexParameters().Length == 0 && p.GetGetMethod() != null && !p.IsDefined(typeof(ScriptIgnoreAttribute), true)) d[p.Name] = p; return known[t] = d;
             }
         }
+        /// <summary>Lists that go where anything may stand are of the old kind, as in .NET Framework.</summary>
+        static object Loose(object o)
+        {
+            var l = o as object[]; if (l != null) { var a = new ArrayList(l.Length); foreach (object x in l) a.Add(Loose(x)); return a; } var d = o as Dictionary<string, object>; if (d == null) return o; var r = new Dictionary<string, object>(); foreach (var p in d) r[p.Key] = Loose(p.Value); return r;
+        }
         static object To(object o, Type t)
         {
-            if (t == typeof(object)) return o; Type inner = Nullable.GetUnderlyingType(t); if (o == null) { if (t.IsValueType && inner == null) throw new InvalidOperationException("Null does not fit " + t.Name + "."); return null; } if (inner != null) t = inner; if (t.IsInstanceOfType(o)) return o;
+            if (t == typeof(object)) return Loose(o); Type inner = Nullable.GetUnderlyingType(t); if (o == null) { if (t.IsValueType && inner == null) throw new InvalidOperationException("Null does not fit " + t.Name + "."); return null; } if (inner != null) t = inner; if (!(o is Dictionary<string, object>) && t.IsInstanceOfType(o)) return o;
             var list = o as object[]; if (list != null)
             {
                 if (t.IsArray) { Array a = Array.CreateInstance(t.GetElementType(), list.Length); for (int i = 0; i < list.Length; i++) a.SetValue(To(list[i], t.GetElementType()), i); return a; }

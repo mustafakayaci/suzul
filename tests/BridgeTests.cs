@@ -391,6 +391,11 @@ namespace Suzul
             }
         }
 
+#if MAC
+        static readonly string CliName = OperatingSystem.IsWindows() ? "suzul-cli.exe" : "suzul-cli";
+#else
+        const string CliName = "suzul-cli.exe";
+#endif
         // ---------------------------------------------------------------- the real suzul-cli.exe as a child process
 
         sealed class Child : IDisposable
@@ -420,10 +425,10 @@ namespace Suzul
 
         static void Cli(Check c)
         {
-            string exe = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "suzul-cli.exe"); if (!File.Exists(exe)) { c.That(false, "suzul-cli.exe is not beside the tests"); return; }
+            string exe = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CliName); if (!File.Exists(exe)) { c.That(false, "suzul-cli.exe is not beside the tests"); return; }
             // Alone in a folder there is no Suzul.exe that could be started; the message tells whether it was tried.
-            string alone = Path.Combine(Settings.Home, "alone"); Directory.CreateDirectory(alone); File.Copy(exe, Path.Combine(alone, "suzul-cli.exe"), true);
-            using (var w = new Child(Path.Combine(alone, "suzul-cli.exe"), "wait 1", true)) c.Equal("CLOSED: Süzül is not running. Stop.", w.Text(), "waiting never starts a Süzül that the user closed"); using (var w = new Child(Path.Combine(alone, "suzul-cli.exe"), "brain", true)) c.That(w.Text().Contains("not found beside"), "connecting does");
+            string alone = Path.Combine(Settings.Home, "alone"); Directory.CreateDirectory(alone); File.Copy(exe, Path.Combine(alone, CliName), true);
+            using (var w = new Child(Path.Combine(alone, CliName), "wait 1", true)) c.Equal("CLOSED: Süzül is not running. Stop.", w.Text(), "waiting never starts a Süzül that the user closed"); using (var w = new Child(Path.Combine(alone, CliName), "brain", true)) c.That(w.Text().Contains("not found beside"), "connecting does");
             // From the source folder: both skills point to the manual, and the plugin never runs a program out of the folder Claude was opened in.
             foreach (string f in new[] { @".claude\skills\suzul\SKILL.md", @"plugin\skills\suzul\SKILL.md" }) if (File.Exists(f)) { string t = File.ReadAllText(f); c.That(t.Contains("`CLI brain`") && t.Contains("Programs/Suzul/suzul-cli.exe") && (f[0] == '.' || !t.Contains("PROJECT_DIR")), f); }
             using (var none = new Child(exe, "say-status")) { c.That(none.Text().StartsWith("CLOSED: ") && none.P.ExitCode == 3, "says when Süzül is not running"); }

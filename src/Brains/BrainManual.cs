@@ -6,7 +6,7 @@ namespace Suzul
     {
 #if MAC
         public const string Computer = "Mac";
-        const string Here = @"- This is a Mac. `ctrl` in a shortcut means Command and `alt` means Option (cmd and option work too); shortcuts of Windows are turned into those of the Mac, such as ctrl+home or alt+f4. An `ms-settings:` page opens the page of System Settings with the same things. The menu bar of the program in front can always be used with `menu:`; it is the surest way when you do not know a shortcut. Finder stands for the file explorer and TextEdit for Notepad. `window: on-top` does not exist here.
+        const string Here = @"- This is a Mac. `ctrl` in a shortcut means Command, `alt` means Option; Windows shortcuts such as ctrl+home and alt+f4 become those of the Mac, and `ms-settings:` pages the same pages of System Settings. `menu:` always reaches the menu bar of the program in front; use it when you know no shortcut. Finder is the file explorer, TextEdit is Notepad. There is no `window: on-top`.
 ";
 #else
         public const string Computer = "Windows PC";

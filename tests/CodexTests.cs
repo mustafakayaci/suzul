@@ -121,6 +121,7 @@ namespace Suzul
         // ---------------------------------------------------------------- the program
 
         static string Wrong(string file, params string[] names) { using (var f = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read)) return CodexProgram.Wrong(f, names); }
+#if !MAC
         static void Signature(Check c)
         {
             string signed = Path.Combine(System.Runtime.InteropServices.RuntimeEnvironment.GetRuntimeDirectory(), "csc.exe"), copy = Path.Combine(Settings.Home, "copy.exe"), mine = System.Reflection.Assembly.GetExecutingAssembly().Location;
@@ -129,6 +130,9 @@ namespace Suzul
             byte[] b = File.ReadAllBytes(signed); b[b.Length / 3] ^= 1; File.WriteAllBytes(copy, b); c.That((Wrong(copy, "Microsoft Corporation") ?? "").StartsWith("signature not valid"), "one changed byte: " + Wrong(copy, "Microsoft Corporation")); b[b.Length / 3] ^= 1; File.WriteAllBytes(copy, b); c.Equal(null, Wrong(copy, "Microsoft Corporation"), "whole again"); File.Delete(copy);
             c.That(Told(delegate { CodexServer.Start(new List<string> { mine, signed }, CancellationToken.None); return ""; }).Contains("imzası yok"), "neither is started"); c.That(Told(delegate { CodexServer.Start(new List<string>(), CancellationToken.None); return ""; }).Contains("bulunamadı"), "none at all is said differently"); c.That(!Directory.Exists(Path.Combine(Settings.Home, "codex")), "nothing was even prepared");
         }
+#else
+        static void Signature(Check c) { }
+#endif
 
         static void Places(Check c)
         {
@@ -149,6 +153,7 @@ namespace Suzul
             c.That(CodexModel.PlanName("prolite") == "Pro" && CodexModel.PlanName("self_serve_business_usage_based") == "Business" && CodexModel.PlanName("team") == "Business" && CodexModel.PlanName("ent26") == "Enterprise" && CodexModel.PlanName("edu_plus") == "Edu" && CodexModel.PlanName("sci") == "", "names of plans"); c.That(CodexModel.OfCompany("team") && CodexModel.OfCompany("enterprise") && CodexModel.OfCompany("hc_consumption") && !CodexModel.OfCompany("plus") && !CodexModel.OfCompany("unknown") && !CodexModel.OfCompany(""), "who decides");
         }
 
+#if !MAC
         /// <summary>This program in the place of Codex: what it gets, what it cannot do, and that it goes.</summary>
         static void AsProgram(Check c)
         {
@@ -174,6 +179,9 @@ namespace Suzul
             catch (CodexFault f) { throw new Exception(f.Message + (File.Exists(PretendCodex.Fault) ? "\n" + File.ReadAllText(PretendCodex.Fault) : ""), f); }
             finally { Environment.SetEnvironmentVariable("OPENAI_API_KEY", null); File.Delete(PretendCodex.Fault); }
         }
+#else
+        static void AsProgram(Check c) { }
+#endif
 
         // ---------------------------------------------------------------- a question
 
@@ -430,6 +438,7 @@ namespace Suzul
                 finally { BrainChoice.Service = "claude"; BrainChoice.Disagree(); Settings.Current.Memory = true; Settings.Current.PrepareEarly = true; }
         }
 
+#if !MAC
         /// <summary>The page with a Codex in every state it can be in. Also used to draw pictures of them.</summary>
         internal static void CodexStates(Action<string, SettingsWindow> each)
         {
@@ -456,11 +465,17 @@ namespace Suzul
             }
             finally { SettingsWindow.Desk = real; SettingsWindow.Direct = before; CodexProgram.Places = places; BrainChoice.Disagree(); if (File.Exists(count)) File.Delete(count); }
         }
+#endif
 
+#if !MAC
         internal static void CodexPages(Check c)
         {
             Exception bad = null; var t = new Thread(delegate() { try { CodexPageParts(c); } catch (Exception x) { bad = x; } finally { System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown(); } }); t.SetApartmentState(ApartmentState.STA); t.Start(); t.Join(); c.That(bad == null, "the page: " + bad);
         }
+#else
+        internal static void CodexPages(Check c) { }
+#endif
+#if !MAC
         static string Seen(SettingsWindow w) { var b = new StringBuilder(); Action<System.Windows.DependencyObject> walk = null; walk = delegate(System.Windows.DependencyObject o) { var t = o as System.Windows.Controls.TextBlock; if (t != null && t.Visibility == System.Windows.Visibility.Visible) b.Append(t.Text).Append('\n'); foreach (object x in System.Windows.LogicalTreeHelper.GetChildren(o)) if (x is System.Windows.DependencyObject) walk((System.Windows.DependencyObject)x); }; walk((System.Windows.DependencyObject)w.Root.FindName("PageHost")); return b.ToString(); }
         static void CodexPageParts(Check c)
         {
@@ -470,6 +485,10 @@ namespace Suzul
             has("codex-yok-tr", "Codex bulunamadı"); has("codex-yanlis-dosya-tr", "Bu codex.exe değil."); has("codex-basliyor-tr", "Codex başlatılıyor."); has("codex-giris-tr", "Hesabına bağlan"); has("codex-anahtar-tr", "API anahtarı kullanıyor"); has("codex-hazir-tr", "deniz@example.com"); has("codex-hazir-tr", "Codex girişin durur"); has("codex-hazir-tr", "5 saatlik hak: %34"); has("codex-hazir-tr", "Hazır\n"); has("codex-sirket-tr", "yöneticisi karar verir"); has("codex-sirket-en", "Business plan"); has("codex-sinir-tr", "Kullanım sınırına gelindi"); has("codex-eski-tr", "güncelle"); has("codex-eski-tr", "Olmadı"); has("codex-giris-tr", "Önce hesabına bağlan."); has("codex-soru-tr", "Codex programı"); has("codex-soru-tr", "yalnızca sen açarsan"); has("codex-kapandi-tr", "beklenmedik şekilde kapandı"); has("codex-kapandi-tr", "Olmadı"); has("codex-kredi-tr", "Kredimi de kullan"); c.That(!pages["codex-hazir-tr"].Contains("Kredimi"), "nothing about credits when there are none"); has("codex-bekliyor-tr", "seni bekliyorum"); has("codex-dogrudan-tr", "Süzül OpenAI'ye kendisi bağlanır"); c.That(!pages["codex-hazir-tr"].Contains("yöneticisi"), "a plan of one's own needs no word about a company");
             CodexPresses(c);
         }
+#else
+        static void CodexPageParts(Check c) { }
+#endif
+#if !MAC
         /// <summary>The presses: stop using it, the quick way, the other way, the file.</summary>
         static void CodexPresses(Check c)
         {
@@ -482,5 +501,8 @@ namespace Suzul
                 if (name == "codex-yok") { SettingsWindow.Desk.PickCodex = () => @"C:\Tools\codex.exe"; Press(w, "Dosyayı göster"); c.Equal(@"C:\Tools\codex.exe", Settings.Current.BrainCodex, "a file the user shows"); Settings.Current.BrainCodex = ""; }
             });
         }
+#else
+        static void CodexPresses(Check c) { }
+#endif
     }
 }

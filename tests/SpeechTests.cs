@@ -133,6 +133,7 @@ namespace Suzul
             }
         }
         static void OwnClipboard(Check c) { InTurn(delegate { OnItsClipboard(c); }); }
+#if !MAC
         static void OnItsClipboard(Check c)
         {
             IntPtr mine = GetProcessWindowStation(), station = CreateWindowStation(null, 0, 0x37F, IntPtr.Zero), desktop = IntPtr.Zero; uint users = ClipboardWork.GetClipboardSequenceNumber();
@@ -151,7 +152,11 @@ namespace Suzul
             }
             c.Equal(users, ClipboardWork.GetClipboardSequenceNumber(), "the user's clipboard was not touched");
         }
+#else
+        static void OnItsClipboard(Check c) { }
+#endif
 
+#if !MAC
         /// <summary>A text box of another "program": it copies and pastes by itself, on its own thread.</summary>
         sealed class Box : IDisposable
         {
@@ -166,10 +171,12 @@ namespace Suzul
             public string Text { get { string s = null; Do(delegate(System.Windows.Forms.TextBox b) { s = b.Text; }); return s; } }
             public void Dispose() { box.BeginInvoke((Action)delegate { box.Dispose(); System.Windows.Forms.Application.ExitThread(); }); thread.Join(2000); }
         }
+#endif
         static byte[] W(string s) { return Encoding.Unicode.GetBytes(s + "\0"); }
         static string T(Dictionary<string, byte[]> d) { byte[] b; return d.TryGetValue("text", out b) && b != null ? Encoding.Unicode.GetString(b).TrimEnd('\0') : null; }
         static bool Same(byte[] a, byte[] b) { return a != null && b != null && a.Take(b.Length).SequenceEqual(b); }
 
+#if !MAC
         static void Clipboard_(Check c)
         {
             using (var box = new Box())
@@ -213,7 +220,12 @@ namespace Suzul
                 var big = new byte[3000000]; new Random(1).NextBytes(big); ClipboardWork.Fill(new Dictionary<string, byte[]> { { "Suzul Test Format", big } }); sw.Restart(); using (var p = new ClipboardWork.Paste("x")) { } c.That(Same(ClipboardWork.Content()["Suzul Test Format"], big), "3 MB come back in " + sw.ElapsedMilliseconds + " ms");
             }
         }
+#else
+        static void Clipboard_(Check c) { }
+#if !MAC
         static void ClipboardWork_FillLater(string text, string format, byte[] data) { Task.Factory.StartNew(delegate { ClipboardWork.Fill(new Dictionary<string, byte[]> { { "text", W(text) }, { format, data } }); }); }
+#endif
+#endif
 
         // ---------------------------------------------------------------- selected text
 

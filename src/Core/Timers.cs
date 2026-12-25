@@ -56,7 +56,7 @@ namespace Suzul
             {
                 string s = l[i].Norm; int k = 0; while (k < s.Length && (char.IsDigit(s[k]) || (s[k] == ',' || s[k] == '.') && k + 1 < s.Length && char.IsDigit(s[k + 1]))) k++;
                 string rest = s.Substring(k).TrimStart('\''); if (rest != "" && !endings.Contains(rest) || k > 6) return false;
-                if (!double.TryParse(s.Substring(0, k).Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out value)) return false;
+                if (!double.TryParse(s.Substring(0, k).Replace(',', '.'), NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out value) || double.IsInfinity(value)) return false;
                 next = i + 1; ending = rest; return true;
             }
             int v; string e; if (ones.TryGetValue(w, out v)) { value = v; next = i + 1; return true; }          // "one" would also be "to ten" in Turkish

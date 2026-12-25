@@ -53,7 +53,7 @@ namespace Suzul
         /// <summary>With the real suzul-cli.exe, as Claude Code starts it.</summary>
         static void RestingProcess(Check c)
         {
-            string exe = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "suzul-cli.exe"), key = Path.Combine(Settings.Home, "bridge.json");
+            string exe = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CliName), key = Path.Combine(Settings.Home, "bridge.json");
             using (var none = new Child(exe, "rest 1")) { c.That(none.Text().StartsWith("CLOSED: ") && none.P.ExitCode == 3, "a Süzül that does not come back ends the rest"); }
             var first = new Rig(); var bridge = new Bridge(first.A, null); bridge.Start(); Child rest = null; Rig second = null; Bridge other = null;
             try
@@ -69,7 +69,12 @@ namespace Suzul
 
                 using (var s = new Child(exe, "rest")) { Resting(first); Thread.Sleep(1200); s.P.Refresh(); double used = s.P.TotalProcessorTime.TotalMilliseconds; Thread.Sleep(2000); s.P.Refresh(); used = s.P.TotalProcessorTime.TotalMilliseconds - used; c.That(used < 20, "resting costs no time of the processor: " + used + " ms in 2 s"); clock.Restart(); s.P.Kill(); c.That(Until(() => !first.A.BrainConnected, 6000), "a killed program is noticed within seconds: " + clock.ElapsedMilliseconds + " ms"); }
                 // The shell of Claude is ended, its child is not: on Windows it would live on.
-                using (var s = new Child(Environment.GetEnvironmentVariable("ComSpec"), "/c \"\"" + exe + "\" rest\"")) { c.That(Resting(first), "started through a shell"); s.P.Kill(); c.That(Until(() => !first.A.BrainConnected, 6000), "without the shell that started it, it ends by itself"); }
+#if MAC
+                bool windows = OperatingSystem.IsWindows(); using (var s = new Child(windows ? Environment.GetEnvironmentVariable("ComSpec") : "/bin/sh", windows ? "/c \"\"" + exe + "\" rest\"" : "-c \"'" + exe + "' rest; true\""))
+#else
+                using (var s = new Child(Environment.GetEnvironmentVariable("ComSpec"), "/c \"\"" + exe + "\" rest\""))
+#endif
+                { c.That(Resting(first), "started through a shell"); s.P.Kill(); c.That(Until(() => !first.A.BrainConnected, 6000), "without the shell that started it, it ends by itself"); }
 
                 rest = new Child(exe, "rest 30"); Resting(first); first.Dispose(); bridge.Dispose(); Thread.Sleep(1500); c.That(!rest.P.HasExited, "it outlives a Süzül that closes"); second = new Rig(); other = new Bridge(second.A, null); other.Start();
                 c.That(Until(() => second.A.Resting && second.A.BrainConnected, 6000), "and finds the new one by itself"); second.A.Submit("güncellemeden sonra", InputSource.Typed); c.Equal(Assistant.Woke, rest.Text(), "whose command wakes Claude"); using (var w = new Child(exe, "wake 20")) c.That(w.Text().StartsWith("COMMAND: güncellemeden sonra\n"), "and is not lost"); second.A.Stop("");
