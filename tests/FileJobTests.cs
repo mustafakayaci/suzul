@@ -88,8 +88,12 @@ namespace Suzul
         static void Trouble(Check c)
         {
             foreach (string bad in new[] { "a/b", "a\\b", "..", "con", "a:b", "x?", "son.", new string('x', 90), " " }) c.That(!FileJobs.IsName(bad), "names: refuses " + bad); foreach (string good in new[] { "Faturalar", "2026 Ocak", "C++ dersleri", "发票", "a.b" }) c.That(FileJobs.IsName(good), "names: " + good);
+#if !MAC           // an open file keeps its place on Windows; on a Mac it may be moved, and that harms nothing
             using (var r = new Rig()) { r.Put("desktop", "a.pdf", "b.pdf"); c.That(r.Say("masaüstündeki pdf'leri ..\\gizli klasörüne taşı").Contains("olamaz"), "trouble: a path is no name"); using (File.Open(r.In("desktop", "a.pdf"), FileMode.Open, FileAccess.Read, FileShare.None)) { string got = r.Say("masaüstündeki pdf'leri Kutu klasörüne taşı"); c.That(got.StartsWith("1 dosya “Kutu” klasörüne taşındı.\n1 dosya yerinde kaldı") && got.Contains("• a.pdf"), "trouble: a file that is open stays: " + got); } c.That(r.Whole(2), "trouble: both are there"); }
             using (var r = new Rig()) { r.Put("desktop", "a.pdf"); using (File.Open(r.In("desktop", "a.pdf"), FileMode.Open, FileAccess.Read, FileShare.None)) c.That(r.Say("masaüstündeki pdf'leri Kutu klasörüne taşı").StartsWith("Hiçbirini yapamadım"), "trouble: none worked"); c.That(!Directory.Exists(r.In("desktop", "Kutu")), "trouble: the empty folder goes again"); }
+#else
+            using (var r = new Rig()) { r.Put("desktop", "a.pdf"); c.That(r.Say("masaüstündeki pdf'leri ..\\gizli klasörüne taşı").Contains("olamaz"), "trouble: a path is no name"); }
+#endif
             using (var r = new Rig()) { r.Put("desktop", Enumerable.Range(1, 6).Select(i => i + ".pdf").ToArray()); r.CancelAfter = 3; string got = r.Say("masaüstündeki pdf'leri Kutu klasörüne taşı"); c.That(got.StartsWith("Durdum. 3 dosya"), "trouble: Esc stops it: " + got); r.CancelAfter = -1; r.Say("dosyaları geri al"); c.Equal("1.pdf,2.pdf,3.pdf,4.pdf,5.pdf,6.pdf", r.All("desktop"), "trouble: and it can be undone"); }
             using (var r = new Rig()) { r.Put("desktop", "a.pdf"); r.Say("masaüstündeki pdf'leri Kutu klasörüne taşı"); File.Delete(r.In("desktop", "Kutu\\a.pdf")); c.That(r.Say("dosyaları geri al").Contains("1 dosya artık yok"), "trouble: a file that was deleted meanwhile"); }
         }

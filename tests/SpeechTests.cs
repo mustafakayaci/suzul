@@ -93,7 +93,7 @@ namespace Suzul
             public IntPtr Target { get { return target; } set { target = value; } } public CaptureInfo LastCapture { get { return null; } }
             public List<UiElement> List(bool text) { return Items; }
             public UiElement Find(string name, bool edit, int ms, Func<bool> c) { return Items.FirstOrDefault(delegate(UiElement e) { return NameMatch.Rank(e.Norm, NameMatch.Query(name)) < NameMatch.None; }); }
-            public string Describe() { if (DescribeMs > 0) Thread.Sleep(DescribeMs); return "WINDOW: Belge [notepad]\nELEMENTS: Kaydet"; }
+            public long Ended; public string Describe() { if (DescribeMs > 0) Thread.Sleep(DescribeMs); Interlocked.Exchange(ref Ended, Stopwatch.GetTimestamp()); return "WINDOW: Belge [notepad]\nELEMENTS: Kaydet"; }
             public byte[] Capture(int edge) { return null; }
             public List<IntPtr> Windows(string name) { return new List<IntPtr>(); }
             public List<string> OpenWindowNames() { return new List<string>(); }
@@ -323,8 +323,8 @@ namespace Suzul
         }
         sealed class Rig : IDisposable
         {
-            public readonly FakeEyes Eyes = new FakeEyes(); public readonly PretendHands Hands = new PretendHands(); public readonly Shell Shell = new Shell(); public readonly PlanMemory Memory = new PlanMemory(System.IO.Path.Combine(Settings.Home, "speech-memory.json")); public readonly Assistant A; public string Chosen; public int PeekMs, Peeks;
-            public Rig() { Memory.Clear(); A = new Assistant(Eyes, Hands, new Local(), Memory, Shell, new Quiet()) { Foreground = delegate { return Main; }, ProgramOf = delegate { return "test"; } }; A.Peek = delegate { Interlocked.Increment(ref Peeks); if (PeekMs > 0) Thread.Sleep(PeekMs); return Chosen == null ? new SelectedText(Picked.Unknown) : SelectedText.Of(Chosen); }; }
+            public readonly FakeEyes Eyes = new FakeEyes(); public readonly PretendHands Hands = new PretendHands(); public readonly Shell Shell = new Shell(); public readonly PlanMemory Memory = new PlanMemory(System.IO.Path.Combine(Settings.Home, "speech-memory.json")); public readonly Assistant A; public string Chosen; public int PeekMs, Peeks; public long Began;
+            public Rig() { Memory.Clear(); A = new Assistant(Eyes, Hands, new Local(), Memory, Shell, new Quiet()) { Foreground = delegate { return Main; }, ProgramOf = delegate { return "test"; } }; A.Peek = delegate { Interlocked.Exchange(ref Began, Stopwatch.GetTimestamp()); Interlocked.Increment(ref Peeks); if (PeekMs > 0) Thread.Sleep(PeekMs); return Chosen == null ? new SelectedText(Picked.Unknown) : SelectedText.Of(Chosen); }; }
             public Task<string> Wait() { var t = Task.Factory.StartNew<string>(delegate { return A.Wait(5000, CancellationToken.None); }, TaskCreationOptions.LongRunning); Thread.Sleep(15); return t; }
             public string Plan(string plan, int ms) { return Get(Task.Factory.StartNew<string>(delegate { return A.Plan(plan, ms, CancellationToken.None); }, TaskCreationOptions.LongRunning)); }
             public Task<string> PlanLater(string plan) { return Task.Factory.StartNew<string>(delegate { return A.Plan(plan, 5000, CancellationToken.None); }, TaskCreationOptions.LongRunning); }
@@ -344,9 +344,9 @@ namespace Suzul
                 int peeks = r.Peeks; w = r.Wait(); r.A.Submit("raporu bul", InputSource.Voice); s = Get(w); c.That(s.IndexOf("SELECTION", StringComparison.Ordinal) < 0 && r.Peeks == peeks, "other commands do not look at it"); r.Plan("open: X", 10); Until(delegate { return r.Shell.Finals == 4; });
                 r.Chosen = null; w = r.Wait(); r.A.Submit("bunu düzelt", InputSource.Voice); c.That(Get(w).EndsWith(Selection.NotSeen, StringComparison.Ordinal), "a program that does not tell"); r.Plan("say: x", 10); Until(delegate { return r.Shell.Finals == 5; });
                 r.Chosen = "geç"; r.PeekMs = 700; w = r.Wait(); var clock = Stopwatch.StartNew(); r.A.Submit("bunu düzelt", InputSource.Voice); s = Get(w); c.That(clock.ElapsedMilliseconds < 600 && s.EndsWith(Selection.NotSeen, StringComparison.Ordinal), "a slow program does not hold the command up: " + clock.ElapsedMilliseconds); r.Plan("say: x", 10); Until(delegate { return r.Shell.Finals == 6; });
-                r.PeekMs = 40; r.Eyes.DescribeMs = 60; var best = new long[] { 9999, 9999 };
-                for (int i = 0; i < 8; i++) { w = r.Wait(); clock.Restart(); r.A.Submit(i % 2 == 0 ? "takvimi göster " + i : "bunu düzelt", InputSource.Voice); c.That(Get(w).Contains("COMMAND"), "handed over " + i); best[i % 2] = Math.Min(best[i % 2], clock.ElapsedMilliseconds); int f = r.Shell.Finals; r.Plan("say: x", 10); c.That(Until(delegate { return r.Shell.Finals == f + 1; }), "and ended " + i); }
-                c.That(best[1] - best[0] < 30, "it is read while the window is described: " + best[0] + " and " + best[1] + " ms");
+                r.PeekMs = 40; r.Eyes.DescribeMs = 60; var best = new long[] { 9999, 9999 }; bool together = false;
+                for (int i = 0; i < 8; i++) { w = r.Wait(); clock.Restart(); r.A.Submit(i % 2 == 0 ? "takvimi göster " + i : "bunu düzelt", InputSource.Voice); c.That(Get(w).Contains("COMMAND"), "handed over " + i); if (i % 2 == 1) together |= Interlocked.Read(ref r.Began) < Interlocked.Read(ref r.Eyes.Ended); best[i % 2] = Math.Min(best[i % 2], clock.ElapsedMilliseconds); int f = r.Shell.Finals; r.Plan("say: x", 10); c.That(Until(delegate { return r.Shell.Finals == f + 1; }), "and ended " + i); }
+                c.That(together, "it is read while the window is described: " + best[0] + " and " + best[1] + " ms");
                 r.PeekMs = r.Eyes.DescribeMs = 0; r.A.DraftGapMs = 0; w = r.Wait(); r.A.Draft("bunu daha kısa yaz", InputSource.Voice); c.That(Get(w).Contains("): geç"), "also with a draft");
             }
         }

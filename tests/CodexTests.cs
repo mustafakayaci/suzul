@@ -134,6 +134,7 @@ namespace Suzul
         static void Signature(Check c) { }
 #endif
 
+#if !MAC
         static void Places(Check c)
         {
             string root = Path.Combine(Settings.Home, "places"); Func<string, string> put = delegate(string at) { string f = Path.Combine(root, at); Directory.CreateDirectory(Path.GetDirectoryName(f)); File.WriteAllText(f, ""); return f; };
@@ -144,6 +145,9 @@ namespace Suzul
             c.That(CodexProgram.IsName(@"C:\x\Codex.exe") && CodexProgram.IsName("codex-x86_64-pc-windows-msvc.exe") && !CodexProgram.IsName("codex-code-mode-host.exe") && !CodexProgram.IsName("ChatGPT.exe") && !CodexProgram.IsName("codex.cmd") && !CodexProgram.IsName("a|b"), "names"); Directory.Delete(root, true);
             var usual = (Func<List<string>>)Delegate.CreateDelegate(typeof(Func<List<string>>), typeof(CodexProgram).GetMethod("Usual", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)); Settings.Current.BrainCodex = @"C:\gone\codex.exe"; CodexProgram.LookAgain(); c.Equal(string.Join("|", CodexProgram.Search(Environment.GetEnvironmentVariable).ToArray()), string.Join("|", usual().ToArray()), "the file the user chose is gone: the usual places count again"); Settings.Current.BrainCodex = ""; CodexProgram.LookAgain();
         }
+#else
+        static void Places(Check c) { }        // there is no Codex in the Mac version
+#endif
 
         static void Words(Check c)
         {

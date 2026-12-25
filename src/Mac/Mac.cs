@@ -47,6 +47,7 @@ namespace Suzul
         [DllImport(Lib)] internal static extern void sz_hide_all();
         [DllImport(Lib)] internal static extern void sz_unhide_all();
         [DllImport(Lib)] static extern long sz_window_at(double x, double y, out int pid, out int layer);
+        [DllImport(Lib)] static extern IntPtr sz_stack(double x, double y);
         [DllImport(Lib)] static extern IntPtr sz_controls(long h, int what, byte states, int ms);
         [DllImport(Lib)] static extern IntPtr sz_now(long id);
         [DllImport(Lib)] static extern IntPtr sz_focus();
@@ -172,6 +173,7 @@ namespace Suzul
         public static bool Show(long h, int how) { return sz_show(h, how) != 0; }
         public static bool Place(long h, Rect r, bool size) { return sz_place(h, r.X, r.Y, r.Width, r.Height, B(size)) != 0; }
         public static bool Close(long h) { return sz_close(h) != 0; }
+        public static string Stack(double x, double y) { return Take(sz_stack(x, y)); }
         public static long WindowAt(double x, double y, out int pid, out int layer) { return sz_window_at(x, y, out pid, out layer); }
         public static bool HasSheet(long h) { return sz_has_sheet(h) != 0; }
         public static string DefaultButton(long h) { return Take(sz_default_button(h)) ?? ""; }

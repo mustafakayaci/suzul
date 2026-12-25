@@ -101,13 +101,20 @@ func place(_ w: AXUIElement, _ r: CGRect, _ size: Bool) -> Bool {
 @_cdecl("sz_hide_all") public func sz_hide_all() { for a in NSWorkspace.shared.runningApplications where a.activationPolicy == .regular && a.processIdentifier != getpid() { a.hide() } }
 @_cdecl("sz_unhide_all") public func sz_unhide_all() { for a in NSWorkspace.shared.runningApplications where a.isHidden { a.unhide() } }
 
-/// The number and program of the window that a click at this point would reach. layer: 0 for ordinary windows, more for menus.
+/// The number and program of the window that a click at this point would reach. layer: 0 for ordinary windows, more for menus, 24 for the menu bar.
+/// AppKit is asked and not the list of the window server: that list also has windows nobody sees, over the whole screen, which let every click through.
 @_cdecl("sz_window_at") public func sz_window_at(_ x: Double, _ y: Double, _ pid: UnsafeMutablePointer<Int32>, _ layer: UnsafeMutablePointer<Int32>) -> Int64 {
-    for w in CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? [] {
-        guard let b = w[kCGWindowBounds as String] as? NSDictionary, let r = CGRect(dictionaryRepresentation: b), r.contains(CGPoint(x: x, y: y)), let p = w[kCGWindowOwnerPID as String] as? pid_t, let id = w[kCGWindowNumber as String] as? Int64, (w[kCGWindowAlpha as String] as? Double ?? 1) > 0.05 else { continue }
-        let l = w[kCGWindowLayer as String] as? Int ?? 0, owner = w[kCGWindowOwnerName as String] as? String ?? ""; if p == getpid() && (Overlays.has(id) || isAir(id, CGPoint(x: x, y: y))) || owner == "Window Server" { continue }; pid.pointee = p; layer.pointee = Int32(truncatingIfNeeded: l); return id
+    var below = 0
+    for _ in 0..<12 {
+        let n = onMain { NSWindow.windowNumber(at: NSPoint(x: x, y: (NSScreen.screens.first?.frame.height ?? 0) - y), belowWindowWithWindowNumber: below) }; if n <= 0 { return 0 }; below = n
+        guard let w = (CGWindowListCopyWindowInfo([.optionIncludingWindow], CGWindowID(n)) as? [[String: Any]])?.first, let p = w[kCGWindowOwnerPID as String] as? pid_t else { continue }
+        if p == getpid() && (Overlays.has(Int64(n)) || isAir(Int64(n), CGPoint(x: x, y: y))) { continue }; pid.pointee = p; layer.pointee = Int32(truncatingIfNeeded: w[kCGWindowLayer as String] as? Int ?? 0); return Int64(n)
     }
     return 0
+}
+/// Everything the window server has at this point, front to back. For the tests, and to understand a report of a user.
+@_cdecl("sz_stack") public func sz_stack(_ x: Double, _ y: Double) -> UnsafeMutablePointer<CChar>? {
+    give((CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []).filter { w in guard let b = w[kCGWindowBounds as String] as? NSDictionary, let r = CGRect(dictionaryRepresentation: b) else { return false }; return r.contains(CGPoint(x: x, y: y)) }.map { "\($0[kCGWindowOwnerName as String] ?? "?") \($0[kCGWindowNumber as String] ?? 0) layer \($0[kCGWindowLayer as String] ?? 0)" }.joined(separator: " > "))
 }
 
 // ---- controls

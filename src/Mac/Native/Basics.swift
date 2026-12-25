@@ -117,10 +117,10 @@ private let display = dlopen("/System/Library/PrivateFrameworks/DisplayServices.
 
 // ---- keys and sign-ins: encrypted with a key that lies in the keychain of the user
 
-private func secretKey() -> SymmetricKey? {
+private func secretKey(_ again: Bool = true) -> SymmetricKey? {
     let q: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "Suzul", kSecAttrAccount as String: "secrets"]; var found: CFTypeRef?
     let s = SecItemCopyMatching(q.merging([kSecReturnData as String: true, kSecMatchLimit as String: kSecMatchLimitOne]) { $1 } as CFDictionary, &found); if s == errSecSuccess, let d = found as? Data, d.count == 32 { return SymmetricKey(data: d) }; if s != errSecItemNotFound { return nil }
-    let k = SymmetricKey(size: .bits256), d = k.withUnsafeBytes { Data($0) }; return SecItemAdd(q.merging([kSecValueData as String: d, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]) { $1 } as CFDictionary, nil) == errSecSuccess ? k : nil
+    let k = SymmetricKey(size: .bits256), d = k.withUnsafeBytes { Data($0) }; return SecItemAdd(q.merging([kSecValueData as String: d, kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]) { $1 } as CFDictionary, nil) == errSecSuccess ? k : again ? secretKey(false) : nil       // somebody else was faster: take that one
 }
 @_cdecl("sz_crypt") public func sz_crypt(_ data: UnsafePointer<UInt8>, _ n: Int32, _ name: UnsafePointer<CChar>?, _ close: Bool, _ size: UnsafeMutablePointer<Int32>) -> UnsafeMutableRawPointer? {
     guard let k = secretKey() else { return nil }; let d = Data(bytes: data, count: Int(n)), about = Data(text(name).utf8); var r: Data?

@@ -10,6 +10,6 @@ one() { limit 150 "$bin/suzul-tests" "$1" > "$logs/$1.txt" 2>&1 || echo "$1" >> 
 for n in $suites; do while [ "$(jobs -r | wc -l)" -ge "$most" ]; do sleep 0.2; done; one "$n" & done; wait
 for n in $suites; do grep -hE 'passed +[0-9]+ failed' "$logs/$n.txt" || echo "$n did not finish"; done
 # Many suites look at the clock; on a small machine one can miss a limit only because others run at the same time. Alone its result counts.
-if [ -f "$logs/failed" ]; then for n in $(cat "$logs/failed"); do echo "Once more, alone: $n"; limit 150 "$bin/suzul-tests" "$n" > "$logs/$n.txt" 2>&1 || { bad=1; grep -E 'FAILED|^ +at |passed|did not' "$logs/$n.txt" | head -40; }; done; fi
+if [ -f "$logs/failed" ]; then for n in $(cat "$logs/failed"); do echo "Once more, alone: $n"; limit 150 "$bin/suzul-tests" "$n" > "$logs/$n.txt" 2>&1 || { bad=1; grep -E 'FAILED|^ +at |passed|did not|still in' "$logs/$n.txt" | head -40; }; done; fi
 if [ "${1:-}" = live ]; then echo "Live:"; limit 300 "$bin/suzul-tests" MacLive || bad=1; fi
 exit $bad
