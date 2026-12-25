@@ -18,18 +18,6 @@ using Rect = System.Windows.Rect;
 
 namespace Suzul
 {
-    internal sealed class Recorded { public List<LessonStep> Steps = new List<LessonStep>(); public List<string> Missed = new List<string>(); public string Why; }
-
-    /// <summary>One job that is being watched. The tests put a pretend one in its place.</summary>
-    internal interface IRecording : IDisposable
-    {
-        Action<int, string> Changed { get; set; }      // steps so far, and why nothing is watched just now (null: it is)
-        Action Ended { get; set; }                     // by itself: Esc twice, five minutes, a hundred steps
-        void Start();                                  // throws when Windows does not allow it
-        Recorded End();
-        void Own(string plan);
-        bool DropLast();
-    }
 
     /// <summary>For one writer and one reader; nothing is allocated while the user works.</summary>
     internal sealed class RawRing

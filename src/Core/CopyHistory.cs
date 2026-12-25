@@ -41,22 +41,16 @@ namespace Suzul
     }
 
     /// <summary>Private browsing says so in its title.</summary>
-    static class PrivateWindow
+    static partial class PrivateWindow
     {
         static readonly Regex title = new Regex(@"\[inprivate\]|(?:firefox|browser|opera|vivaldi|brave|chrome|edge) ?[\-(—]? ?\(?(?:private browsing|gizli gezinti|gizli pencere|gizli mod|inprivate|incognito|gizli|private)\)?$", RegexOptions.CultureInvariant);
         public static bool IsTitle(string process, string text) { return Safety.IsBrowser(process) && (title.IsMatch(TextTools.Norm(text)) || Labels.Ends("private-window", text)); }
         public static bool Is(IntPtr h) { return IsTitle(Native.ProcessName(h), Native.Title(h)); }
         /// <summary>Chrome says it only to screen readers. Asked before a picture of the window is read, not for every copy.</summary>
         public static bool IsAnnounced(IntPtr h) { return Announced(h) == true; }
-        /// <summary>null: the browser did not answer in time.</summary>
-        public static bool? Announced(IntPtr h)
-        {
-            string p = Native.ProcessName(h); if (!Safety.IsBrowser(p)) return false; if (Is(h)) return true; string name = null;
-            try { Patient.Run(delegate { name = AutomationElement.FromHandle(h).Current.Name ?? ""; }, 500, null); } catch (InvalidOperationException) { return null; } catch (TimeoutException) { return null; } return name == null ? (bool?)null : IsTitle(p, name);
-        }
     }
 
-    public sealed class CopyHistory : IDisposable
+    public sealed partial class CopyHistory : IDisposable
     {
         public const int Longest = 20000, Most = 50, Listed = 12;
         const int ShownMs = 600000;              // "3'ü yapıştır" means the list that was on the screen this short ago
@@ -103,44 +97,6 @@ namespace Suzul
             lock (gate) { if (thread == null && !Testing) return; items.Remove(text); items.Insert(0, text); if (items.Count > Most) items.RemoveAt(Most); }
         }
         internal bool Testing;                   // takes texts without listening
-
-        /// <summary>An invisible window that Windows tells about every copy.</summary>
-        sealed class Listener : System.Windows.Forms.NativeWindow, IDisposable
-        {
-            const int Update = 0x31D, Leave = 0x8001, SettleMs = 40; readonly CopyHistory owner; readonly System.Windows.Forms.Timer soon = new System.Windows.Forms.Timer { Interval = SettleMs }; bool secret; int tries; readonly IntPtr window;
-            public Listener(CopyHistory owner)
-            {
-                this.owner = owner; CreateHandle(new System.Windows.Forms.CreateParams { Caption = "Suzul copies", Parent = new IntPtr(-3) }); window = Handle; soon.Tick += delegate { Look(); };       // HWND_MESSAGE
-                if (!AddClipboardFormatListener(Handle)) throw new Win32Exception(Marshal.GetLastWin32Error());
-            }
-            protected override void WndProc(ref System.Windows.Forms.Message m)
-            {
-                // Office fills the clipboard in several steps; the text is asked for once, when it is quiet.
-                if (m.Msg == Update) { IntPtr by = ClipboardWork.OwnerNow(), front = owner.Front(); secret |= by != IntPtr.Zero && owner.Private(by) || front != IntPtr.Zero && owner.Private(front) || FromTerminalInside(front); tries = 0; soon.Stop(); soon.Interval = SettleMs; soon.Start(); return; }
-                if (m.Msg == Leave) { System.Windows.Forms.Application.ExitThread(); return; } base.WndProc(ref m);
-            }
-            /// <summary>Editors such as VS Code have a terminal inside. What comes from their text carries a format of its own; everything else there may be a command or its output.</summary>
-            bool FromTerminalInside(IntPtr front) { return front != IntPtr.Zero && codeEditors.Contains(owner.Program(front)) && !ClipboardWork.FromCodeEditor; }
-            static readonly HashSet<string> codeEditors = new HashSet<string>(new[] { "code", "code - insiders", "vscodium", "codium", "cursor", "windsurf" });
-
-            void Look()
-            {
-                soon.Stop(); if (ClipboardWork.Working && ++tries < 200) { soon.Interval = 60; soon.Start(); return; }         // Süzül itself uses it for a moment and puts the old content back
-                bool hidden = secret; secret = false; uint number = ClipboardWork.GetClipboardSequenceNumber();
-                // What carries these marks is not even opened: a password, or Süzül's own text for one paste, which counts who fetches it.
-                if (!hidden && !ClipboardWork.Marked)
-                {
-                    string why = null, s = null; try { s = ClipboardWork.Peek(out why); } catch (InvalidOperationException e) { ErrorLog.Write("copies", e); }
-                    if (s != null) owner.Add(s); else if (why == ClipboardWork.Busy && ++tries < 20) { soon.Interval = 50; soon.Start(); return; }
-                }
-                owner.SeenNumber = number; Interlocked.Increment(ref owner.Seen);
-            }
-            public void Quit() { PostMessage(window, Leave, IntPtr.Zero, IntPtr.Zero); }
-            public void Dispose() { soon.Dispose(); RemoveClipboardFormatListener(window); DestroyHandle(); }
-            [DllImport("user32.dll", SetLastError = true)] static extern bool AddClipboardFormatListener(IntPtr h);
-            [DllImport("user32.dll")] static extern bool RemoveClipboardFormatListener(IntPtr h);
-            [DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, int m, IntPtr w, IntPtr l);
-        }
 
         // ---------------------------------------------------------------- finding one
 
@@ -243,24 +199,6 @@ namespace Suzul
     }
 
     // ---------------------------------------------------------------- the clipboard, what this file needs of it
-    static partial class ClipboardWork
-    {
-        internal const string Busy = "another program is using the clipboard";
-        static int working;
-        /// <summary>Süzül lets a program copy its selection and puts the old content back; what is on the clipboard meanwhile is not the user's copy.</summary>
-        internal static bool Working { get { return Volatile.Read(ref working) > 0; } }
-        /// <summary>Password managers mark what they copy, and Süzül its own. This can be asked without opening the clipboard.</summary>
-        internal static bool Marked { get { return IsClipboardFormatAvailable(Secret) || IsClipboardFormatAvailable(NoMonitor); } }
-        internal static bool FromCodeEditor { get { return IsClipboardFormatAvailable(CodeData) || IsClipboardFormatAvailable(WebData); } }
-        internal static IntPtr OwnerNow() { return GetClipboardOwner(); }
-
-        /// <summary>Puts a text on the clipboard for good, because the user asked for it. False: another program holds the clipboard.</summary>
-        public static bool Set(string text)
-        {
-            bool done = false; Interlocked.Increment(ref turn);
-            InStation(delegate { using (var w = new Owner()) { if (!Open(w.Handle, 1500)) return; try { EmptyClipboard(); done = Put(Text, Bytes(text)); } finally { CloseClipboard(); } } }); return done;
-        }
-    }
 
     // ---------------------------------------------------------------- the step "paste: previous"
     public sealed partial class Hands

@@ -7,6 +7,15 @@ using System.Threading.Tasks;
 
 namespace Suzul
 {
+    /// <summary>Where the voice loop gets its blocks from. Events arrive on the source's own thread.</summary>
+    public interface IBlockSource
+    {
+        event Action<byte[]> Block;
+        event Action<string> Lost;               // message for the user; no more blocks follow
+        void Open();                             // throws VoiceException
+        void Close();
+    }
+
     public sealed class VoiceLoop : IVoice
     {
         /// <summary>Turns one clip into clean words, "" when it is not speech. Runs on a worker thread.</summary>

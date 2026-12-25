@@ -77,10 +77,6 @@ namespace Suzul
         }
     }
 
-    public enum PlayerState { Playing, Paused, Idle, Unclear }
-    /// <summary>Unknown: Windows does not say what plays. Unsure: asked for, not seen. Nothing: no player that could do it. Refused: the player does not take it.</summary>
-    public enum PlayerResult { Unknown, Done, Unsure, Nothing, Refused }
-
     /// <summary>Music and films in any program that tells Windows about them: browsers, Spotify, the media player.</summary>
     public static class Players
     {

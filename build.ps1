@@ -23,7 +23,7 @@ function Invoke-Csc($target, $exe, $files, $extra) {
 Get-ChildItem $Out -Filter '*.old' -ErrorAction SilentlyContinue | Remove-Item -ErrorAction SilentlyContinue
 foreach ($n in 'Suzul.exe','suzul-cli.exe') { if (-not $Sources -and (Test-Path "$Out\$n")) { try { Remove-Item "$Out\$n" -ErrorAction Stop } catch { Move-Item "$Out\$n" "$Out\$n.$(Get-Random).old" } } }
 if ($Sources) { Invoke-Csc $(if ($Console) { 'exe' } else { 'winexe' }) (Join-Path $Out $Name) (($Sources -split ',') | ForEach-Object { (Resolve-Path -LiteralPath $_.Trim()).Path }) @(); return }
-$src = @("$PSScriptRoot\src\Contracts.cs") + @(Get-ChildItem "$PSScriptRoot\src\Core","$PSScriptRoot\src\Voice","$PSScriptRoot\src\UI","$PSScriptRoot\src\Brains" -Filter *.cs | ForEach-Object FullName)
+$src = @("$PSScriptRoot\src\Contracts.cs") + @(Get-ChildItem "$PSScriptRoot\src\Core","$PSScriptRoot\src\Windows","$PSScriptRoot\src\Voice","$PSScriptRoot\src\UI","$PSScriptRoot\src\Brains" -Filter *.cs | ForEach-Object FullName)
 $extra = @(Get-ChildItem "$PSScriptRoot\src\UI" -Filter *.xaml | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" })
 $extra += @(Get-ChildItem "$PSScriptRoot\lang" -Filter *.txt | ForEach-Object { "/resource:$($_.FullName),lang.$($_.Name)" })
 if (Test-Path "$PSScriptRoot\assets\app.manifest") { $extra += "/win32manifest:$PSScriptRoot\assets\app.manifest" }

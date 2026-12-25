@@ -5,14 +5,6 @@ using System.Threading;
 
 namespace Suzul
 {
-    /// <summary>Where the voice loop gets its blocks from. Events arrive on the source's own thread.</summary>
-    public interface IBlockSource
-    {
-        event Action<byte[]> Block;
-        event Action<string> Lost;               // message for the user; no more blocks follow
-        void Open();                             // throws VoiceException
-        void Close();
-    }
 
     static class WinMm
     {
