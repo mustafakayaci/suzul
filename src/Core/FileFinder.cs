@@ -51,7 +51,7 @@ namespace Suzul
         }
         public static bool IsTicket(string s) { return s != null && s.StartsWith("found:", StringComparison.Ordinal); }
 
-        static readonly HashSet<string> runs = Phrases.Set("lnk url js py pyw pyz sh jnlp ws wsc msc com application gadget chm hlp inf settingcontent-ms library-ms search-ms vb psm1 psd1 ps1xml rb pl jar appref-ms website scf iso img vhd vhdx docm xlsm pptm xlam dotm xll one xlsb xltm xla ppam ppsm potm sldm ppa wbk wll msp mst sct wsb shb shs diagcab diagcfg diagpkg theme themepack deskthemepack rdp ade adp accde accdb mdb mde application vsto vsix osd crx xpi ps2 ps1xml pssc cdxml mof csh ksh fxp prg xbap xap air appcontent-ms searchconnector-ms desklink mapimail printerexport cer crt der p7b pfx p12 inf ins isp job lib dll sys ocx drv ax desktop oxt action workflow command reg jse vbe");
+        static readonly HashSet<string> runs = Phrases.Set("lnk url js py pyw pyz sh jnlp ws wsc msc com application gadget chm hlp inf settingcontent-ms library-ms search-ms vb psm1 psd1 ps1xml rb pl jar appref-ms website scf iso img vhd vhdx docm xlsm pptm xlam dotm xll one xlsb xltm xla ppam ppsm potm sldm ppa wbk wll msp mst sct wsb shb shs diagcab diagcfg diagpkg theme themepack deskthemepack rdp ade adp accde accdb mdb mde application vsto vsix osd crx xpi ps2 ps1xml pssc cdxml mof csh ksh fxp prg xbap xap air appcontent-ms searchconnector-ms desklink mapimail printerexport cer crt der p7b pfx p12 inf ins isp job lib dll sys ocx drv ax desktop oxt action workflow command reg jse vbe app pkg mpkg dmg tool terminal scpt scptd applescript zsh bash prefpane saver mobileconfig shortcut webloc inetloc fileloc kext bundle dylib");
         /// <summary>Opening it would start something, or could.</summary>
         internal static bool Runs(string path) { string e = Path.GetExtension((path ?? "").TrimEnd(' ', '.')).TrimStart('.').Trim().ToLowerInvariant(); return Safety.RunsWhenOpened(path) || runs.Contains(e) || e == ""; }
 
@@ -175,7 +175,11 @@ namespace Suzul
             if (w.Types != null && Array.IndexOf(w.Types, Path.GetExtension(f.Path).TrimStart('.').ToLowerInvariant()) < 0) return false; if (w.From != null && (f.Time < w.From || f.Time >= w.To)) return false; string name = f.Name; if (name.StartsWith("~$", StringComparison.Ordinal) || name.StartsWith(".", StringComparison.Ordinal) || name.EndsWith(".crdownload", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".part", StringComparison.OrdinalIgnoreCase) || name.EndsWith(".tmp", StringComparison.OrdinalIgnoreCase) || name.Equals("desktop.ini", StringComparison.OrdinalIgnoreCase)) return false;
             if (w.Name == "") return true; string c = TextTools.Compact(name); if (c.IndexOf(TextTools.Compact(w.Name), StringComparison.Ordinal) >= 0) return true; foreach (string p in TextTools.Norm(w.Name).Split(' ')) { string q = TextTools.Compact(p); if (q != "" && c.IndexOf(q, StringComparison.Ordinal) < 0) return false; } return true;
         }
+#if MAC
+        static readonly string[] hidden = { "/library/", "/.trash/", "/applications/", "/system/", "/private/etc/", "/node_modules/", "/.git/", "/.ssh/", "/.suzul/", ".app/", ".photoslibrary/", ".bundle/", ".framework/" };
+#else
         static readonly string[] hidden = { "\\appdata\\", "\\windows\\", "\\program files\\", "\\program files (x86)\\", "\\programdata\\", "\\$recycle.bin\\", "\\node_modules\\", "\\.git\\", "\\.ssh\\", "\\.suzul\\" };
+#endif
         static bool Private(string path) { string p = path.ToLowerInvariant(); foreach (var h in hidden) if (p.IndexOf(h, StringComparison.Ordinal) >= 0 && !p.StartsWith(Path.GetTempPath().ToLowerInvariant() + "suzul-tests", StringComparison.Ordinal)) return true; return false; }
 
         /// <summary>The usual folders, near ones first, never deeper than five levels, never through a link.</summary>
@@ -194,7 +198,14 @@ namespace Suzul
             }
             return r;
         }
+#if MAC
+        // Programs, photo libraries and the like are folders on a Mac that look like one file; what lies in them is nobody's document.
+        static readonly HashSet<string> packages = new HashSet<string>(new[] { ".app", ".bundle", ".framework", ".photoslibrary", ".musiclibrary", ".tvlibrary", ".xcodeproj", ".xcworkspace", ".fcpbundle", ".imovielibrary", ".logicx", ".band", ".lproj", ".xcassets" });
+        static bool Skip(string folder) { return packages.Contains(Path.GetExtension(folder).ToLowerInvariant()) || Dull(folder); }
+        static bool Dull(string folder) { return folder.Length > 0 && folder[0] == '.' || folder.Equals("node_modules", StringComparison.OrdinalIgnoreCase) || folder.Equals("bin", StringComparison.OrdinalIgnoreCase) || folder.Equals("obj", StringComparison.OrdinalIgnoreCase); }
+#else
         static bool Skip(string folder) { return folder.Length > 0 && folder[0] == '.' || folder.Equals("node_modules", StringComparison.OrdinalIgnoreCase) || folder.Equals("bin", StringComparison.OrdinalIgnoreCase) || folder.Equals("obj", StringComparison.OrdinalIgnoreCase); }
+#endif
 
     }
 
