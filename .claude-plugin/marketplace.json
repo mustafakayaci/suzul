@@ -1,9 +1,9 @@
 {
   "name": "suzul",
-  "description": "Süzül: a voice and text assistant for the Windows desktop, with Claude as its brain.",
+  "description": "Süzül: a voice and text assistant for the desktop, with Claude as its brain.",
   "owner": { "name": "Süzül contributors" },
   "metadata": {
-    "description": "Süzül: a voice and text assistant for the Windows desktop, with Claude as its brain.",
+    "description": "Süzül: a voice and text assistant for the desktop, with Claude as its brain.",
     "version": "1.3.0"
   },
   "plugins": [

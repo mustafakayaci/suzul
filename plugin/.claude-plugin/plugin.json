@@ -2,7 +2,7 @@
   "name": "suzul",
   "displayName": "Süzül",
   "version": "1.3.0",
-  "description": "Makes Claude the brain of Süzül, the voice and text assistant for the Windows desktop.",
+  "description": "Makes Claude the brain of Süzül, the voice and text assistant for the desktop.",
   "author": { "name": "Süzül contributors" },
   "homepage": "https://github.com/mustafakayaci/suzul",
   "repository": "https://github.com/mustafakayaci/suzul",

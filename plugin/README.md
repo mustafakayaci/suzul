@@ -1,6 +1,6 @@
 # Süzül for Claude Code
 
-[Süzül](https://github.com/mustafakayaci/suzul) is a voice and text assistant for the Windows desktop. It hears or reads what you want, and Claude works out the steps. This plugin makes that connection: it adds the skill `suzul:suzul` and the MCP server `suzul`.
+[Süzül](https://github.com/mustafakayaci/suzul) is a voice and text assistant for the desktop. It hears or reads what you want, and Claude works out the steps. This plugin makes that connection: it adds the skill `suzul:suzul` and the MCP server `suzul`.
 
 1. Install Süzül from its [releases](https://github.com/mustafakayaci/suzul/releases/latest).
 2. Install this plugin, in Claude Code or in the **Code** tab of the Claude app:
