@@ -59,6 +59,8 @@ Die Bilder hier sind auf Englisch, Süzül selbst spricht auch Deutsch.
 
 Die einfachen Befehle gehen sofort. Für alles andere klick in der Leiste auf **Verbinden**. Wie es weitergeht, steht unter [Ein Gehirn wählen](#ein-gehirn-wählen).
 
+**Du hast einen Mac?** Für macOS 14 und neuer gibt es eine Testversion: [Süzül auf dem Mac](docs/mac.md) (Englisch).
+
 > [!NOTE]
 > Die Dateien sind nicht signiert, denn ein Zertifikat kostet jedes Jahr Geld. Windows meldet deshalb wahrscheinlich: „Der Computer wurde durch Windows geschützt“. Wenn du der Quelle vertraust, klick auf **Weitere Informationen** und dann auf **Trotzdem ausführen**. Ob jemand die Datei verändert hat, siehst du, wenn du sie mit `SHA256SUMS` auf derselben Seite vergleichst:
 > `Get-FileHash .\Suzul-Setup-*.exe`

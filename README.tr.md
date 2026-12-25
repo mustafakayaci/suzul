@@ -59,6 +59,8 @@ Resimler İngilizce, Süzül Türkçe de konuşur.
 
 Basit komutlar hemen çalışır. Gerisi için çubuktaki **Bağla** düğmesine bas, ayrıntısı [Süzül'ün beyni](#süzülün-beyni) bölümünde.
 
+**Mac mi kullanıyorsun?** macOS 14 ve sonrası için bir deneme sürümü var: [Mac'te Süzül](docs/mac.tr.md).
+
 > [!NOTE]
 > Dosyalar imzalı değil, çünkü sertifika her yıl para tutuyor. Windows büyük ihtimalle “Windows bilgisayarınızı korudu” diyecek. Kaynağa güveniyorsan **Ek bilgi**, sonra **Yine de çalıştır** de. Dosyayı kimsenin değiştirmediğinden emin olmak için özetini aynı sayfadaki `SHA256SUMS` ile karşılaştırabilirsin:
 > `Get-FileHash .\Suzul-Setup-*.exe`

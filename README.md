@@ -57,6 +57,8 @@
 
 Everyday commands work at once. For the rest, press **Connect** in the bar; [Choose a brain](#choose-a-brain) has the details.
 
+**On a Mac?** There is a trial version for macOS 14 and newer: [Süzül on a Mac](docs/mac.md).
+
 > [!NOTE]
 > The files are not signed, because a certificate costs money every year. Windows will probably say “Windows protected your PC”. If you trust the source, press **More info**, then **Run anyway**. To make sure that nobody changed the file, compare it with `SHA256SUMS` on the same page:
 > `Get-FileHash .\Suzul-Setup-*.exe`
