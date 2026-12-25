@@ -47,7 +47,12 @@ namespace Suzul
             for (int tries = 0; ; tries++)
             {
                 int port = FreePort(); var l = new HttpListener();
-                l.Prefixes.Add("http://127.0.0.1:" + port.ToString(CultureInfo.InvariantCulture) + "/");
+                string at = "http://127.0.0.1:" + port.ToString(CultureInfo.InvariantCulture) + "/";
+#if MAC
+                Door.At(l, at);
+#else
+                l.Prefixes.Add(at);
+#endif
                 l.IgnoreWriteExceptions = false;
                 try { l.Start(); }
                 catch (HttpListenerException) { l.Close(); if (tries >= 20) throw; continue; }   // someone took the port in between

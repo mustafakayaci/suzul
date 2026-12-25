@@ -1,13 +1,37 @@
 // The rules of a Mac: what is never touched, and what the shortcuts of Windows become.
+using System;
 using System.Collections.Generic;
+using System.Diagnostics.Tracing;
 using System.Linq;
+using System.Net;
+using System.Net.Sockets;
 
 namespace Suzul
 {
     static class MacSafetyTests
     {
+        /// <summary>Hears every question of .NET for a name in the network.</summary>
+        sealed class Names : EventListener
+        {
+            public readonly List<string> Asked = new List<string>();
+            protected override void OnEventSourceCreated(EventSource s) { if (s.Name == "System.Net.NameResolution") EnableEvents(s, EventLevel.Verbose); }
+            protected override void OnEventWritten(EventWrittenEventArgs e) { if (e.EventName == "ResolutionStart") lock (Asked) Asked.Add("“" + (e.Payload == null ? "" : string.Join(" ", e.Payload)) + "”"); }
+        }
+
+        /// <summary>macOS asks the user for permission as soon as a program looks for a name of the local network, that of this Mac included.</summary>
+        static void AsksNobody(Check c)
+        {
+            using (var names = new Names())
+            {
+                var t = new TcpListener(IPAddress.Loopback, 0); t.Start(); int port = ((IPEndPoint)t.LocalEndpoint).Port; t.Stop();
+                using (var l = new HttpListener()) { Door.At(l, "http://127.0.0.1:" + port + "/"); l.Start(); c.That(l.IsListening, "the door for Claude is open"); } lock (names.Asked) c.That(names.Asked.Count == 0, "and nobody was asked for a name: " + string.Join(", ", names.Asked));
+                Dns.GetHostEntry("localhost"); lock (names.Asked) c.That(names.Asked.Count == 1, "the check hears such a question: " + names.Asked.Count);
+            }
+        }
+
         public static void Run(Check c)
         {
+            AsksNobody(c);
             foreach (string p in "terminal|iterm2|ghostty|kitty|warp|keychain access|passwords|1password|securityagent|loginwindow|script editor|automator|disk utility|claude".Split('|')) c.That(Safety.IsBlockedProcess(p), "never touched: " + p);
             foreach (string p in "finder|textedit|safari|mail|messages|systemsettings|calculatorapp|notes|preview".Split('|')) c.That(!Safety.IsBlockedProcess(p), "may be used: " + p);
             foreach (string a in "Terminal|iTerm|Keychain Access|Anahtar Zinciri Erişimi|Schlüsselbundverwaltung|Passwords|Parolalar|Script Editor|Betik Düzenleyici|Disk Utility|Claude".Split('|')) c.That(Safety.IsBlockedApp(a), "is not opened: " + a); foreach (string a in "TextEdit|Safari|Finder|Notes|Hesap Makinesi|System Settings|Xcode|Music".Split('|')) c.That(!Safety.IsBlockedApp(a), "is opened: " + a);

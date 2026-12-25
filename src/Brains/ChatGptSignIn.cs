@@ -198,7 +198,12 @@ namespace Suzul
             for (int tries = 0; ; tries++)
             {
                 var free = new TcpListener(IPAddress.Loopback, 0); free.Start(); int port; try { port = ((IPEndPoint)free.LocalEndpoint).Port; } finally { free.Stop(); }
-                string root = "http://127.0.0.1:" + port.ToString(CultureInfo.InvariantCulture); var l = new HttpListener(); l.Prefixes.Add(root + "/"); l.IgnoreWriteExceptions = false;
+                string root = "http://127.0.0.1:" + port.ToString(CultureInfo.InvariantCulture); var l = new HttpListener(); l.IgnoreWriteExceptions = false;
+#if MAC
+                Door.At(l, root + "/");
+#else
+                l.Prefixes.Add(root + "/");
+#endif
                 try { l.Start(); }
                 catch (HttpListenerException e) { l.Close(); if (tries < 20) continue; throw new ModelException(ModelTrouble.Other, Settings.L("Giriş için bu bilgisayarda bir kapı açılamadı.", "The sign-in could not open a port on this PC."), 0, e); }      // someone took the port in between
                 t.Redirect = root + CallbackPath; return l;

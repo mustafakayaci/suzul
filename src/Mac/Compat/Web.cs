@@ -12,6 +12,13 @@ using System.Threading.Tasks;
 
 namespace Suzul
 {
+    /// <summary>The address of a listener, without the question that .NET asks for each: what is the name of this Mac? macOS takes that for a search in the local network and asks the user to allow it.</summary>
+    static class Door
+    {
+        static readonly System.Reflection.FieldInfo addresses = typeof(HttpListener).GetField("_uriPrefixes", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        public static void At(HttpListener l, string address) { var all = addresses == null ? null : addresses.GetValue(l) as System.Collections.IDictionary; if (all == null) l.Prefixes.Add(address); else all.Add(address, address); }
+    }
+
     static class ServicePointManager { public static SecurityProtocolType SecurityProtocol; }
     sealed class ServicePoint { public bool Expect100Continue, UseNagleAlgorithm; public int MaxIdleTime, ConnectionLimit = 8; }
 
