@@ -1,9 +1,29 @@
 // The part of the page "Süzül'ün beyni" for ChatGPT through Codex: which way is used, whose account it is, and how much of the plan is gone.
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Security;
 using System.Threading;
+#if MAC
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using FrameworkElement = Avalonia.Controls.Control;
+#else
+using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Shapes;
+#endif
 
 namespace Suzul
 {
@@ -19,7 +39,7 @@ namespace Suzul
                 Segments(new[] { "codex", "direct" }, new[] { L("Codex ile", "With Codex"), L("Doğrudan", "Directly") }, codex ? "codex" : "direct", Way));
         }
         /// <summary>Without a Codex on the PC the direct way is shown, and one line leads to the other.</summary>
-        Button WayIn() { Button b = Plain(L("Giriş olmuyor mu? Codex ile dene", "Sign-in does not work? Try it with Codex"), delegate { Way("codex"); }); b.SetResourceReference(System.Windows.FrameworkElement.StyleProperty, "LinkButton"); b.HorizontalAlignment = System.Windows.HorizontalAlignment.Left; b.Margin = new System.Windows.Thickness(14, 10, 16, 10); return b; }
+        Button WayIn() { Button b = Plain(L("Giriş olmuyor mu? Codex ile dene", "Sign-in does not work? Try it with Codex"), delegate { Way("codex"); }); Dress(b, "LinkButton"); b.HorizontalAlignment = HorizontalAlignment.Left; b.Margin = new Thickness(14, 10, 16, 10); return b; }
         void Way(string route) { StopWork(); told = null; modelsShown = false; brainWas = null; CodexProgram.LookAgain(); Change(delegate { BrainChoice.Route = route; }); direct.Apply(); Go(page); }
 
         void CodexRows()
@@ -30,7 +50,7 @@ namespace Suzul
             if (!there)
             {
                 Row(g, L("Codex bulunamadı", "Codex was not found"), L("OpenAI'nin kendi programıdır. Süzül onu indirmez; OpenAI'nin sayfasından kur, sonra yeniden bak.", "It is OpenAI's own program. Süzül does not download it; install it from OpenAI's page, then look again."), Main(L("Yeniden bak", "Look again"), delegate { Way("codex"); }));
-                var two = new WrapPanel { Margin = new System.Windows.Thickness(14, 0, 16, 12) }; two.Children.Add(Link(L("OpenAI'nin kurulum sayfası", "OpenAI's page to install it"), CodexProgram.InstallPage)); Button show = Plain(L("Dosyayı göster", "Show the file"), PickCodex); show.SetResourceReference(System.Windows.FrameworkElement.StyleProperty, "LinkButton"); show.Margin = new System.Windows.Thickness(18, 0, 0, 0); two.Children.Add(show); g.Children.Add(two); Working(g); return;
+                var two = new WrapPanel { Margin = new Thickness(14, 0, 16, 12) }; two.Children.Add(Link(L("OpenAI'nin kurulum sayfası", "OpenAI's page to install it"), CodexProgram.InstallPage)); Button show = Plain(L("Dosyayı göster", "Show the file"), PickCodex); Dress(show, "LinkButton"); show.Margin = new Thickness(18, 0, 0, 0); two.Children.Add(show); g.Children.Add(two); Working(g); return;
             }
             if (ready)
             {
@@ -40,7 +60,7 @@ namespace Suzul
                 if (x.HasFast(BrainChoice.Model("chatgpt"))) Row(u, L("Daha hızlı", "Faster"), L("Planından daha çok harcar.", "It uses more of your plan."), Switch(BrainChoice.Fast, delegate(bool on) { Change(delegate { BrainChoice.Fast = on; }); }));
                 if (x.HasCredits) Row(u, L("Kredimi de kullan", "Use my credits too"), L("Planındaki hak bitince ChatGPT kredinden düşer.", "When your plan is used up, your ChatGPT credits are spent."), Switch(BrainChoice.Credits, delegate(bool on) { Change(delegate { BrainChoice.Credits = on; }); direct.Refresh(); }));
                 CountRow(u, "chatgpt", L("ChatGPT planından sayılır.", "They count towards your ChatGPT plan."), Plain(ChatGptSignIn.ManageUsage, delegate { Desk.OpenLink(ChatGptSignIn.UsageLink); }));
-                codexUse = Text("", "Note"); codexUse.Margin = new System.Windows.Thickness(16, 0, 16, 14); u.Children.Add(codexUse); ShowUse(); return;
+                codexUse = Text("", "Note"); codexUse.Margin = new Thickness(16, 0, 16, 14); u.Children.Add(codexUse); ShowUse(); return;
             }
             if (kind == null || kind == CodexModel.Plan) { if (direct.Trouble == null) Row(g, L("Hesap", "Account"), L("Codex'e soruluyor.", "Asking Codex."), null); else Row(g, L("Olmadı", "That did not work"), L("Nedeni yukarıda yazıyor.", "The reason is written above."), Plain(L("Yeniden dene", "Try again"), delegate { CodexProgram.LookAgain(); direct.Refresh(); Go(page); })); }
             else
@@ -56,7 +76,7 @@ namespace Suzul
             string f = Desk.PickCodex(); if (f == null) return; if (!CodexProgram.IsName(f)) { told = L("Bu codex.exe değil.", "This is not codex.exe."); Go(page); return; }
             told = null; CodexProgram.LookAgain(); Change(delegate { BrainChoice.Route = "codex"; Settings.Current.BrainCodex = f; }); direct.Apply(); Go(page);
         }
-        void ShowUse() { if (codexUse == null) return; CodexModel x = Desk.Codex(); codexUse.Text = x == null ? "" : CodexModel.Words(x.Windows); codexUse.Visibility = codexUse.Text.Length == 0 ? System.Windows.Visibility.Collapsed : System.Windows.Visibility.Visible; }
+        void ShowUse() { if (codexUse == null) return; CodexModel x = Desk.Codex(); codexUse.Text = x == null ? "" : CodexModel.Words(x.Windows); Seen(codexUse, codexUse.Text.Length > 0); }
         string CodexSignature() { if (BrainChoice.Service != "chatgpt" || !BrainChoice.ByCodex) return ""; CodexModel x = Desk.Codex(); return "|" + CodexProgram.First + "|" + (x == null ? "-" : x.Running + (x.Kind ?? "?") + x.Mail + x.PlanType + x.HasFast(BrainChoice.Model("chatgpt")) + x.HasCredits); }
         /// <summary>What the page says while there is no account yet; null: nothing special.</summary>
         string CodexState(out bool waiting)

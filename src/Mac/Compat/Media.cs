@@ -25,6 +25,7 @@ namespace System.Windows
         double wasHigh, wasWide;
         public double ActualWidth { get { return Bounds.Width; } }
         public double ActualHeight { get { return Bounds.Height; } }
+        public bool SnapsToDevicePixels;
         /// <summary>As in WPF: it and everything around it is shown.</summary>
         public new bool IsVisible { get { return IsEffectivelyVisible; } set { base.IsVisible = value; } }
         /// <summary>The Mac window tells this when it is shown or hidden, see Glass.cs.</summary>
@@ -149,6 +150,7 @@ namespace System.Windows.Media
         /// <summary>One line around all of them.</summary>
         public Geometry GetOutlinedPathGeometry() { Geometry all = Children[0]; for (int i = 1; i < Children.Count; i++) all = Combine(all, Children[i], GeometryCombineMode.Union, null); return all; }
     }
+    public sealed class CombinedGeometry : Geometry { readonly Geometry a, b; readonly GeometryCombineMode mode; public CombinedGeometry(GeometryCombineMode mode, Geometry a, Geometry b) { this.mode = mode; this.a = a; this.b = b; } protected override M.Geometry Make() { return new M.CombinedGeometry((M.GeometryCombineMode)(int)mode, a.Own, b.Own); } }
     /// <summary>Keeps the steps and draws them when the shape is needed, because the fill rule may be set at any time before.</summary>
     public sealed class StreamGeometry : Geometry
     {
@@ -174,6 +176,7 @@ namespace System.Windows.Media
     public sealed class Typeface { internal readonly M.Typeface Own; public Typeface(FontFamily f, FontStyle s, FontWeight w, FontStretch t) { Own = new M.Typeface(f.Own, M.FontStyle.Normal, (M.FontWeight)w.Value); } }
     public sealed class FormattedText
     {
+        public FormattedText(string s, CultureInfo c, FlowDirection d, Typeface t, double size, Brush b) : this(s, c, d, t, size, b, 1) { }
         internal readonly M.FormattedText Own; public readonly string Text; public FormattedText(string s, CultureInfo c, FlowDirection d, Typeface t, double size, Brush b, double pixels) { Text = s; Own = new M.FormattedText(s, c, M.FlowDirection.LeftToRight, t.Own, size, b.Own); }
         public double MaxTextWidth { set { Own.MaxTextWidth = value; } }
         public double MaxTextHeight { set { Own.MaxTextHeight = value; } }

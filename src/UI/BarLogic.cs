@@ -63,7 +63,11 @@ namespace Suzul
     {
         const string Letters = "SMDJKH";
         public static char Letter = 'S';
+#if MAC
+        public static string Text { get { return "⌃⌥" + Letter; } }
+#else
         public static string Text { get { return Settings.L("Ctrl", "Ctrl") + "+Alt+" + Letter; } }
+#endif
 
         /// <summary>Ctrl+Alt is AltGr, so a letter somebody writes with AltGr (Polish: AltGr+S) must stay theirs. False when none is free.</summary>
         public static bool Choose(Func<char, bool> writes, Func<char, bool> register)
@@ -72,6 +76,11 @@ namespace Suzul
             Letter = Letters[0]; return false;
         }
     }
+
+#if MAC
+    /// <summary>The key that opens the bar: Control, Option and Space, or a letter when macOS uses that for changing the keyboard.</summary>
+    static class OpenKey { public static string Letter = ""; public static string Text { get { return "⌃⌥" + (Letter.Length > 0 ? Letter : Settings.L("Boşluk", "Space")); } } }
+#endif
 
     public enum BarForm { Rest, Open, Ask, Watch }      // Watch: at rest, but it says that it is watching
 

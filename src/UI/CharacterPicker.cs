@@ -11,37 +11,6 @@ using System.Windows.Media;
 
 namespace Suzul
 {
-    /// <summary>One character on its own piece of line. It has no clock; the picker moves all four together, so that they can be compared.</summary>
-    sealed class CharacterPreview : FrameworkElement
-    {
-        struct Turn { public GlideAct Act; public double Seconds; public Turn(GlideAct a, double s) { Act = a; Seconds = s; } }
-        static readonly Turn[] round = { new Turn(GlideAct.Type, 2.6), new Turn(GlideAct.Web, 3.0), new Turn(GlideAct.Look, 2.6), new Turn(GlideAct.Ask, 2.2), new Turn(GlideAct.Done, 2.4) };
-        readonly string name; Character who; int at = -1; double left; bool quiet = true;
-        /// <summary>It begins again when the round is over.</summary>
-        public bool Again;
-
-        public CharacterPreview(string name) { this.name = name; who = Character.Make(name); Height = 42; IsHitTestVisible = false; SnapsToDevicePixels = true; }
-
-        public bool Playing { get { return at >= 0; } }
-        public void Play() { quiet = false; if (at < 0) Next(0); }
-        void Next(int i) { at = i; if (i >= round.Length) { at = Again ? 0 : -1; } who.Act = at < 0 ? GlideAct.Rest : round[at].Act; left = at < 0 ? 0 : round[at].Seconds; }
-
-        /// <summary>False when it is over and lies still.</summary>
-        public bool Step(double seconds)
-        {
-            if (quiet) return false; if (at >= 0) { left -= seconds; if (left <= 0) Next(at + 1); }
-            who.Left = at >= 0 && round[at].Act == GlideAct.Ask ? 1 - 0.25 * (1 - left / round[at].Seconds) : who.Left; bool more = who.Step(seconds); InvalidateVisual(); quiet = !more && at < 0; return !quiet;
-        }
-
-        /// <summary>Without animations: the picture that shows most of it; the plain ball just rests.</summary>
-        public void Still() { at = -1; quiet = true; who = Character.Make(name); who.Act = name == "ball" ? GlideAct.Rest : GlideAct.Type; who.Settle(); InvalidateVisual(); }
-
-        protected override void OnRender(DrawingContext dc)
-        {
-            PresentationSource p = PresentationSource.FromVisual(this); if (p != null && p.CompositionTarget != null) who.Pixels = p.CompositionTarget.TransformToDevice.M11; who.Draw(dc, new Rect(0, 0, ActualWidth, ActualHeight), Theme.Current);
-        }
-    }
-
     sealed class CharacterPicker
     {
         public readonly StackPanel Root = new StackPanel();
@@ -49,13 +18,8 @@ namespace Suzul
         readonly List<CharacterPreview> previews = new List<CharacterPreview>(); readonly TextBlock about = new TextBlock(); readonly UniformGrid grid = new UniformGrid { Columns = 4 };
         readonly Action<string> choose; readonly Stopwatch watch = new Stopwatch(); bool running, opened; double last; int chosen;
 
-        static string L(string tr, string en) { return Settings.L(tr, en); }
-        internal static string Title(string v) { return v == "playful" ? L("Eğlenceli", "Playful") : v == "minimal" ? L("Sade", "Minimal") : v == "ball" ? L("Sadece top", "Just the ball") : L("Süzülen", "Glider"); }
-        internal static string About(string v)
-        {
-            return v == "playful" ? L("Her işi küçük bir oyuna çevirir.", "Turns every task into a little game.") : v == "minimal" ? L("Tek bir top, elinde tek bir eşya.", "One ball, one thing in hand.")
-                : v == "ball" ? L("Yüzü ve eşyası yok, bildiğin top.", "No face, no props, the ball you know.") : L("Çizgi rüzgâr olur, neye ihtiyacı varsa ona dönüşür.", "The line is wind and turns into whatever it needs.");
-        }
+        static string Title(string v) { return CharacterWords.Title(v); }
+        internal static string About(string v) { return CharacterWords.About(v); }
 
         public CharacterPicker(string now, Action<string> choose)
         {

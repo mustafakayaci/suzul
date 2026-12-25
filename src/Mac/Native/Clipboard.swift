@@ -1,4 +1,4 @@
-// The clipboard: read, lent for a moment and put back as it was. And how the windows of Süzül itself behave.
+// The clipboard: read, lent for a moment and put back as it was.
 import AppKit
 import NaturalLanguage
 
@@ -20,19 +20,6 @@ private var kept: [Int32: [[NSPasteboard.PasteboardType: Data]]] = [:], next: In
 @_cdecl("sz_clip_back") public func sz_clip_back(_ n: Int32, _ back: Bool) -> Bool {
     lock.lock(); let all = kept.removeValue(forKey: n); lock.unlock(); guard back, let list = all else { return false }; board.clearContents(); if list.isEmpty { return true }; return board.writeObjects(list.map { d in let i = NSPasteboardItem(); for (t, x) in d { i.setData(x, forType: t) }; if d[passing] == nil { i.setData(Data(), forType: passing) }; return i })
 }
-
-// ---- the windows of Süzül
-
-enum Overlays { private static var l = Set<Int64>(); private static let k = NSLock(); static func add(_ n: Int64) { k.lock(); l.insert(n); k.unlock() }; static func has(_ n: Int64) -> Bool { k.lock(); defer { k.unlock() }; return l.contains(n) } }
-/// w: the NSWindow. through: clicks go to what lies behind. Returns its number.
-@_cdecl("sz_window_of_ours") public func sz_window_of_ours(_ w: UnsafeMutableRawPointer?, _ through: Bool, _ level: Int32) -> Int64 {
-    guard let p = w else { return 0 }; return onMain { let n = Unmanaged<NSWindow>.fromOpaque(p).takeUnretainedValue(); n.level = NSWindow.Level(rawValue: Int(level)); n.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]; n.ignoresMouseEvents = through; n.hidesOnDeactivate = false; n.isMovable = false; if through { Overlays.add(Int64(n.windowNumber)) }; return Int64(n.windowNumber) }
-}
-@_cdecl("sz_through") public func sz_through(_ w: UnsafeMutableRawPointer?, _ on: Bool) { guard let p = w else { return }; onMain { Unmanaged<NSWindow>.fromOpaque(p).takeUnretainedValue().ignoresMouseEvents = on } }
-@_cdecl("sz_no_dock") public func sz_no_dock() { onMain { _ = NSApplication.shared.setActivationPolicy(.accessory) } }
-@_cdecl("sz_come_forward") public func sz_come_forward() { onMain { NSApplication.shared.activate(ignoringOtherApps: true) } }
-@_cdecl("sz_calm") public func sz_calm() -> Bool { onMain { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion } }
-@_cdecl("sz_dark") public func sz_dark() -> Bool { onMain { NSApplication.shared.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua } }
 
 // ---- Chinese
 @_cdecl("sz_simplified") public func sz_simplified(_ s: UnsafePointer<CChar>?) -> UnsafeMutablePointer<CChar>? { give(text(s).applyingTransform(StringTransform("Hant-Hans"), reverse: false)) }

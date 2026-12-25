@@ -5,19 +5,31 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Security;
 using System.Threading;
+#if MAC
+using Avalonia;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using FrameworkElement = Avalonia.Controls.Control;
+#else
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Markup;
 using System.Windows.Shapes;
+#endif
 
 namespace Suzul
 {
     public sealed partial class SettingsWindow
     {
-        static void TellPage() { SettingsWindow w = open; if (w != null) w.Root.Dispatcher.BeginInvoke(new Action(w.BrainChanged)); }
+        static void TellPage() { SettingsWindow w = open; if (w != null) w.Later((w.BrainChanged)); }
         string asked, told, addressBefore, modelFilter = ""; bool modelsShown, dropping; List<BrainPlace> found; internal CancellationTokenSource brainWork;      // asked: a service the user pressed and has not said yes to yet
         TextBlock brainNote, brainState, brainCount, brainTold; Ellipse brainDot; string brainSeen, brainWas;      // brainWas: "Hazır" or not when it was last shown; a change is read aloud
 
@@ -104,7 +116,7 @@ namespace Suzul
                 var b = new StackPanel { Orientation = Orientation.Horizontal };
                 if (dropping)
                 {
-                    Button yes = Plain(L("Evet, sil", "Yes, delete"), delegate { dropping = false; Desk.DeleteKey(service); told = L("Anahtar bu bilgisayardan silindi. Hizmetin sayfasından da iptal edebilirsin.", "The key is deleted from this PC. You can also revoke it on the page of the service."); direct.Refresh(); Go(page); }); yes.SetResourceReference(Control.ForegroundProperty, "Danger");
+                    Button yes = Plain(L("Evet, sil", "Yes, delete"), delegate { dropping = false; Desk.DeleteKey(service); told = L("Anahtar bu bilgisayardan silindi. Hizmetin sayfasından da iptal edebilirsin.", "The key is deleted from this PC. You can also revoke it on the page of the service."); direct.Refresh(); Go(page); }); Red(yes);
                     b.Children.Add(yes); b.Children.Add(Left(Main(L("Vazgeç", "Cancel"), delegate { dropping = false; Go(page); })));
                 }
                 else
@@ -126,7 +138,7 @@ namespace Suzul
 
         void KeyBox(StackPanel g, string service, string title)
         {
-            var line = new DockPanel { Margin = new Thickness(16, 0, 16, 10) }; var box = new PasswordBox { MaxLength = 400, Style = Secret() }; AutomationProperties.SetName(box, title);
+            var line = new DockPanel { Margin = new Thickness(16, 0, 16, 10) }; var box = SecretBox(); box.MaxLength = 400; AutomationProperties.SetName(box, title);
             Action save = delegate { string k = box.Password.Trim(); if (k.Length == 0) { box.Focus(); return; } SaveKey(service, k); }; Button ok = Main(L("Kaydet", "Save"), save); ok.VerticalAlignment = VerticalAlignment.Bottom; DockPanel.SetDock(ok, Dock.Right); line.Children.Add(Left(ok)); line.Children.Add(Named(box)); line.IsEnabled = brainWork == null; box.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) { e.Handled = true; Try(save); } }; g.Children.Add(line);
         }
 
@@ -143,10 +155,10 @@ namespace Suzul
 
         void LimitRow(StackPanel g)
         {
-            var box = new TextBox { Text = BrainChoice.DailyLimit.ToString(CultureInfo.InvariantCulture), MaxLength = 6, Width = 88, HorizontalContentAlignment = HorizontalAlignment.Right }; box.SetResourceReference(FrameworkElement.StyleProperty, "Field");
-            AutomationProperties.SetName(box, L("Günlük sınır, istek sayısı", "Daily limit, number of requests")); box.PreviewTextInput += delegate(object o, TextCompositionEventArgs e) { e.Handled = !e.Text.All(char.IsDigit); };
-            Action take = delegate { int n; if (int.TryParse(box.Text, NumberStyles.None, CultureInfo.InvariantCulture, out n) && n > 0) { if (n != BrainChoice.DailyLimit) { Change(delegate { BrainChoice.DailyLimit = n; }); direct.Refresh(); } } else box.Text = BrainChoice.DailyLimit.ToString(CultureInfo.InvariantCulture); };
-            box.LostKeyboardFocus += delegate { Try(take); }; box.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) { e.Handled = true; Try(take); } };
+            var box = new TextBox { Text = BrainChoice.DailyLimit.ToString(CultureInfo.InvariantCulture), MaxLength = 6, Width = 88, HorizontalContentAlignment = HorizontalAlignment.Right }; Dress(box, "Field");
+            AutomationProperties.SetName(box, L("Günlük sınır, istek sayısı", "Daily limit, number of requests")); OnlyDigits(box);
+            Action take = delegate { int n; if (int.TryParse(Of(box), NumberStyles.None, CultureInfo.InvariantCulture, out n) && n > 0) { if (n != BrainChoice.DailyLimit) { Change(delegate { BrainChoice.DailyLimit = n; }); direct.Refresh(); } } else box.Text = BrainChoice.DailyLimit.ToString(CultureInfo.InvariantCulture); };
+            WhenLeft(box, delegate { Try(take); }); box.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) { e.Handled = true; Try(take); } };
             Row(g, L("Günlük sınır", "Daily limit"), L("Bu kadar istekten sonra Süzül o gün başka istek göndermez ve sana söyler.", "After this many requests Süzül stops for the day and tells you."), box);
         }
 
@@ -155,9 +167,9 @@ namespace Suzul
         void PlaceRows()
         {
             StackPanel g = Group(L("Model programı", "Model program")); string at = BrainChoice.Address; bool outside = LocalServer.Leaves(at) != null; Note(g, L("Süzül bir model indirmez. Ollama ya da LM Studio açıksa “Ara”ya bas, Süzül onu bulsun.", "Süzül does not download a model. If Ollama or LM Studio is open, press “Search” and Süzül finds it."), 14);
-            var line = new DockPanel { Margin = new Thickness(16, 12, 16, 14) }; var box = new TextBox { Text = at, MaxLength = 200 }; box.SetResourceReference(FrameworkElement.StyleProperty, "Field"); AutomationProperties.SetName(box, L("Adres", "Address"));
-            Action keep = delegate { string a = box.Text.Trim(); told = null; found = null; if (a.Length == 0) box.Focus(); else UseAddress(a); };
-            Button look = Main(L("Ara", "Search"), delegate { found = null; Do(L("Bu bilgisayarda aranıyor", "Searching on this PC"), Look); }), use = Plain(L("Kullan", "Use"), keep);
+            var line = new DockPanel { Margin = new Thickness(16, 12, 16, 14) }; var box = new TextBox { Text = at, MaxLength = 200 }; Dress(box, "Field"); AutomationProperties.SetName(box, L("Adres", "Address"));
+            Action keep = delegate { string a = Of(box).Trim(); told = null; found = null; if (a.Length == 0) box.Focus(); else UseAddress(a); };
+            Button look = Main(L("Ara", "Search"), delegate { found = null; Do(L("Bu bilgisayarda aranıyor", "Searching on this PC"), Seek); }), use = Plain(L("Kullan", "Use"), keep);
             foreach (Button b in new[] { look, use }) { DockPanel.SetDock(b, Dock.Right); b.VerticalAlignment = VerticalAlignment.Bottom; line.Children.Add(Left(b)); } line.Children.Add(Named(box));
             box.KeyDown += delegate(object o, KeyEventArgs e) { if (e.Key == Key.Enter) { e.Handled = true; Try(keep); } }; line.IsEnabled = brainWork == null; g.Children.Add(line);
             if (found != null && found.Count > 1) foreach (BrainPlace p in found) { string a = p.Address; Choice(g, "place", p.Title, a, a == at, delegate { UseAddress(a); }); }
@@ -166,11 +178,11 @@ namespace Suzul
             else if (direct.Trouble != null && direct.Trouble.Trouble == ModelTrouble.Key) KeyBox(g, BrainNames.Local, L("Model programının anahtarı", "Key for the model program"));
             Working(g); StackPanel u = Group(L("Kullanım", "Usage")); ModelRow(u, BrainNames.Local); CountRow(u, outside ? BrainNames.Elsewhere : BrainNames.Local, outside ? L("Bu sunucuya giden istekler.", "The requests sent to this server.") : L("Para tutmaz. Hızı bilgisayarına bağlıdır.", "They cost nothing. The speed depends on your PC."), null); if (outside) LimitRow(u);
         }
-        string Look(CancellationToken stop, Action<string> tell)
+        string Seek(CancellationToken stop, Action<string> tell)
         {
             List<BrainPlace> l = Desk.Search(stop); if (l.Count == 0) return L("Çalışan bir model programı bulamadım. Programı açıp yeniden ara ya da adresini yaz.", "I found no model program running. Open one and search again, or type its address.");
             if (l.Count > 1) { found = l; return L("Birden çok program buldum. Birini seç.", "I found more than one program. Choose one."); }
-            Root.Dispatcher.BeginInvoke(new Action(delegate { UseAddress(l[0].Address); })); return string.Format(L("Bulundu: {0}.", "Found: {0}."), l[0].Title);
+            Later((delegate { UseAddress(l[0].Address); })); return string.Format(L("Bulundu: {0}.", "Found: {0}."), l[0].Title);
         }
 
         /// <summary>An address outside of this PC gets a question of its own first; until the yes nothing is sent there.</summary>
@@ -201,7 +213,7 @@ namespace Suzul
                 foreach (ModelChoice m in fit.Take(ModelsAtOnce)) { string at = m.Id; Choice(list, "model", m.Title.Length > 0 ? m.Title : at, at + (m.SeesPictures ? "" : L(" · ekran resimlerini göremez", " · cannot see pictures of the screen")), at == id, delegate { pick(at); }); }
                 if (fit.Count > ModelsAtOnce || fit.Count == 0) { if (list.Children.Count > 0) Rule(list); Note(list, fit.Count == 0 ? L("Bu adla bir model yok.", "There is no model with that name.") : string.Format(L("{0} model daha var. Aramak için yukarıya yaz.", "There are {0} more. Type above to search."), fit.Count - ModelsAtOnce), 12); }
             };
-            if (all.Count > ModelsAtOnce) { var box = new TextBox { Text = modelFilter, MaxLength = 60 }; box.SetResourceReference(FrameworkElement.StyleProperty, "Field"); AutomationProperties.SetName(box, L("Model ara", "Search models")); box.TextChanged += delegate { modelFilter = box.Text.Trim(); fill(); }; FrameworkElement named = Named(box); named.Margin = new Thickness(16, 0, 16, 14); g.Children.Add(named); }
+            if (all.Count > ModelsAtOnce) { var box = new TextBox { Text = modelFilter, MaxLength = 60 }; Dress(box, "Field"); AutomationProperties.SetName(box, L("Model ara", "Search models")); box.TextChanged += delegate { modelFilter = Of(box).Trim(); fill(); }; FrameworkElement named = Named(box); named.Margin = new Thickness(16, 0, 16, 14); g.Children.Add(named); }
             Rule(g); g.Children.Add(list); fill();
         }
 
@@ -229,10 +241,10 @@ namespace Suzul
             if (brainWork != null) return; var stop = brainWork = new CancellationTokenSource(); told = telling; Go(page);
             ThreadPool.QueueUserWorkItem(delegate
             {
-                string after; try { after = work(stop.Token, delegate(string s) { Root.Dispatcher.BeginInvoke(new Action(delegate { if (brainWork == stop) { told = s; ShowTold(); } })); }); }
+                string after; try { after = work(stop.Token, delegate(string s) { Later((delegate { if (brainWork == stop) { told = s; ShowTold(); } })); }); }
                 catch (OperationCanceledException) { after = null; } catch (ModelException e) { after = e.Message; }
                 catch (Exception e) { ErrorLog.Write("brain settings", e); after = L("Olmadı, hata kaydedildi.", "That did not work. The error was logged."); }
-                Root.Dispatcher.BeginInvoke(new Action(delegate { if (brainWork != stop) return; brainWork = null; told = after; direct.Refresh(); if (page == "claude") Go(page); }));
+                Later((delegate { if (brainWork != stop) return; brainWork = null; told = after; direct.Refresh(); if (page == "claude") Go(page); }));
             });
         }
         void StopWork() { if (brainWork == null) return; brainWork.Cancel(); brainWork = null; told = null; }
@@ -250,16 +262,6 @@ namespace Suzul
         static FrameworkElement Named(Control box) { var p = new StackPanel(); TextBlock n = Text(AutomationProperties.GetName(box), "Note"); n.Margin = new Thickness(0, 0, 0, 4); p.Children.Add(n); p.Children.Add(box); return p; }
         static Button Spaced(Button b) { b.Margin = new Thickness(0, 0, 8, 8); return b; }
         static Button Left(Button b) { b.Margin = new Thickness(8, 0, 0, 0); return b; }
-        Button Link(string text, string address) { var b = new Button { Content = text, HorizontalAlignment = HorizontalAlignment.Left }; b.SetResourceReference(FrameworkElement.StyleProperty, "LinkButton"); b.Click += delegate { Try(delegate { Desk.OpenLink(address); }); }; return b; }
-
-        static Style secret;
-        /// <summary>The look of "Field" for a box that shows dots only.</summary>
-        static Style Secret()
-        {
-            return secret ?? (secret = (Style)XamlReader.Parse(@"<Style xmlns=""http://schemas.microsoft.com/winfx/2006/xaml/presentation"" xmlns:x=""http://schemas.microsoft.com/winfx/2006/xaml"" TargetType=""PasswordBox"">
-<Setter Property=""FontFamily"" Value=""{DynamicResource TextFont}""/><Setter Property=""FontSize"" Value=""14""/><Setter Property=""Foreground"" Value=""{DynamicResource Ink}""/><Setter Property=""CaretBrush"" Value=""{DynamicResource Ink}""/><Setter Property=""SelectionBrush"" Value=""{DynamicResource Fill}""/><Setter Property=""MinHeight"" Value=""36""/>
-<Setter Property=""Template""><Setter.Value><ControlTemplate TargetType=""PasswordBox""><Border x:Name=""Face"" CornerRadius=""9"" Background=""{DynamicResource Page}"" BorderBrush=""{DynamicResource Soft}"" BorderThickness=""1"" Padding=""10,0,10,1""><ScrollViewer x:Name=""PART_ContentHost"" VerticalAlignment=""Center"" Focusable=""False""/></Border>
-<ControlTemplate.Triggers><Trigger Property=""IsKeyboardFocused"" Value=""True""><Setter TargetName=""Face"" Property=""BorderBrush"" Value=""{DynamicResource Focus}""/><Setter TargetName=""Face"" Property=""BorderThickness"" Value=""2""/><Setter TargetName=""Face"" Property=""Padding"" Value=""9,0,9,1""/></Trigger><Trigger Property=""IsEnabled"" Value=""False""><Setter TargetName=""Face"" Property=""Opacity"" Value=""0.45""/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>"));
-        }
+        Button Link(string text, string address) { var b = new Button { Content = text, HorizontalAlignment = HorizontalAlignment.Left }; Dress(b, "LinkButton"); b.Click += delegate { Try(delegate { Desk.OpenLink(address); }); }; return b; }
     }
 }

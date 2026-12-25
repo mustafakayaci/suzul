@@ -3206,3 +3206,25 @@ The microphone is not allowed. Switch Süzül on in System Settings > Privacy & 
 = 没有麦克风权限。请在“系统设置 > 隐私与安全性 > 麦克风”里打开 Süzül。
 The microphone could not be opened: 
 = 无法打开麦克风：
+Accessibility
+= 辅助功能
+Needed. Süzül uses it to know windows, to click and to type.
+= 必需。Süzül 用它来识别窗口、点击和输入。
+Screen recording
+= 屏幕录制
+To read text from the picture in programs that do not tell about their buttons. Süzül records nothing.
+= 有些程序不提供按钮信息，需要从画面里读文字。Süzül 不会录制任何内容。
+Microphone
+= 麦克风
+If you want to speak your commands. Your voice is turned into text on this PC.
+= 如果你想说出命令。语音在这台电脑上转成文字。
+Allow Süzül to help
+= 允许 Süzül 帮忙
+macOS lets a program use other programs only when you allow it. Press the button, then switch Süzül on in the page that opens.
+= 只有你允许，macOS 才让一个程序使用其他程序。按下按钮，然后在打开的页面里打开 Süzül 旁边的开关。
+Allowed
+= 已允许
+The permission for screen recording begins when Süzül is opened again.
+= 屏幕录制权限在重新打开 Süzül 后生效。
+To teach a new one, say: “when I say work mode, open Chrome and Spotify”.
+= 要教一个新的，就说：“我说工作模式时，打开 Chrome 和 Spotify”。

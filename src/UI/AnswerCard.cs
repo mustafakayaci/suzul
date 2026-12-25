@@ -157,56 +157,6 @@ namespace Suzul
         protected override AutomationPeer OnCreateAutomationPeer() { return new Peer(this); }
     }
 
-    /// <summary>Süzül's line of air with the marigold ball on it, in the hill of the card. While the answer is being written the line speaks and the ball hops.</summary>
-    sealed class AnswerBall : FrameworkElement
-    {
-        double hop, squash, talk, phase; public const double Radius = 6;
-        public AnswerBall() { IsHitTestVisible = false; }
-        /// <summary>seconds since the card came; talk: 1 while writing, going down to 0 afterwards.</summary>
-        public void Move(double seconds, double talk)
-        {
-            if (talk <= 0 && this.talk <= 0) return; double wave = Math.Abs(Math.Sin(seconds * Math.PI * 2.5));
-            hop = 11 * wave * talk; squash = talk * Math.Max(0, 1 - wave * 3.2); this.talk = talk; phase = seconds; InvalidateVisual();
-        }
-        double Y(double u, double voice)
-        {
-            double env = Math.Pow(Math.Max(0, Math.Sin(Math.PI * u)), 1.2); return -1.7 * (1 - 0.6 * voice) * Math.Sin(2 * Math.PI * (u - 0.32)) + voice * env * 3.2 * (0.62 * Math.Sin(2 * Math.PI * (1.4 * u - phase * 1.7)) + 0.38 * Math.Sin(2 * Math.PI * (2.7 * u + phase * 1.1)));
-        }
-        protected override void OnRender(DrawingContext dc)
-        {
-            const int N = 40; double w = ActualWidth, mid = ActualHeight - 7, half = 1.35; if (w < 20) return; var up = new Point[N + 1]; var down = new Point[N + 1];
-            for (int i = 0; i <= N; i++) { double u = i / (double)N, y = mid + Y(u, talk), t = half * GlideShape.Taper(u); up[i] = new Point(u * w, y - t); down[N - i] = new Point(u * w, y + t); }
-            var g = new StreamGeometry(); using (StreamGeometryContext c = g.Open()) { c.BeginFigure(up[0], true, true); c.PolyLineTo(up, false, true); c.PolyLineTo(down, false, true); } g.Freeze(); dc.DrawGeometry(Theme.Current["Air"], null, g);
-            const double At = 0.56; double rx = Radius * (1 + 0.14 * squash), ry = Radius * (1 - 0.14 * squash); dc.DrawEllipse(Theme.Current["Sun"], null, new Point(At * w, mid + Y(At, talk) - half - 1.2 - ry - hop), rx, ry);
-        }
-    }
-
-    /// <summary>The body of the card: a rounded sheet whose upper edge rises to a hill where the companion stands, with a soft shadow.</summary>
-    sealed class AnswerSheet : FrameworkElement
-    {
-        public const double Corner = 18, HillLeft = 20, HillWidth = 128, HillHeight = 34; const int Plates = 10;
-        static readonly Pen[] pens = Pens();
-        static Pen[] Pens() { var p = new Pen[Plates]; for (int i = 0; i < Plates; i++) { var b = new SolidColorBrush(Color.FromArgb((byte)Math.Round(2 + 4.2 * (Plates - i) / Plates), 4, 16, 16)); b.Freeze(); p[i] = new Pen(b, 2 + i * 3.4) { LineJoin = PenLineJoin.Round }; p[i].Freeze(); } return p; }
-        internal static Geometry Outline(double w, double h, double inset)
-        {
-            double l = inset, t = inset, r = w - inset, b = h - inset, c = Corner - inset, x = HillLeft, z = HillLeft + HillWidth, top = -HillHeight + inset; var g = new StreamGeometry();
-            using (StreamGeometryContext s = g.Open())
-            {
-                s.BeginFigure(new Point(l, t + c), true, true); s.ArcTo(new Point(l + c, t), new Size(c, c), 0, false, SweepDirection.Clockwise, true, true); s.LineTo(new Point(x, t), true, true);
-                s.BezierTo(new Point(x + 15, t), new Point(x + 13, top), new Point(x + 34, top), true, true); s.LineTo(new Point(z - 34, top), true, true); s.BezierTo(new Point(z - 13, top), new Point(z - 15, t), new Point(z, t), true, true);
-                s.LineTo(new Point(r - c, t), true, true); s.ArcTo(new Point(r, t + c), new Size(c, c), 0, false, SweepDirection.Clockwise, true, true); s.LineTo(new Point(r, b - c), true, true); s.ArcTo(new Point(r - c, b), new Size(c, c), 0, false, SweepDirection.Clockwise, true, true);
-                s.LineTo(new Point(l + c, b), true, true); s.ArcTo(new Point(l, b - c), new Size(c, c), 0, false, SweepDirection.Clockwise, true, true);
-            }
-            g.Freeze(); return g;
-        }
-        protected override void OnRender(DrawingContext dc)
-        {
-            double w = ActualWidth, h = ActualHeight; if (w < 100 || h < 40) return; Theme t = Theme.Current; Geometry g = Outline(w, h, 0.5);
-            if (t.Kind != ThemeKind.HighContrast) { dc.PushTransform(new TranslateTransform(0, 4)); for (int i = Plates - 1; i >= 0; i--) dc.DrawGeometry(null, pens[i], g); dc.Pop(); }
-            var edge = new Pen(t["Stroke"], t.Kind == ThemeKind.HighContrast ? 2 : 1); edge.Freeze(); dc.DrawGeometry(t["Card"], edge, g);
-        }
-    }
-
     /// <summary>The picture of the card inside its window. No clock of its own and no place on the screen, so it can also be drawn for tests and pictures.</summary>
     public sealed class AnswerView
     {

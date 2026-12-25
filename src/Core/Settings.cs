@@ -85,7 +85,11 @@ namespace Suzul
             var c = Changed; if (c != null) c();
         }
         /// <summary>A text for the user: L("Türkçe", "English"). The other languages find theirs in lang/ by the English one.</summary>
+#if MAC
+        public static string L(string tr, string en) { string l = Current.Language; return MacWords.Of(l == "tr" ? tr : l == "en" ? en : Tongue.Of(l, en)); }
+#else
         public static string L(string tr, string en) { string l = Current.Language; return l == "tr" ? tr : l == "en" ? en : Tongue.Of(l, en); }
+#endif
         /// <summary>Dates, numbers and capitals in the language of the user.</summary>
         public static CultureInfo Culture { get { return Tongue.Culture(Current.Language); } }
         /// <summary>A name or a sentence of the user in the quotes of the language: “so”, „so“.</summary>

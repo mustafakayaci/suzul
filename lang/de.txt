@@ -3220,3 +3220,25 @@ The microphone is not allowed. Switch Süzül on in System Settings > Privacy & 
 = Das Mikrofon ist nicht erlaubt. Schalte Süzül unter Systemeinstellungen > Datenschutz & Sicherheit > Mikrofon ein.
 The microphone could not be opened: 
 = Das Mikrofon konnte nicht geöffnet werden: 
+Accessibility
+= Bedienungshilfen
+Needed. Süzül uses it to know windows, to click and to type.
+= Nötig. Süzül erkennt damit Fenster, klickt und schreibt.
+Screen recording
+= Bildschirmaufnahme
+To read text from the picture in programs that do not tell about their buttons. Süzül records nothing.
+= Um in Programmen, die ihre Schaltflächen nicht nennen, den Text vom Bild zu lesen. Süzül nimmt nichts auf.
+Microphone
+= Mikrofon
+If you want to speak your commands. Your voice is turned into text on this PC.
+= Falls du deine Befehle sprechen willst. Deine Stimme wird auf diesem PC in Text umgewandelt.
+Allow Süzül to help
+= Erlaube Süzül zu helfen
+macOS lets a program use other programs only when you allow it. Press the button, then switch Süzül on in the page that opens.
+= macOS lässt ein Programm andere Programme nur benutzen, wenn du es erlaubst. Drück die Taste und schalte dann auf der Seite, die sich öffnet, Süzül ein.
+Allowed
+= Erlaubt
+The permission for screen recording begins when Süzül is opened again.
+= Die Erlaubnis für die Bildschirmaufnahme gilt, sobald Süzül neu geöffnet wird.
+To teach a new one, say: “when I say work mode, open Chrome and Spotify”.
+= Um einen neuen beizubringen, sag: „wenn ich Arbeitsmodus sage, öffne Chrome und Spotify“.

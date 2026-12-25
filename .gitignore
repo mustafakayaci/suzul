@@ -3,6 +3,7 @@
 /build/
 /release/
 /voice/
+/voice-mac/
 obj/
 bin/
 *.old

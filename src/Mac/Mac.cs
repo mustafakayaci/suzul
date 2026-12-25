@@ -24,6 +24,7 @@ namespace Suzul
         [DllImport(Lib)] static extern IntPtr sz_programs();
         [DllImport(Lib)] static extern byte sz_open_program(byte* path);
         [DllImport(Lib)] static extern byte sz_open(byte* address);
+        [DllImport(Lib)] static extern byte sz_opens(byte* address);
         [DllImport(Lib)] static extern IntPtr sz_screens();
         [DllImport(Lib)] internal static extern double sz_idle();
         [DllImport(Lib)] static extern byte sz_battery(out int percent, out byte plugged, out int minutes);
@@ -105,6 +106,13 @@ namespace Suzul
         [DllImport(Lib)] static extern void sz_through(IntPtr w, byte on);
         [DllImport(Lib)] internal static extern void sz_no_dock();
         [DllImport(Lib)] internal static extern void sz_come_forward();
+        [DllImport(Lib)] static extern void sz_solid(IntPtr w, double x, double y, double width, double height, byte through);
+        [DllImport(Lib)] internal static extern int sz_other();
+        [DllImport(Lib)] internal static extern void sz_give_back();
+        [DllImport(Lib)] static extern byte sz_esc(byte on, delegate* unmanaged[Cdecl]<void> f);
+        [DllImport(Lib)] static extern byte sz_key_taken(int code, int modifiers);
+        [DllImport(Lib)] static extern void sz_on_change(delegate* unmanaged[Cdecl]<int, void> f);
+        [DllImport(Lib)] internal static extern void sz_allow(int what);
         [DllImport(Lib)] static extern IntPtr sz_simplified(byte* s);
         [DllImport(Lib)] static extern int sz_last_word(byte* s);
         [DllImport(Lib)] static extern byte sz_calm();
@@ -131,6 +139,8 @@ namespace Suzul
         public static string Simplified(string s) { fixed (byte* p = Z(s)) return Take(sz_simplified(p)); }
         /// <summary>How many letters the last word of a Chinese text has.</summary>
         public static int LastWord(string s) { fixed (byte* p = Z(s)) return sz_last_word(p); }
+        /// <summary>Is there a program for this kind of link?</summary>
+        public static bool Opens(string address) { fixed (byte* p = Z(address)) return sz_opens(p) != 0; }
         public static void Free(long id) { if (id != 0) sz_drop(id); }
 
         // ---- permissions and programs
@@ -237,6 +247,14 @@ namespace Suzul
         public static bool ClipBack(int n, bool back) { return sz_clip_back(n, B(back)) != 0; }
         public static long Ours(IntPtr window, bool through, int level) { return sz_window_of_ours(window, B(through), level); }
         public static void Through(IntPtr window, bool on) { sz_through(window, B(on)); }
+        /// <summary>Where this window can be clicked.</summary>
+        public static void Solid(IntPtr window, Rect r, bool through) { if (r.IsEmpty) r = new Rect(0, 0, 0, 0); sz_solid(window, r.X, r.Y, r.Width, r.Height, B(through)); }
+        static Action esc; [UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })] static void OnEsc() { try { esc?.Invoke(); } catch (Exception e) { ErrorLog.Write("esc", e); } }
+        /// <summary>f is called on the main thread for every Esc of the user while it is on, and no other program gets that Esc.</summary>
+        public static bool Esc(bool on, Action f) { esc = f; return sz_esc(B(on), &OnEsc) != 0; }
+        public static bool Taken(int code, int modifiers) { return sz_key_taken(code, modifiers) != 0; }
+        static Action<int> change; [UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })] static void OnChange(int what) { try { change?.Invoke(what); } catch (Exception e) { ErrorLog.Write("change", e); } }
+        public static void WhenChanged(Action<int> f) { change = f; sz_on_change(&OnChange); }
         public static bool Calm() { return sz_calm() != 0; }
         public static bool Dark() { return sz_dark() != 0; }
     }

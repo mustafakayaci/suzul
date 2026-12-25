@@ -25,7 +25,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="$(Root)src\Contracts.cs;$(Root)src\Core\*.cs;$(Root)src\Brains\*.cs;$(Root)src\Voice\*.cs;$(Root)src\Mac\**\*.cs" />
-    <Compile Include="$(Root)src\UI\AnswerLogic.cs;$(Root)src\UI\AnswerPlacer.cs;$(Root)src\UI\BarLogic.cs;$(Root)src\UI\Character.cs;$(Root)src\UI\CharacterGlider.cs;$(Root)src\UI\CharacterMinimal.cs;$(Root)src\UI\CharacterPlayful.cs;$(Root)src\UI\GlideLine.cs;$(Root)src\UI\NumberBadges.cs;$(Root)src\UI\OverlayScene.cs;$(Root)src\UI\ScreenMap.cs;$(Root)src\UI\Season.cs;$(Root)src\UI\SettingsLists.cs;$(Root)src\UI\Theme.cs;$(Root)src\UI\UiMonitor.cs" />
+    <Compile Include="$(Root)src\UI\AnswerLogic.cs;$(Root)src\UI\AnswerPlacer.cs;$(Root)src\UI\BarLogic.cs;$(Root)src\UI\Character.cs;$(Root)src\UI\CharacterGlider.cs;$(Root)src\UI\CharacterMinimal.cs;$(Root)src\UI\CharacterPlayful.cs;$(Root)src\UI\BrainPage.cs;$(Root)src\UI\CodexPage.cs;$(Root)src\UI\ConnectClaude.cs;$(Root)src\UI\Drawings.cs;$(Root)src\UI\GlideLine.cs;$(Root)src\UI\NumberBadges.cs;$(Root)src\UI\OverlayScene.cs;$(Root)src\UI\RegionDrawing.cs;$(Root)src\UI\ScreenMap.cs;$(Root)src\UI\Season.cs;$(Root)src\UI\SettingsLists.cs;$(Root)src\UI\SettingsPages.cs;$(Root)src\UI\TextRows.cs;$(Root)src\UI\Theme.cs;$(Root)src\UI\UiMonitor.cs" />
     <EmbeddedResource Include="$(Root)lang\*.txt" LogicalName="lang.%(Filename)%(Extension)" />
   </ItemGroup>
   <!-- A stand-in for the native part, to try the rest where there is no Mac: -p:Pretend=file.cs -->

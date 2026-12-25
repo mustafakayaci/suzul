@@ -13,29 +13,6 @@ using System.Windows.Threading;
 
 namespace Suzul
 {
-    /// <summary>A soft shadow from a few transparent plates; far cheaper than a blur effect that is computed again for every frame.</summary>
-    sealed class SoftShadow : FrameworkElement
-    {
-        public double Radius = 18;
-        const int Plates = 12; const double Step = 1.5;
-        static readonly Brush[] brushes = MakeBrushes();
-        static Brush[] MakeBrushes()
-        {
-            // The outer plates are the faintest, so the sum falls off softly.
-            var b = new Brush[Plates]; for (int i = 0; i < Plates; i++) { b[i] = new SolidColorBrush(Color.FromArgb((byte)Math.Round(1 + 4.6 * (Plates - i) / Plates), 4, 16, 16)); b[i].Freeze(); }
-            return b;
-        }
-        public SoftShadow() { IsHitTestVisible = false; }
-        protected override void OnRender(DrawingContext dc)
-        {
-            if (Theme.Current.Kind == ThemeKind.HighContrast) return;
-            for (int i = Plates - 1; i >= 0; i--)
-            {
-                double g = i * Step; dc.DrawRoundedRectangle(brushes[i], null, new Rect(-g, 4 - g, ActualWidth + 2 * g, ActualHeight + 2 * g), Radius + g, Radius + g);
-            }
-        }
-    }
-
     public sealed class BarView
     {
         public readonly Grid Root;
