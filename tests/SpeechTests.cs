@@ -222,9 +222,9 @@ namespace Suzul
         }
 #else
         static void Clipboard_(Check c) { }
+#endif
 #if !MAC
         static void ClipboardWork_FillLater(string text, string format, byte[] data) { Task.Factory.StartNew(delegate { ClipboardWork.Fill(new Dictionary<string, byte[]> { { "text", W(text) }, { format, data } }); }); }
-#endif
 #endif
 
         // ---------------------------------------------------------------- selected text
